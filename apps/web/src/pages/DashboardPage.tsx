@@ -155,7 +155,7 @@ export default function DashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {viewMode === 'radar'
-              ? 'Preços compartilhados por moradores e ranking dos mercados mais baratos da sua região'
+              ? 'Preços enviados por moradores e ranking dos mercados mais baratos da sua região'
               : `Acompanhe seus gastos, alertas e termômetro individual • ${PERIOD_LABELS[period]}`}
           </p>
         </div>

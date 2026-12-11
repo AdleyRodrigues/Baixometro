@@ -104,7 +104,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
           </div>
           <div className="min-w-0">
             <p
-              className="line-clamp-1 text-base font-bold tracking-tight text-foreground sm:text-lg"
+              className="line-clamp-2 break-words text-sm font-bold leading-snug tracking-tight text-foreground sm:text-base"
               title={summary.cheapest_store_name ?? undefined}
             >
               {summary.cheapest_store_name ?? '—'}

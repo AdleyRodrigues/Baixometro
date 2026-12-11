@@ -215,7 +215,7 @@ export default function SettingsCategoriesPage() {
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border text-lg"
                       style={{ backgroundColor: `${cat.color}20` }}
                     >
-                      {cat.icon}
+                      {cat.icon || '🛒'}
                     </div>
                     <div className="min-w-0">
                       <div className="truncate text-sm font-semibold text-foreground">

@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   Award,
   CheckCircle2,
-  Package,
   Store,
   TrendingDown,
   TrendingUp,
@@ -32,6 +31,7 @@ import {
   CardTitle,
 } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
+import { ProductEmojiTile } from '../components/ProductVisual';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
@@ -149,9 +149,11 @@ export default function ProductHistoryPage() {
             <ArrowLeft className="h-4 w-4" />
             <span>Voltar ao Radar de Preços</span>
           </Link>
-          <div className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-primary" />
-            <h1 className="text-xl font-bold tracking-tight text-foreground">{product.name}</h1>
+          <div className="flex items-center gap-2.5">
+            <ProductEmojiTile productName={product.name} size="md" />
+            <h1 className="min-w-0 break-words text-xl font-bold tracking-tight text-foreground">
+              {product.name}
+            </h1>
           </div>
           <p className="text-sm text-muted-foreground">
             {product.gtin ? `Código de barras: ${product.gtin}` : 'Produto sem código de barras'}

@@ -17,6 +17,7 @@ import {
   CardTitle,
 } from '../../../components/ui/card';
 import { formatCurrency, formatDate } from '../../../format';
+import { ProductEmojiTile } from '../../../components/ProductVisual';
 
 export function formatDisplayUnit(rawUnit: string): string {
   const cleaned = rawUnit.trim().toUpperCase().replace(/\d+$/, '');
@@ -45,7 +46,7 @@ export function CityRadarProductsSection({
   return (
     <Card className="border-primary/20 bg-card">
       <CardHeader className="border-b border-border/60 pb-3">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="flex items-start gap-2.5 min-w-0">
             <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
               <ShoppingBasket className="h-4 w-4" />
@@ -62,7 +63,7 @@ export function CityRadarProductsSection({
 
           <Badge
             variant="outline"
-            className="shrink-0 whitespace-nowrap border-primary/30 px-2.5 py-1 text-xs font-semibold text-primary"
+            className="w-fit shrink-0 whitespace-nowrap border-primary/30 px-2.5 py-1 text-xs font-semibold text-primary"
           >
             {products.length} {products.length === 1 ? 'produto' : 'produtos'}
           </Badge>
@@ -71,10 +72,15 @@ export function CityRadarProductsSection({
 
       <CardContent className="pt-4">
         {products.length === 0 ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            {filterQuery
-              ? `Nenhum produto encontrado para "${filterQuery}".`
-              : `Nenhum produto monitorado em ${city} ainda.`}
+          <div className="flex flex-col items-center gap-2 py-8 text-center text-sm text-muted-foreground">
+            <span className="text-3xl" aria-hidden="true">
+              🛒
+            </span>
+            <span>
+              {filterQuery
+                ? `Nenhum produto encontrado para "${filterQuery}".`
+                : `Nenhum produto monitorado em ${city} ainda.`}
+            </span>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
@@ -89,24 +95,30 @@ export function CityRadarProductsSection({
                   className="group flex min-h-[44px] flex-col justify-between gap-2.5 rounded-xl border border-border bg-background/80 p-3.5 transition-colors hover:border-primary/45 hover:bg-background"
                 >
                   <div className="flex items-start justify-between gap-2.5">
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <p className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
-                        {item.product_name}
-                      </p>
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
-                        <span className="inline-flex items-center gap-1 text-muted-foreground">
-                          <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                          <span className="break-words">{item.cheapest_store_name}</span>
-                        </span>
-                        <span className="hidden sm:inline text-muted-foreground" aria-hidden="true">
-                          •
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-muted-foreground">
-                          <Calendar className="h-3.5 w-3.5 shrink-0" />
-                          <span className="whitespace-nowrap">
-                            {formatDate(item.last_observed_at)}
+                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                      <ProductEmojiTile
+                        productName={item.product_name}
+                        className="h-8 w-8 text-lg sm:h-10 sm:w-10 sm:text-xl"
+                      />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+                          {item.product_name}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
+                          <span className="inline-flex items-center gap-1 text-muted-foreground">
+                            <Building2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                            <span className="break-words">{item.cheapest_store_name}</span>
                           </span>
-                        </span>
+                          <span className="hidden sm:inline text-muted-foreground" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-muted-foreground">
+                            <Calendar className="h-3.5 w-3.5 shrink-0" />
+                            <span className="whitespace-nowrap">
+                              {formatDate(item.last_observed_at)}
+                            </span>
+                          </span>
+                        </div>
                       </div>
                     </div>
 
