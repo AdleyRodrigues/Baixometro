@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
   Building2,
   Calendar,
   Flame,
   MapPin,
+  Plus,
+  QrCode,
   RefreshCw,
   Search,
   Sparkles,
@@ -14,7 +17,7 @@ import {
 } from 'lucide-react';
 import type { PublicCity, PublicCityInsights } from '@baixometro/shared-types';
 import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
+import { Button, buttonVariants } from '../../../components/ui/button';
 import {
   Card,
   CardContent,
@@ -25,6 +28,9 @@ import {
 import { Input } from '../../../components/ui/input';
 import { Skeleton } from '../../../components/ui/skeleton';
 import { formatCurrency, formatDate } from '../../../format';
+import { cn } from '../../../lib/utils';
+import { CityRadarChartsSection } from './CityRadarChartsSection';
+import { CityRadarKpiCards } from './CityRadarKpiCards';
 
 const LOWERCASE_PARTICLES = new Set(['da', 'das', 'de', 'do', 'dos', 'e']);
 
@@ -190,16 +196,24 @@ export function CityRadarSection({
 
       {/* Loading state */}
       {loading && !insights && (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Skeleton className="h-[360px] w-full" />
-          <Skeleton className="h-[360px] w-full" />
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <Skeleton className="h-[104px] w-full" />
+            <Skeleton className="h-[104px] w-full" />
+            <Skeleton className="h-[104px] w-full" />
+            <Skeleton className="h-[104px] w-full" />
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <Skeleton className="h-[260px] w-full" />
+            <Skeleton className="h-[260px] w-full" />
+          </div>
         </div>
       )}
 
       {/* Error state */}
       {error && (
         <Card className="border-red-500/30 bg-red-950/20 p-5">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-sm text-red-300">
               <AlertTriangle className="h-5 w-5 text-red-400 shrink-0" />
               <span>{error}</span>
@@ -212,9 +226,66 @@ export function CityRadarSection({
         </Card>
       )}
 
-      {/* Main Grid: Top 10 Produtos em Alta & Top 5 Mercados Mais Baratos */}
-      {insights && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      {/* KPIs + Gráficos + Rankings (ou Estado Vazio útil com CTA) */}
+      {insights && (() => {
+        const hasCityData =
+          insights.summary.observation_count_30d > 0 ||
+          insights.top_price_spikes.length > 0 ||
+          insights.cheapest_stores.length > 0 ||
+          insights.price_trend.length > 0;
+
+        return (
+          <>
+            <CityRadarKpiCards city={city} summary={insights.summary} />
+
+            {!hasCityData ? (
+              <Card className="border-emerald-500/25 bg-gradient-to-br from-[#121215] via-[#121215] to-emerald-950/20">
+                <CardContent className="flex flex-col items-center gap-4 px-5 py-8 text-center sm:py-10">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/15 text-emerald-400">
+                    <QrCode className="h-6 w-6" />
+                  </div>
+                  <div className="max-w-md space-y-1.5">
+                    <h2 className="text-base font-bold text-zinc-50 sm:text-lg">
+                      Os gráficos de {city} desbloqueiam com a 1ª nota fiscal
+                    </h2>
+                    <p className="text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                      Ainda não há preços públicos registrados em {city}, {state}. Escaneie o QR Code ou envie o XML da sua compra para inaugurar o Radar, o comparativo de mercados e o termômetro de preços da cidade.
+                    </p>
+                  </div>
+                  <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
+                    <Link
+                      to="/receipts/new"
+                      className={cn(
+                        buttonVariants({ variant: 'default' }),
+                        'min-h-[44px] gap-2 px-5 font-semibold',
+                      )}
+                    >
+                      <Plus className="h-4 w-4 stroke-[2.5]" />
+                      <span>Cadastrar 1ª Nota</span>
+                    </Link>
+                    <Link
+                      to="/receipts/new?scan=1"
+                      className={cn(
+                        buttonVariants({ variant: 'secondary' }),
+                        'min-h-[44px] gap-2 px-5 font-semibold',
+                      )}
+                    >
+                      <QrCode className="h-4 w-4 text-emerald-400" />
+                      <span>Escanear QR Code</span>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+            ) : (
+              <>
+                <CityRadarChartsSection
+                  city={city}
+                  priceTrend={insights.price_trend}
+                  cheapestStores={insights.cheapest_stores}
+                  categoryAverages={insights.category_averages}
+                />
+
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* Card 1: Top 10 Produtos em Alta */}
           <Card className="border-red-500/20 bg-[#121215] flex flex-col h-full">
             <CardHeader className="pb-3 border-b border-[#27272a]/60 min-h-[76px] flex flex-col justify-center">
@@ -390,7 +461,11 @@ export function CityRadarSection({
             </CardContent>
           </Card>
         </div>
-      )}
+              </>
+            )}
+          </>
+        );
+      })()}
 
       {/* Banner Informativo LGPD / Crowdsourcing */}
       <div className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-[#09090b] p-4 text-xs text-zinc-400">
