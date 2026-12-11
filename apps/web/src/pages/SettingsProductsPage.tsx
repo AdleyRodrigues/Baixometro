@@ -217,7 +217,7 @@ export default function SettingsProductsPage() {
         <div className="space-y-1">
           <Link
             to="/settings"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Voltar para Configurações</span>
@@ -245,9 +245,10 @@ export default function SettingsProductsPage() {
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-zinc-400 hover:text-zinc-200"
+              aria-label="Fechar aviso"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         )}
@@ -263,7 +264,7 @@ export default function SettingsProductsPage() {
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <Input
             type="text"
-            placeholder="Buscar por nome, marca ou código GTIN/EAN..."
+            placeholder="Buscar por nome, marca ou EAN"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -287,29 +288,34 @@ export default function SettingsProductsPage() {
           <div className="flex flex-col gap-2.5">
             {filteredProducts.map((p) => (
               <Card key={p.id} className="border-[#27272a] hover:border-zinc-700 transition-colors">
-                <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-[#10b981]">
+                <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-[#10b981]">
                       <Package className="h-5 w-5" />
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="truncate text-sm font-semibold text-zinc-100">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+                        <span className="line-clamp-2 break-words text-sm font-semibold leading-snug text-zinc-100">
                           {p.name}
                         </span>
                         {p.brand && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge
+                            variant="secondary"
+                            className="whitespace-nowrap shrink-0 text-xs font-medium"
+                          >
                             {p.brand}
                           </Badge>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
                         {p.gtin ? (
                           <span className="font-mono">EAN: {p.gtin}</span>
                         ) : (
-                          <span className="italic text-zinc-500">Sem código GTIN</span>
+                          <span className="italic text-zinc-400">Sem código GTIN</span>
                         )}
-                        <span>•</span>
+                        <span className="hidden sm:inline" aria-hidden="true">
+                          •
+                        </span>
                         <span>
                           {p.observation_count}{' '}
                           {p.observation_count === 1 ? 'compra registrada' : 'compras registradas'}
@@ -318,10 +324,10 @@ export default function SettingsProductsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <Link
                       to={`/products/${p.id}/history`}
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#27272a] bg-[#18181b] px-2.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition-colors"
+                      className="inline-flex h-11 min-h-[44px] items-center gap-1.5 rounded-lg border border-[#27272a] bg-[#18181b] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white"
                     >
                       <span>Histórico</span>
                       <ArrowUpRight className="h-3.5 w-3.5 text-[#10b981]" />
@@ -329,8 +335,8 @@ export default function SettingsProductsPage() {
                     <Button
                       type="button"
                       variant="secondary"
-                      size="sm"
                       onClick={() => openEditModal(p)}
+                      className="h-11 min-h-[44px] px-3 text-xs"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Editar</span>
@@ -338,9 +344,9 @@ export default function SettingsProductsPage() {
                     <Button
                       type="button"
                       variant="secondary"
-                      size="sm"
                       onClick={() => openMergeModal(p)}
                       title="Mesclar com outro produto duplicado"
+                      className="h-11 min-h-[44px] px-3 text-xs"
                     >
                       <GitMerge className="h-3.5 w-3.5 text-[#10b981]" />
                       <span>Mesclar</span>
@@ -349,11 +355,12 @@ export default function SettingsProductsPage() {
                       <Button
                         type="button"
                         variant="destructive"
-                        size="sm"
+                        size="icon"
                         onClick={() => setDeletingProduct(p)}
                         aria-label={`Excluir ${p.name}`}
+                        className="h-11 w-11 min-h-[44px] min-w-[44px]"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <Trash2 className="h-4 w-4" />
                       </Button>
                     )}
                   </div>

@@ -88,7 +88,7 @@ export default function ReceiptDetailPage() {
       <div>
         <Link
           to="/receipts"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Voltar ao Histórico de Notas</span>

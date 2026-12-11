@@ -162,7 +162,7 @@ export default function SettingsCategoriesPage() {
           <div className="space-y-1">
             <Link
               to="/settings"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors"
+              className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Voltar para Configurações</span>
@@ -221,7 +221,7 @@ export default function SettingsCategoriesPage() {
                       <div className="truncate text-sm font-semibold text-zinc-100">
                         {cat.name}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[11px] text-zinc-400">
+                      <div className="flex items-center gap-1.5 text-xs text-zinc-400">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: cat.color }}
@@ -235,8 +235,8 @@ export default function SettingsCategoriesPage() {
                     <Button
                       type="button"
                       variant="secondary"
-                      size="sm"
                       onClick={() => openEditModal(cat)}
+                      className="h-11 min-h-[44px] px-3 text-xs"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Editar</span>
@@ -244,11 +244,12 @@ export default function SettingsCategoriesPage() {
                     <Button
                       type="button"
                       variant="destructive"
-                      size="sm"
+                      size="icon"
                       onClick={() => setDeletingCategory(cat)}
                       aria-label={`Excluir ${cat.name}`}
+                      className="h-11 w-11 min-h-[44px] min-w-[44px]"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
                 </CardContent>

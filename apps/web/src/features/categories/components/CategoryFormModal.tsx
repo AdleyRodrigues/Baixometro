@@ -98,7 +98,7 @@ export function CategoryFormModal({
                   key={emoji}
                   type="button"
                   onClick={() => setIcon(emoji)}
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg border text-base transition-colors ${
+                  className={`flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border text-lg transition-colors ${
                     icon === emoji
                       ? 'border-[#10b981] bg-[#10b981]/15'
                       : 'border-[#27272a] bg-[#09090b] hover:bg-zinc-800'
@@ -128,9 +128,9 @@ export function CategoryFormModal({
                   type="button"
                   onClick={() => setColor(hex)}
                   aria-label={`Cor ${hex}`}
-                  className={`h-8 w-8 rounded-full border-2 transition-transform ${
+                  className={`h-11 w-11 min-h-[44px] min-w-[44px] rounded-full border-2 transition-transform ${
                     color.toLowerCase() === hex.toLowerCase()
-                      ? 'scale-110 border-white'
+                      ? 'scale-105 border-white'
                       : 'border-transparent opacity-80 hover:opacity-100'
                   }`}
                   style={{ backgroundColor: hex }}
@@ -141,7 +141,7 @@ export function CategoryFormModal({
                 type="color"
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
-                className="h-9 w-12 cursor-pointer rounded-md border border-[#27272a] bg-[#09090b] p-0.5"
+                className="h-11 w-14 min-h-[44px] cursor-pointer rounded-md border border-[#27272a] bg-[#09090b] p-1"
               />
             </div>
           </div>

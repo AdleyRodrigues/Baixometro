@@ -133,7 +133,7 @@ function AppShell() {
       <AuthModal />
 
       <header className="sticky top-3 z-20 flex items-center justify-between gap-2 rounded-xl border border-[#27272a] bg-[#121215]/90 px-3 sm:px-4 py-2.5 backdrop-blur-md shadow-sm">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 min-w-0">
+        <Link to="/" className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 py-1 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981]">
             <TrendingDown className="h-4 w-4 stroke-[2.25]" />
           </div>

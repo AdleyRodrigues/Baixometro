@@ -137,7 +137,7 @@ export default function ProductHistoryPage() {
         <div className="space-y-1">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Voltar ao Radar de Preços</span>
@@ -155,18 +155,16 @@ export default function ProductHistoryPage() {
         <div className="inline-flex items-center rounded-xl border border-[#27272a] bg-[#121215] p-1">
           <Button
             type="button"
-            size="sm"
             variant={metric === 'unit' ? 'default' : 'ghost'}
-            className="h-8 px-3 text-xs"
+            className="h-11 min-h-[44px] px-3.5 text-xs"
             onClick={() => setMetric('unit')}
           >
             Preço Unitário
           </Button>
           <Button
             type="button"
-            size="sm"
             variant={metric === 'kg_l' ? 'default' : 'ghost'}
-            className="h-8 px-3 text-xs"
+            className="h-11 min-h-[44px] px-3.5 text-xs"
             onClick={() => setMetric('kg_l')}
           >
             R$/kg ou L

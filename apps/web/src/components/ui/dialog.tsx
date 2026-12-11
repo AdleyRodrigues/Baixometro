@@ -68,7 +68,7 @@ export function DialogContent({
           size="icon"
           onClick={onClose}
           aria-label="Fechar modal"
-          className="absolute right-3 top-3 h-8 w-8 min-h-[32px] text-zinc-400 hover:text-zinc-100"
+          className="absolute right-2 top-2 h-11 w-11 min-h-[44px] min-w-[44px] text-zinc-400 hover:text-zinc-100"
         >
           <X className="h-4 w-4" />
         </Button>
@@ -79,7 +79,7 @@ export function DialogContent({
 }
 
 export function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('mb-4 space-y-1 pr-8', className)} {...props} />;
+  return <div className={cn('mb-4 space-y-1 pr-11', className)} {...props} />;
 }
 
 export function DialogTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {

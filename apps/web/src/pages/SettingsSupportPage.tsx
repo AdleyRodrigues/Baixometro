@@ -52,7 +52,7 @@ export default function SettingsSupportPage() {
       <div className="space-y-1">
         <Link
           to="/settings"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Voltar para Configurações</span>
@@ -111,7 +111,7 @@ export default function SettingsSupportPage() {
 
           <CardContent className="space-y-3">
             <div className="rounded-xl border border-[#27272a] bg-[#09090b] p-3.5">
-              <div className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+              <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                 Chave Pix (E-mail / Aleatória)
               </div>
               <div className="mt-1 break-all font-mono text-sm font-semibold text-zinc-100">
