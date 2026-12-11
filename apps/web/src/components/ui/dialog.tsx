@@ -28,7 +28,7 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 sm:p-4 backdrop-blur-md"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onOpenChange(false);
@@ -57,7 +57,7 @@ export function DialogContent({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className={cn(
-        'relative w-full max-w-md rounded-xl border border-[#27272a] bg-[#121215] p-5 text-zinc-50 shadow-2xl',
+        'relative my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-xl border border-[#27272a] bg-[#121215] p-5 text-zinc-50 shadow-2xl',
         className,
       )}
     >

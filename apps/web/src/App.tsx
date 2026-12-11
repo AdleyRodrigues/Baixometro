@@ -204,11 +204,12 @@ function AppShell() {
               size="default"
               variant="secondary"
               aria-label="Entrar ou criar conta"
+              title="Entrar ou criar conta"
               onClick={() => openAuthModal({ defaultTab: 'register' })}
-              className="h-11 w-11 shrink-0 p-0 sm:w-auto sm:px-3 text-xs"
+              className="h-11 w-11 shrink-0 p-0 sm:w-auto sm:px-3 md:w-11 md:px-0 lg:w-auto lg:px-3 text-xs"
             >
               <UserPlus className="h-4 w-4 shrink-0 text-[#10b981]" />
-              <span className="hidden sm:inline">Entrar</span>
+              <span className="hidden sm:inline md:hidden lg:inline">Entrar</span>
             </Button>
           )}
 
@@ -216,7 +217,10 @@ function AppShell() {
             to="/settings"
             aria-label="Configurações"
             title="Configurações de Categorias e Produtos"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-zinc-400 transition-colors hover:border-[#10b981]/40 hover:text-[#10b981]"
+            className={cn(
+              'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-zinc-400 transition-colors hover:border-[#10b981]/40 hover:text-[#10b981]',
+              showDesktopNav && 'md:hidden',
+            )}
           >
             <Settings className="h-4 w-4" />
           </Link>
