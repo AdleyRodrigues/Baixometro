@@ -451,7 +451,7 @@ export function CityRadarSection({
                                       -{product.percentage_drop.toFixed(1).replace('.', ',')}%
                                     </span>
                                   </div>
-                                  <p className="mt-0.5 text-xs text-muted-foreground">
+                                  <p className="mt-0.5 text-sm text-muted-foreground">
                                     era {formatCurrency(product.average_30d_price)}
                                   </p>
                                 </div>
@@ -508,7 +508,7 @@ export function CityRadarSection({
                                     +{product.percentage_increase.toFixed(1).replace('.', ',')}%
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-xs text-muted-foreground">
+                                <p className="mt-0.5 text-sm text-muted-foreground">
                                   era {formatCurrency(product.average_30d_price)}
                                 </p>
                               </div>
@@ -584,7 +584,7 @@ export function CityRadarSection({
                                     <p className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground sm:truncate">
                                       {store.store_name}
                                     </p>
-                                    <p className="mt-0.5 text-xs text-muted-foreground">
+                                    <p className="mt-0.5 text-sm text-muted-foreground">
                                       {store.monitored_products}{' '}
                                       {store.monitored_products === 1
                                         ? 'produto monitorado'
@@ -600,7 +600,7 @@ export function CityRadarSection({
                                     Líder em {store.cheapest_product_wins}{' '}
                                     {store.cheapest_product_wins === 1 ? 'produto' : 'produtos'}
                                   </span>
-                                  <p className="text-xs text-muted-foreground sm:mt-0.5">
+                                  <p className="text-sm text-muted-foreground sm:mt-0.5">
                                     {store.avg_savings_pct !== null && store.avg_savings_pct > 0
                                       ? `-${store.avg_savings_pct.toFixed(1).replace('.', ',')}% vs. concorrentes`
                                       : 'menor preço atual'}

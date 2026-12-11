@@ -51,7 +51,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
       <Card className="border-border bg-card">
         <CardContent className="flex h-full flex-col justify-between gap-2 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-muted-foreground">
               Produtos monitorados
             </span>
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
@@ -62,7 +62,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
             <p className="font-mono text-xl font-bold tracking-tight text-foreground sm:text-2xl">
               {summary.total_products.toLocaleString('pt-BR')}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">{productsSubtitle}</p>
+            <p className="mt-0.5 text-sm text-muted-foreground">{productsSubtitle}</p>
           </div>
         </CardContent>
       </Card>
@@ -71,7 +71,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
       <Card className="border-border bg-card">
         <CardContent className="flex h-full flex-col justify-between gap-2 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-muted-foreground">
               Variação nos itens
             </span>
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-muted-foreground">
@@ -82,7 +82,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
             <p className={`font-mono text-xl font-bold tracking-tight sm:text-2xl ${variationColor}`}>
               {variation !== null ? formatSignedPercent(variation) : '—'}
             </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
+            <p className="mt-0.5 text-sm text-muted-foreground">
               {variation !== null
                 ? 'Variação média dos mesmos itens'
                 : 'Desbloqueia com 2+ coletas'}
@@ -95,7 +95,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
       <Card className="border-border bg-card">
         <CardContent className="flex h-full flex-col justify-between gap-2 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-muted-foreground">
               Líder em menor preço
             </span>
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400/15 text-amber-700 dark:text-amber-300">
@@ -109,7 +109,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
             >
               {summary.cheapest_store_name ?? '—'}
             </p>
-            <p className="mt-0.5 text-xs text-primary">{leaderSubtitle}</p>
+            <p className="mt-0.5 text-sm text-primary">{leaderSubtitle}</p>
           </div>
         </CardContent>
       </Card>
@@ -118,7 +118,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
       <Card className="border-primary/25 bg-card">
         <CardContent className="flex h-full flex-col justify-between gap-2 p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-medium text-muted-foreground">
+            <span className="text-sm font-semibold text-muted-foreground">
               Maior queda
             </span>
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
@@ -132,7 +132,7 @@ export function CityRadarKpiCards({ city, summary }: CityRadarKpiCardsProps) {
                 : '—'}
             </p>
             <p
-              className="mt-0.5 line-clamp-1 text-xs text-muted-foreground"
+              className={`mt-0.5 text-sm text-muted-foreground ${biggestDrop ? 'line-clamp-1' : ''}`}
               title={biggestDrop?.product_name}
             >
               {biggestDrop
