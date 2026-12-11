@@ -1,0 +1,71 @@
+name: Sugerir uma melhoria
+description: Tem uma ideia para tornar o Baixômetro melhor? Compartilhe com a comunidade.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por contribuir com ideias para o **Baixômetro**!
+
+        Descreva sua proposta com o máximo de contexto possível. Ideias alinhadas aos princípios do projeto — anonimato, privacidade (LGPD) e uso de fluxos oficiais da NFC-e — têm prioridade.
+
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema ou necessidade
+      description: Qual dor do usuário ou limitação do projeto motivou esta ideia?
+      placeholder: "Ex.: hoje não é possível filtrar o histórico por bairro, o que dificulta comparar preços próximos de casa."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solucao
+    attributes:
+      label: Solução proposta
+      description: Como você imagina que essa melhoria deveria funcionar? Seja específico sobre o comportamento esperado.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área do projeto
+      description: Qual parte do Baixômetro esta ideia impacta?
+      options:
+        - Frontend React/Web
+        - Backend Rust/API
+        - Importador NFC-e QR Code/XML
+        - Banco de Dados/Modelagem
+        - Docker/Infraestrutura
+        - Documentação
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: privacidade
+    attributes:
+      label: Impacto em privacidade e anonimato (LGPD)
+      description: |
+        Explique se a proposta coleta, processa ou expõe algum dado novo.
+        Reforce como o anonimato das notas fiscais é preservado (sem armazenar CPF, nome ou outros dados pessoais).
+      placeholder: "Ex.: nenhum dado pessoal novo é coletado; a agregação continua por região anonimizada."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Você avaliou outras abordagens? Por que a solução proposta é a melhor?
+    validations:
+      required: false
+
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Links, referências, mockups ou qualquer informação extra que ajude a entender a ideia.
+    validations:
+      required: false

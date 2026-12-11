@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guia de Contribuição
+    url: https://github.com/AdleyRodrigues/Baixometro/blob/main/CONTRIBUTING.md
+    about: Leia o fluxo de desenvolvimento, padrões de commit e checklist de qualidade antes de abrir uma issue ou Pull Request.
+  - name: Reporte Privado de Segurança
+    url: https://github.com/AdleyRodrigues/Baixometro/security/advisories/new
+    about: Encontrou uma vulnerabilidade? Reporte de forma privada. Não abra uma issue pública para temas de segurança.

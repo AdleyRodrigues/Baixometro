@@ -1,0 +1,98 @@
+name: Relatar um bug
+description: Encontrou um comportamento inesperado no Baixômetro? Ajude-nos a corrigir.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por dedicar seu tempo para reportar um problema no **Baixômetro**!
+
+        Antes de continuar, verifique se já existe uma *issue* aberta sobre o mesmo tema.
+        Para dúvidas de uso ou sugestões, prefira o [Guia de Contribuição](https://github.com/AdleyRodrigues/Baixometro/blob/main/CONTRIBUTING.md).
+
+        > 🔒 **Privacidade em primeiro lugar:** nunca inclua CPF, nome completo, chaves de acesso de notas fiscais ou qualquer dado pessoal neste relato.
+
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo do problema
+      description: Descreva de forma objetiva o que está acontecendo.
+      placeholder: "Ex.: ao enviar um XML da NFC-e, a API retorna erro 500 em vez de importar os itens."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: camada
+    attributes:
+      label: Camada afetada
+      description: Selecione a parte do projeto em que o problema ocorre.
+      options:
+        - Frontend React/Web
+        - Backend Rust/API
+        - Importador NFC-e QR Code/XML
+        - Docker/Ambiente Local
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      description: Liste o caminho exato para que outra pessoa consiga reproduzir o problema.
+      placeholder: |
+        1. Suba o ambiente com `make up`
+        2. Acesse http://localhost:5173
+        3. Clique em "Doar nota fiscal" e envie o arquivo XML
+        4. Observe o erro no console do navegador
+    validations:
+      required: true
+
+  - type: textarea
+    id: comportamento-observado
+    attributes:
+      label: Comportamento atual
+      description: O que aconteceu de fato? Inclua mensagens de erro visíveis, se houver.
+    validations:
+      required: true
+
+  - type: textarea
+    id: comportamento-esperado
+    attributes:
+      label: Comportamento esperado
+      description: O que você esperava que acontecesse?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs relevantes
+      description: |
+        Cole os logs da API (`docker logs baixometro-api`) ou do console do navegador (F12 → Console).
+        Remova qualquer dado sensível antes de enviar.
+      render: shell
+      placeholder: |
+        $ docker logs baixometro-api
+        ...
+    validations:
+      required: false
+
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Informe o sistema operacional e o navegador utilizados (com versões, se possível).
+      placeholder: "Ex.: Windows 11 + Chrome 131 / Ubuntu 24.04 + Firefox 133"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Confirmação de privacidade
+      description: O Baixômetro é um projeto anônimo e comprometido com a LGPD.
+      options:
+        - label: Confirmo que não incluí dados pessoais, CPF, nomes ou chaves de acesso sensíveis neste relato.
+          required: true
