@@ -213,7 +213,7 @@ export default function DashboardPage() {
                 name="period-select"
                 value={period}
                 onChange={(e) => setPeriod(e.target.value as DashboardPeriod)}
-                className="col-span-2 w-full sm:col-span-1 sm:w-auto"
+                wrapperClassName="col-span-2 w-full sm:col-span-1 sm:w-auto"
               >
                 <option value="3m">Últimos 3 meses</option>
                 <option value="month">Mês Atual</option>

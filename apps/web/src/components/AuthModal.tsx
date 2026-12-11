@@ -2,6 +2,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   ArrowRight,
+  Eye,
+  EyeOff,
   Lock,
   LogIn,
   Mail,
@@ -35,18 +37,21 @@ export default function AuthModal() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (authModalOpen) {
       setMode(authModalDefaultTab);
+      setShowPassword(false);
       setError(null);
     }
   }, [authModalOpen, authModalDefaultTab]);
 
   const handleModeSwitch = (nextMode: AuthModalTab) => {
     setMode(nextMode);
+    setShowPassword(false);
     setError(null);
   };
 
@@ -102,9 +107,9 @@ export default function AuthModal() {
       }}
     >
       <DialogContent onClose={closeAuthModal} className="max-w-md">
-        <DialogHeader className="space-y-3">
+        <DialogHeader className="mb-3 space-y-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/15 text-[#10b981]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/15 text-[#10b981]">
               <TrendingDown className="h-4 w-4 stroke-[2.25]" />
             </div>
             <div>
@@ -120,44 +125,44 @@ export default function AuthModal() {
               </DialogDescription>
             </div>
           </div>
-
-          <div
-            className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#27272a] bg-[#09090b] p-1"
-            role="tablist"
-            aria-label="Modo de autenticação"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'login'}
-              onClick={() => handleModeSwitch('login')}
-              className={cn(
-                'relative flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
-                mode === 'login'
-                  ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200',
-              )}
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              <span>Entrar</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={mode === 'register'}
-              onClick={() => handleModeSwitch('register')}
-              className={cn(
-                'relative flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
-                mode === 'register'
-                  ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200',
-              )}
-            >
-              <UserPlus className="h-3.5 w-3.5" />
-              <span>Criar Conta</span>
-            </button>
-          </div>
         </DialogHeader>
+
+        <div
+          className="mb-4 grid w-full grid-cols-2 gap-1.5 rounded-xl border border-[#27272a] bg-[#09090b] p-1"
+          role="tablist"
+          aria-label="Modo de autenticação"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'login'}
+            onClick={() => handleModeSwitch('login')}
+            className={cn(
+              'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
+              mode === 'login'
+                ? 'bg-[#10b981] text-[#052e16] shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200',
+            )}
+          >
+            <LogIn className="h-3.5 w-3.5" />
+            <span>Entrar</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === 'register'}
+            onClick={() => handleModeSwitch('register')}
+            className={cn(
+              'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
+              mode === 'register'
+                ? 'bg-[#10b981] text-[#052e16] shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200',
+            )}
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            <span>Criar Conta</span>
+          </button>
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-3.5">
           {error && (
@@ -230,7 +235,7 @@ export default function AuthModal() {
               <Input
                 id="modal-auth-password"
                 name="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 placeholder={
                   mode === 'register'
                     ? 'Mínimo de 6 caracteres'
@@ -241,9 +246,21 @@ export default function AuthModal() {
                 autoComplete={
                   mode === 'login' ? 'current-password' : 'new-password'
                 }
-                className="pl-10"
+                className="pl-10 pr-12"
                 required
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]/50"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
 

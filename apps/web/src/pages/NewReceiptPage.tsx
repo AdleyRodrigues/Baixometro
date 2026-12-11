@@ -22,6 +22,7 @@ import {
   CardTitle,
 } from '../components/ui/card';
 import { Input } from '../components/ui/input';
+import { Select } from '../components/ui/select';
 
 const BRAZIL_STATES = [
   'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA',
@@ -312,19 +313,20 @@ export default function NewReceiptPage() {
               <label htmlFor="receipt-store-state" className="text-xs font-medium text-zinc-300">
                 Estado (UF)
               </label>
-              <select
+              <Select
                 id="receipt-store-state"
                 name="receipt-store-state"
+                wrapperClassName="w-full"
+                className="bg-[#09090b] text-left"
                 value={storeState}
                 onChange={(e) => setStoreState(e.target.value)}
-                className="flex h-11 min-h-[44px] w-full rounded-lg border border-[#27272a] bg-[#09090b] px-3 py-2 text-base sm:text-sm text-zinc-100 outline-none focus:border-emerald-500"
               >
                 {BRAZIL_STATES.map((uf) => (
                   <option key={uf} value={uf}>
                     {uf}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
 
             {accessKey && (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Building2,
@@ -10,6 +10,7 @@ import {
   Sparkles,
   TrendingUp,
   Trophy,
+  X,
 } from 'lucide-react';
 import type { PublicCity, PublicCityInsights } from '@baixometro/shared-types';
 import { Badge } from '../../../components/ui/badge';
@@ -24,12 +25,6 @@ import {
 import { Input } from '../../../components/ui/input';
 import { Skeleton } from '../../../components/ui/skeleton';
 import { formatCurrency, formatDate } from '../../../format';
-
-const BRAZIL_STATES = [
-  'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA',
-  'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN',
-  'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
-];
 
 const LOWERCASE_PARTICLES = new Set(['da', 'das', 'de', 'do', 'dos', 'e']);
 
@@ -78,98 +73,119 @@ export function CityRadarSection({
   error,
   onReload,
 }: CityRadarSectionProps) {
-  const [localCityInput, setLocalCityInput] = useState(city);
-
-  useEffect(() => {
-    setLocalCityInput(city);
-  }, [city]);
-
-  const handleCitySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (localCityInput.trim()) {
-      onCityChange(localCityInput.trim());
-    }
-  };
+  const [radarFilter, setRadarFilter] = useState('');
 
   const handleSelectQuickCity = (quickCity: string, quickState: string) => {
-    setLocalCityInput(quickCity);
+    setRadarFilter('');
     onCityChange(quickCity);
     onStateChange(quickState);
   };
 
+  const normalizedFilter = normalizeText(radarFilter);
+
+  const filteredSpikes = useMemo(() => {
+    if (!insights) return [];
+    if (!normalizedFilter) return insights.top_price_spikes;
+    return insights.top_price_spikes.filter(
+      (item) =>
+        normalizeText(item.product_name).includes(normalizedFilter) ||
+        normalizeText(item.store_name).includes(normalizedFilter),
+    );
+  }, [insights, normalizedFilter]);
+
+  const filteredStores = useMemo(() => {
+    if (!insights) return [];
+    if (!normalizedFilter) return insights.cheapest_stores;
+    return insights.cheapest_stores.filter((store) =>
+      normalizeText(store.store_name).includes(normalizedFilter),
+    );
+  }, [insights, normalizedFilter]);
+
+  const hasMultipleCities = cities.length > 1;
+
   return (
     <div className="flex flex-col gap-5">
-      {/* Seletor de Cidade / Estado */}
+      {/* Faixa limpa do Radar MVP (Fortaleza, CE + filtro interno + cidades dinâmicas) */}
       <Card className="border-[#27272a] bg-[#121215] p-4">
-        <form onSubmit={handleCitySubmit} className="flex flex-col gap-3">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <MapPin className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-400" />
-              <Input
-                type="text"
-                value={localCityInput}
-                onChange={(e) => setLocalCityInput(e.target.value)}
-                onBlur={() => {
-                  if (localCityInput.trim() && localCityInput !== city) {
-                    onCityChange(localCityInput.trim());
-                  }
-                }}
-                placeholder="Digite sua cidade (ex: Fortaleza)"
-                className="h-11 min-h-[44px] pl-10 rounded-lg bg-[#09090b] text-base sm:text-sm text-zinc-100 placeholder:text-zinc-500 border-[#27272a]"
-              />
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                <span className="whitespace-nowrap">
+                  {city}, {state} · MVP
+                </span>
+              </div>
+              <span className="text-xs text-zinc-400">
+                {hasMultipleCities
+                  ? `${cities.length} cidades ativas no radar colaborativo`
+                  : 'Mais cidades entram automaticamente a cada nova nota fiscal'}
+              </span>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <select
-                aria-label="Estado (UF)"
-                value={state}
-                onChange={(e) => onStateChange(e.target.value)}
-                className="h-11 min-h-[44px] rounded-lg border border-[#27272a] bg-[#09090b] px-3 text-base sm:text-sm font-medium text-zinc-200 outline-none focus:border-emerald-500 cursor-pointer text-center"
-              >
-                {BRAZIL_STATES.map((uf) => (
-                  <option key={uf} value={uf}>
-                    {uf}
-                  </option>
-                ))}
-              </select>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:min-w-[380px]">
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                <Input
+                  type="text"
+                  value={radarFilter}
+                  onChange={(e) => setRadarFilter(e.target.value)}
+                  placeholder={`Filtrar produto ou mercado em ${city}`}
+                  aria-label={`Filtrar produto ou mercado em ${city}`}
+                  className="h-11 min-h-[44px] rounded-lg border-[#27272a] bg-[#09090b] pl-10 pr-10 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
+                />
+                {radarFilter && (
+                  <button
+                    type="button"
+                    onClick={() => setRadarFilter('')}
+                    aria-label="Limpar filtro"
+                    className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
 
               <Button
-                type="submit"
-                variant="default"
-                className="h-11 min-h-[44px] px-5 text-xs font-bold gap-2 shrink-0 rounded-lg bg-[#10b981] text-zinc-950 hover:bg-[#10b981]/90"
+                type="button"
+                variant="secondary"
+                onClick={onReload}
+                className="h-11 min-h-[44px] shrink-0 gap-2 rounded-lg px-4 text-xs font-semibold"
                 disabled={loading}
               >
-                <Search className="h-4 w-4 stroke-[2.5]" />
-                <span>Atualizar Radar</span>
+                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <span>Atualizar</span>
               </Button>
             </div>
           </div>
 
-          {/* Cidades registradas dinamicamente no Radar */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-zinc-400">
-            <span className="text-zinc-400">Cidades no Radar:</span>
-            {cities.map((item) => {
-              const displayName = formatCityName(item.name);
-              const isSelected =
-                normalizeText(city) === normalizeText(item.name) &&
-                state.toUpperCase() === item.state.toUpperCase();
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectQuickCity(displayName, item.state)}
-                  className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-xs transition-colors ${
-                    isSelected
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium'
-                      : 'bg-zinc-800/70 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100'
-                  }`}
-                >
-                  {displayName}, {item.state}
-                </button>
-              );
-            })}
-          </div>
-        </form>
+          {/* Cidades registradas dinamicamente (aparecem quando houver mais de 1 município) */}
+          {hasMultipleCities && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-[#27272a]/70 pt-3 text-xs text-zinc-400">
+              <span className="text-zinc-400">Cidades no Radar:</span>
+              {cities.map((item) => {
+                const displayName = formatCityName(item.name);
+                const isSelected =
+                  normalizeText(city) === normalizeText(item.name) &&
+                  state.toUpperCase() === item.state.toUpperCase();
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectQuickCity(displayName, item.state)}
+                    className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-xs transition-colors ${
+                      isSelected
+                        ? 'border border-emerald-500/40 bg-emerald-500/20 font-medium text-emerald-300'
+                        : 'bg-zinc-800/70 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100'
+                    }`}
+                  >
+                    {displayName}, {item.state}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </Card>
 
       {/* Loading state */}
@@ -220,24 +236,30 @@ export function CityRadarSection({
                   variant="outline"
                   className="border-red-500/30 text-red-400 whitespace-nowrap shrink-0 px-2.5 py-1 text-xs font-semibold"
                 >
-                  {insights.top_price_spikes.length}{' '}
-                  {insights.top_price_spikes.length === 1 ? 'alta' : 'altas'}
+                  {filteredSpikes.length}{' '}
+                  {filteredSpikes.length === 1 ? 'alta' : 'altas'}
                 </Badge>
               </div>
             </CardHeader>
 
             <CardContent className="pt-4 flex-1 flex flex-col justify-start">
-              {insights.top_price_spikes.length === 0 ? (
+              {filteredSpikes.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 flex-1 text-center text-zinc-400">
                   <TrendingUp className="h-8 w-8 text-zinc-500 mb-2" />
-                  <p className="text-sm font-medium text-zinc-300">Nenhum aumento expressivo detectado</p>
+                  <p className="text-sm font-medium text-zinc-300">
+                    {radarFilter
+                      ? `Nenhuma alta encontrada para "${radarFilter}"`
+                      : 'Nenhum aumento expressivo detectado'}
+                  </p>
                   <p className="text-xs text-zinc-400 mt-1 max-w-xs">
-                    Não há registros de aumentos repentinos de preço nesta cidade nos últimos 30 dias.
+                    {radarFilter
+                      ? 'Tente outro termo ou limpe o filtro para ver todos os produtos.'
+                      : 'Não há registros de aumentos repentinos de preço nesta cidade nos últimos 30 dias.'}
                   </p>
                 </div>
               ) : (
                 <div className="divide-y divide-zinc-800/70">
-                  {insights.top_price_spikes.map((product, idx) => (
+                  {filteredSpikes.map((product, idx) => (
                     <div
                       key={`${product.product_id}-${idx}`}
                       className="flex items-start sm:items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
@@ -303,24 +325,30 @@ export function CityRadarSection({
                   variant="outline"
                   className="border-emerald-500/30 text-emerald-400 whitespace-nowrap shrink-0 px-2.5 py-1 text-xs font-semibold"
                 >
-                  {insights.cheapest_stores.length}{' '}
-                  {insights.cheapest_stores.length === 1 ? 'loja' : 'lojas'}
+                  {filteredStores.length}{' '}
+                  {filteredStores.length === 1 ? 'loja' : 'lojas'}
                 </Badge>
               </div>
             </CardHeader>
 
             <CardContent className="pt-4 flex-1 flex flex-col justify-start">
-              {insights.cheapest_stores.length === 0 ? (
+              {filteredStores.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 flex-1 text-center text-zinc-400">
                   <Building2 className="h-8 w-8 text-zinc-500 mb-2" />
-                  <p className="text-sm font-medium text-zinc-300">Ainda sem dados suficientes</p>
+                  <p className="text-sm font-medium text-zinc-300">
+                    {radarFilter
+                      ? `Nenhum mercado encontrado para "${radarFilter}"`
+                      : 'Ainda sem dados suficientes'}
+                  </p>
                   <p className="text-xs text-zinc-400 mt-1 max-w-xs">
-                    Seja o primeiro a doar notas de supermercados em {city} para desbloquear o ranking!
+                    {radarFilter
+                      ? 'Tente outro termo ou limpe o filtro para ver o ranking completo.'
+                      : `Seja o primeiro a doar notas de supermercados em ${city} para desbloquear o ranking!`}
                   </p>
                 </div>
               ) : (
                 <div className="divide-y divide-zinc-800/70">
-                  {insights.cheapest_stores.map((store, index) => {
+                  {filteredStores.map((store, index) => {
                     const isFirst = index === 0;
                     return (
                       <div

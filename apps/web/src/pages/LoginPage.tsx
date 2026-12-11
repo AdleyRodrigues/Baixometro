@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import {
   AlertCircle,
   ArrowRight,
+  Eye,
+  EyeOff,
   Lock,
   LogIn,
   Mail,
@@ -36,6 +38,7 @@ export default function LoginPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,6 +48,7 @@ export default function LoginPage() {
 
   const handleModeSwitch = (nextMode: AuthMode) => {
     setMode(nextMode);
+    setShowPassword(false);
     setError(null);
   };
 
@@ -244,7 +248,7 @@ export default function LoginPage() {
                 <Input
                   id="auth-password"
                   name="password"
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   placeholder={
                     mode === 'register'
                       ? 'Mínimo de 6 caracteres'
@@ -255,9 +259,21 @@ export default function LoginPage() {
                   autoComplete={
                     mode === 'login' ? 'current-password' : 'new-password'
                   }
-                  className="pl-10"
+                  className="pl-10 pr-12"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                  className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]/50"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
               </div>
             </div>
 
