@@ -257,6 +257,8 @@ pub fn parse_sefaz_html(
     Ok(ImportedReceipt {
         store_name,
         store_cnpj,
+        store_city: None,
+        store_state: None,
         issued_at,
         access_key,
         items,

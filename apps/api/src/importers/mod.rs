@@ -39,6 +39,8 @@ pub struct ImportedItem {
 pub struct ImportedReceipt {
     pub store_name: String,
     pub store_cnpj: Option<String>,
+    pub store_city: Option<String>,
+    pub store_state: Option<String>,
     pub issued_at: DateTime<Utc>,
     pub access_key: String,
     pub items: Vec<ImportedItem>,
@@ -68,6 +70,10 @@ mod tests {
         <CNPJ>07123456000188</CNPJ>
         <xNome>MERCADINHO SAO LUIZ LTDA</xNome>
         <xFant>Supermercado São Luiz</xFant>
+        <enderEmit>
+          <xMun>Fortaleza</xMun>
+          <UF>CE</UF>
+        </enderEmit>
       </emit>
       <det nItem="1">
         <prod>
@@ -134,6 +140,8 @@ mod tests {
             parse_nfce_xml(SAMPLE_CEARA_XML).expect("Deve parsear XML válido da SEFAZ-CE");
         assert_eq!(receipt.store_name, "Supermercado São Luiz");
         assert_eq!(receipt.store_cnpj.as_deref(), Some("07123456000188"));
+        assert_eq!(receipt.store_city.as_deref(), Some("FORTALEZA"));
+        assert_eq!(receipt.store_state.as_deref(), Some("CE"));
         assert_eq!(
             receipt.access_key,
             "23261007123456000188650010000456781000456789"

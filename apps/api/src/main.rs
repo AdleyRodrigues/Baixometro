@@ -141,6 +141,10 @@ async fn main() -> anyhow::Result<()> {
             get(routes::public_prices::get_public_insights),
         )
         .route(
+            "/public/cities",
+            get(routes::public_prices::list_public_cities),
+        )
+        .route(
             "/categories",
             get(routes::categories::list_categories).post(
                 routes::categories::create_category

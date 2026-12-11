@@ -94,6 +94,12 @@ pub struct CreateReceipt {
     #[serde(default)]
     #[ts(optional)]
     pub store_cnpj: Option<String>,
+    #[serde(default)]
+    #[ts(optional)]
+    pub store_city: Option<String>,
+    #[serde(default)]
+    #[ts(optional)]
+    pub store_state: Option<String>,
     pub issued_at: DateTime<Utc>,
     #[serde(default)]
     #[ts(optional)]

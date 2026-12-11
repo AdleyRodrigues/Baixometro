@@ -271,6 +271,8 @@ fn imported_to_create_receipt(imported: ImportedReceipt) -> CreateReceipt {
     CreateReceipt {
         store_name: imported.store_name,
         store_cnpj: imported.store_cnpj,
+        store_city: imported.store_city,
+        store_state: imported.store_state,
         issued_at: imported.issued_at,
         access_key: if imported.access_key.trim().is_empty() {
             None

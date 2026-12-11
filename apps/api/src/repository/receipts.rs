@@ -6,6 +6,7 @@ use crate::{
     error::{AppError, AppResult},
     models::{CreateReceipt, Receipt, ReceiptDetail, ReceiptItem, Store},
     repository::{
+        cities::ensure_city,
         products::{compute_price_per_kg_l, match_or_create_product},
         stores::find_or_create_store,
     },
@@ -160,7 +161,40 @@ pub async fn save_receipt_with_items(
         }
     }
 
-    let store = find_or_create_store(&mut tx, store_name, payload.store_cnpj.as_deref()).await?;
+    let mut store =
+        find_or_create_store(&mut tx, store_name, payload.store_cnpj.as_deref()).await?;
+
+    // MVP Ceara: se a BrasilAPI nao resolveu a cidade, aceita a cidade/UF informada
+    // manualmente na nota e grava no estabelecimento.
+    if store.city.is_none() || store.state.is_none() {
+        let manual_city = payload
+            .store_city
+            .as_deref()
+            .map(str::trim)
+            .filter(|city| !city.is_empty());
+        let manual_state = payload
+            .store_state
+            .as_deref()
+            .map(|state| state.trim().to_uppercase())
+            .filter(|state| state.len() == 2);
+
+        if let (Some(city), Some(state)) = (manual_city, manual_state) {
+            let city_upper = city.to_uppercase();
+            sqlx::query("UPDATE stores SET city = $1, state = $2 WHERE id = $3")
+                .bind(&city_upper)
+                .bind(&state)
+                .bind(store.id)
+                .execute(&mut *tx)
+                .await?;
+            store.city = Some(city_upper);
+            store.state = Some(state);
+        }
+    }
+
+    // Confere a cidade no registro de municipios: se ainda nao existir, cadastra.
+    if let (Some(city), Some(state)) = (store.city.as_deref(), store.state.as_deref()) {
+        ensure_city(&mut tx, city, state).await?;
+    }
 
     let receipt = sqlx::query_as::<_, Receipt>(
         r#"

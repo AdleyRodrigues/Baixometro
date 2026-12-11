@@ -24,6 +24,7 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
 
     let mut current_tag = String::new();
     let mut in_emit = false;
+    let mut in_ender_emit = false;
     let mut in_ide = false;
     let mut in_det = false;
     let mut in_prod = false;
@@ -31,6 +32,8 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
     let mut store_xnome = String::new();
     let mut store_xfant = String::new();
     let mut store_cnpj: Option<String> = None;
+    let mut store_city: Option<String> = None;
+    let mut store_state: Option<String> = None;
     let mut access_key = String::new();
     let mut issued_at: Option<chrono::DateTime<Utc>> = None;
 
@@ -60,6 +63,7 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
                         }
                     }
                     "emit" => in_emit = true,
+                    "enderEmit" if in_emit => in_ender_emit = true,
                     "ide" => in_ide = true,
                     "det" => {
                         in_det = true;
@@ -76,7 +80,11 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
             Ok(Event::End(ref e)) => {
                 let local = local_tag_name(e.name().as_ref());
                 match local.as_str() {
-                    "emit" => in_emit = false,
+                    "emit" => {
+                        in_emit = false;
+                        in_ender_emit = false;
+                    }
+                    "enderEmit" => in_ender_emit = false,
                     "ide" => in_ide = false,
                     "prod" => in_prod = false,
                     "det" => {
@@ -117,17 +125,35 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
                 }
 
                 if in_emit {
-                    match current_tag.as_str() {
-                        "xNome" if store_xnome.is_empty() => store_xnome = val.to_string(),
-                        "xFant" if store_xfant.is_empty() => store_xfant = val.to_string(),
-                        "CNPJ" if store_cnpj.is_none() => {
-                            let digits: String =
-                                val.chars().filter(|c| c.is_ascii_digit()).collect();
-                            if !digits.is_empty() {
-                                store_cnpj = Some(digits);
+                    if in_ender_emit {
+                        match current_tag.as_str() {
+                            "xMun" if store_city.is_none() => {
+                                let normalized = collapse_whitespace(val).to_uppercase();
+                                if !normalized.is_empty() {
+                                    store_city = Some(normalized);
+                                }
                             }
+                            "UF" if store_state.is_none() => {
+                                let uf = val.trim().to_uppercase();
+                                if uf.len() == 2 {
+                                    store_state = Some(uf);
+                                }
+                            }
+                            _ => {}
                         }
-                        _ => {}
+                    } else {
+                        match current_tag.as_str() {
+                            "xNome" if store_xnome.is_empty() => store_xnome = val.to_string(),
+                            "xFant" if store_xfant.is_empty() => store_xfant = val.to_string(),
+                            "CNPJ" if store_cnpj.is_none() => {
+                                let digits: String =
+                                    val.chars().filter(|c| c.is_ascii_digit()).collect();
+                                if !digits.is_empty() {
+                                    store_cnpj = Some(digits);
+                                }
+                            }
+                            _ => {}
+                        }
                     }
                 } else if in_ide {
                     if (current_tag == "dhEmi" || current_tag == "dEmi") && issued_at.is_none() {
@@ -184,6 +210,8 @@ pub fn parse_nfce_xml(xml: &str) -> Result<ImportedReceipt, AppError> {
     Ok(ImportedReceipt {
         store_name,
         store_cnpj,
+        store_city,
+        store_state,
         issued_at: issued_at.unwrap_or_else(Utc::now),
         access_key,
         items,

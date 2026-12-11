@@ -49,6 +49,15 @@ pub struct CheapestStore {
     pub observation_count: i64,
 }
 
+/// Município atendido no Radar público (`GET /public/cities`).
+#[derive(Debug, Clone, Serialize, FromRow, TS)]
+#[ts(export)]
+pub struct PublicCity {
+    pub id: Uuid,
+    pub name: String,
+    pub state: String,
+}
+
 /// Painel público geolocalizado de preços e estabelecimentos (`GET /public/insights?city=...&state=...`).
 #[derive(Debug, Clone, Serialize, TS)]
 #[ts(export)]

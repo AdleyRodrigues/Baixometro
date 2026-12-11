@@ -8,7 +8,10 @@ use serde::Deserialize;
 
 use crate::{
     error::AppResult,
-    models::{CheapestStore, PriceSpikeProduct, PublicCityInsights, PublicPriceSearchItem},
+    models::{
+        CheapestStore, PriceSpikeProduct, PublicCity, PublicCityInsights, PublicPriceSearchItem,
+    },
+    repository::cities::list_cities,
     AppState,
 };
 
@@ -217,4 +220,11 @@ pub async fn get_public_insights(
         top_price_spikes,
         cheapest_stores,
     }))
+}
+
+/// `GET /public/cities` — Lista as cidades já cadastradas no Radar público.
+/// O MVP inicia com Fortaleza/CE e novas cidades são registradas automaticamente ao salvar notas.
+pub async fn list_public_cities(State(state): State<AppState>) -> AppResult<Json<Vec<PublicCity>>> {
+    let cities = list_cities(&state.pool).await?;
+    Ok(Json(cities))
 }
