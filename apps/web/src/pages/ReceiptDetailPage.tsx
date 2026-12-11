@@ -141,7 +141,7 @@ export default function ReceiptDetailPage() {
             <div className="mt-0.5 text-2xl font-bold tracking-tight text-[#10b981]">
               {formatCurrency(detail.total_amount)}
             </div>
-            <span className="hidden text-[11px] text-zinc-400 sm:inline">
+            <span className="hidden text-xs text-zinc-400 sm:inline">
               {detail.items.length === 1 ? '1 item registrado' : `${detail.items.length} itens registrados`}
             </span>
           </div>
@@ -160,7 +160,7 @@ export default function ReceiptDetailPage() {
               Preços unitários e subtotais registrados nesta compra
             </CardDescription>
           </div>
-          <Badge variant="default">
+          <Badge variant="default" className="whitespace-nowrap shrink-0">
             {detail.items.length} {detail.items.length === 1 ? 'item' : 'itens'}
           </Badge>
         </CardHeader>
@@ -176,21 +176,21 @@ export default function ReceiptDetailPage() {
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-[#27272a] bg-[#18181b] text-[11px] font-bold text-zinc-300">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#27272a] bg-[#18181b] text-xs font-bold text-zinc-300">
                         {idx + 1}
                       </span>
                       <span className="text-sm font-semibold text-zinc-100">
                         {item.description}
                       </span>
                       {cat && (
-                        <Badge variant="secondary" className="gap-1">
+                        <Badge variant="secondary" className="gap-1 whitespace-nowrap shrink-0">
                           <span>{cat.icon}</span>
                           <span>{cat.name}</span>
                         </Badge>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-7 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-8 text-xs text-zinc-400">
                       <span>
                         Preço unitário:{' '}
                         <strong className="text-[#10b981]">
@@ -198,14 +198,26 @@ export default function ReceiptDetailPage() {
                         </strong>{' '}
                         /{item.unit}
                       </span>
-                      <span>• Qtd: {item.quantity} {item.unit}</span>
-                      {item.gtin && <span className="font-mono text-[11px]">• GTIN: {item.gtin}</span>}
+                      <span className="hidden sm:inline" aria-hidden="true">
+                        •
+                      </span>
+                      <span>
+                        Qtd: {item.quantity} {item.unit}
+                      </span>
+                      {item.gtin && (
+                        <>
+                          <span className="hidden sm:inline" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="font-mono text-xs">GTIN: {item.gtin}</span>
+                        </>
+                      )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#27272a]/60 pl-7 pt-2 sm:border-t-0 sm:pl-0 sm:pt-0 sm:block sm:text-right shrink-0">
-                    <div className="text-[11px] text-zinc-400">Subtotal do item</div>
-                    <div className="text-base font-bold text-zinc-100">
+                  <div className="flex items-center justify-between border-t border-[#27272a]/60 pl-8 pt-2 sm:border-t-0 sm:pl-0 sm:pt-0 sm:block sm:text-right shrink-0">
+                    <div className="text-xs text-zinc-400">Subtotal do item</div>
+                    <div className="whitespace-nowrap text-base font-bold text-zinc-100">
                       {formatCurrency(item.total_price)}
                     </div>
                   </div>
