@@ -52,14 +52,14 @@ export default function SettingsSupportPage() {
       <div className="space-y-1">
         <Link
           to="/settings"
-          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Voltar para Ajustes</span>
         </Link>
         <div className="flex items-center gap-2">
-          <Heart className="h-5 w-5 fill-[#10b981]/20 text-[#10b981]" />
-          <h1 className="text-xl font-bold tracking-tight text-zinc-50">
+          <Heart className="h-5 w-5 fill-primary/20 text-primary" />
+          <h1 className="text-xl font-bold tracking-tight text-foreground">
             Apoie o Baixômetro
           </h1>
           <Badge variant="default" className="gap-1">
@@ -67,23 +67,23 @@ export default function SettingsSupportPage() {
             <span>Open Source</span>
           </Badge>
         </div>
-        <p className="text-sm text-zinc-300">
+        <p className="text-sm text-muted-foreground">
           Ajude a manter o projeto livre, gratuito e sem anúncios para toda a comunidade
         </p>
       </div>
 
       {/* Sobre o Projeto */}
-      <Card className="border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/10 via-[#121215] to-[#121215]">
+      <Card className="border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Heart className="h-4 w-4 text-[#10b981]" />
+            <Heart className="h-4 w-4 text-primary" />
             <span>Por que apoiar?</span>
           </CardTitle>
           <CardDescription>
             Transparência de preços feita de consumidores para consumidores
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
+        <CardContent className="space-y-2.5 text-sm leading-relaxed text-muted-foreground">
           <p>
             O <strong>Baixômetro</strong> é um projeto 100% <strong>código aberto e gratuito</strong>,
             criado para ajudar famílias e moradores a acompanharem a variação real dos preços nos
@@ -101,7 +101,7 @@ export default function SettingsSupportPage() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-base">
-              <QrCode className="h-4 w-4 text-[#10b981]" />
+              <QrCode className="h-4 w-4 text-primary" />
               <span>Doação Rápida via Pix</span>
             </CardTitle>
             <CardDescription>
@@ -110,11 +110,11 @@ export default function SettingsSupportPage() {
           </CardHeader>
 
           <CardContent className="space-y-3">
-            <div className="rounded-xl border border-[#27272a] bg-[#09090b] p-3.5">
-              <div className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+            <div className="rounded-xl border border-border bg-background p-3.5">
+              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                 Chave Pix (E-mail / Aleatória)
               </div>
-              <div className="mt-1 break-all font-mono text-sm font-semibold text-zinc-100">
+              <div className="mt-1 break-all font-mono text-sm font-semibold text-foreground">
                 {PIX_KEY}
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function SettingsSupportPage() {
             rel="noreferrer"
             className={cn(buttonVariants({ variant: 'secondary' }))}
           >
-            <Coffee className="h-4 w-4 text-[#10b981]" />
+            <Coffee className="h-4 w-4 text-primary" />
             <span>Apoiar no Ko-fi</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>

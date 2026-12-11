@@ -68,14 +68,14 @@ export function CategoryFormModal({
 
         <form onSubmit={onSubmit} className="space-y-4">
           {modalError && (
-            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span>{modalError}</span>
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="cat-name" className="block text-xs font-medium text-zinc-300">
+            <label htmlFor="cat-name" className="block text-xs font-medium text-muted-foreground">
               Nome da Categoria *
             </label>
             <Input
@@ -89,7 +89,7 @@ export function CategoryFormModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="cat-icon" className="block text-xs font-medium text-zinc-300">
+            <label htmlFor="cat-icon" className="block text-xs font-medium text-muted-foreground">
               Ícone (Emoji)
             </label>
             <div className="flex flex-wrap gap-1.5 pb-1">
@@ -100,8 +100,8 @@ export function CategoryFormModal({
                   onClick={() => setIcon(emoji)}
                   className={`flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border text-lg transition-colors ${
                     icon === emoji
-                      ? 'border-[#10b981] bg-[#10b981]/15'
-                      : 'border-[#27272a] bg-[#09090b] hover:bg-zinc-800'
+                      ? 'border-primary bg-primary/15'
+                      : 'border-border bg-background hover:bg-accent'
                   }`}
                 >
                   {emoji}
@@ -118,7 +118,7 @@ export function CategoryFormModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="cat-color" className="block text-xs font-medium text-zinc-300">
+            <label htmlFor="cat-color" className="block text-xs font-medium text-muted-foreground">
               Cor de Destaque
             </label>
             <div className="flex flex-wrap items-center gap-2">
@@ -141,7 +141,7 @@ export function CategoryFormModal({
                 type="color"
                 value={color}
                 onChange={(e) => setColor(e.target.value)}
-                className="h-11 w-14 min-h-[44px] cursor-pointer rounded-md border border-[#27272a] bg-[#09090b] p-1"
+                className="h-11 w-14 min-h-[44px] cursor-pointer rounded-md border border-border bg-background p-1"
               />
             </div>
           </div>

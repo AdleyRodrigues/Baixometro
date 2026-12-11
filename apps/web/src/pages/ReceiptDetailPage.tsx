@@ -64,7 +64,7 @@ export default function ReceiptDetailPage() {
   if (error || !detail) {
     return (
       <Card className="p-5 space-y-4">
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-300">
+        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-destructive">
           {error ?? 'Nota fiscal não encontrada'}
         </div>
         <Link to="/receipts" className={cn(buttonVariants({ variant: 'secondary' }))}>
@@ -88,7 +88,7 @@ export default function ReceiptDetailPage() {
       <div>
         <Link
           to="/receipts"
-          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Voltar ao Histórico de Notas</span>
@@ -96,25 +96,25 @@ export default function ReceiptDetailPage() {
       </div>
 
       {/* Card 1: Dados do Mercado e Total da Nota */}
-      <Card className="border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/10 via-[#121215] to-[#121215]">
+      <Card className="border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/15 text-[#10b981]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary">
                 <Store className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-lg font-bold tracking-tight text-zinc-50">
+                <h1 className="text-lg font-bold tracking-tight text-foreground">
                   {detail.store.name}
                 </h1>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                    <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                     Emitida em {formatDate(detail.issued_at)}
                   </span>
                   {detail.store.cnpj && (
                     <span className="inline-flex items-center gap-1">
-                      <Building2 className="h-3.5 w-3.5 text-zinc-500" />
+                      <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
                       CNPJ: {detail.store.cnpj}
                     </span>
                   )}
@@ -123,25 +123,25 @@ export default function ReceiptDetailPage() {
             </div>
 
             {detail.access_key && (
-              <div className="mt-2 flex items-start gap-2 rounded-lg border border-[#27272a] bg-[#09090b]/80 px-3 py-2 text-xs text-zinc-400">
-                <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10b981]" />
+              <div className="mt-2 flex items-start gap-2 rounded-lg border border-border bg-background/80 px-3 py-2 text-xs text-muted-foreground">
+                <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                 <div className="break-all">
-                  <span className="text-zinc-300">Código do Cupom Fiscal: </span>
-                  <strong className="font-mono text-zinc-100">{detail.access_key}</strong>
+                  <span className="text-muted-foreground">Código do Cupom Fiscal: </span>
+                  <strong className="font-mono text-foreground">{detail.access_key}</strong>
                 </div>
               </div>
             )}
           </div>
 
-          <div className="flex flex-row items-center justify-between border-t border-[#27272a] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-zinc-400">
-              <ReceiptText className="h-3.5 w-3.5 text-[#10b981]" />
+          <div className="flex flex-row items-center justify-between border-t border-border pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <ReceiptText className="h-3.5 w-3.5 text-primary" />
               <span>Total da Nota</span>
             </span>
-            <div className="mt-0.5 text-2xl font-bold tracking-tight text-[#10b981]">
+            <div className="mt-0.5 text-2xl font-bold tracking-tight text-primary">
               {formatCurrency(detail.total_amount)}
             </div>
-            <span className="hidden text-xs text-zinc-400 sm:inline">
+            <span className="hidden text-xs text-muted-foreground sm:inline">
               {detail.items.length === 1 ? '1 item registrado' : `${detail.items.length} itens registrados`}
             </span>
           </div>
@@ -153,7 +153,7 @@ export default function ReceiptDetailPage() {
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2">
-              <Package className="h-4 w-4 text-[#10b981]" />
+              <Package className="h-4 w-4 text-primary" />
               <span>Itens da Nota Fiscal ({detail.items.length})</span>
             </CardTitle>
             <CardDescription>
@@ -172,14 +172,14 @@ export default function ReceiptDetailPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col gap-2.5 rounded-xl border border-[#27272a]/90 bg-[#09090b]/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2.5 rounded-xl border border-border/90 bg-background/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-[#27272a] bg-[#18181b] text-xs font-bold text-zinc-300">
+                      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-xs font-bold text-muted-foreground">
                         {idx + 1}
                       </span>
-                      <span className="text-sm font-semibold text-zinc-100">
+                      <span className="text-sm font-semibold text-foreground">
                         {item.description}
                       </span>
                       {cat && (
@@ -190,10 +190,10 @@ export default function ReceiptDetailPage() {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-8 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-8 text-xs text-muted-foreground">
                       <span>
                         Preço unitário:{' '}
-                        <strong className="text-[#10b981]">
+                        <strong className="text-primary">
                           {formatCurrency(item.unit_price)}
                         </strong>{' '}
                         /{item.unit}
@@ -215,9 +215,9 @@ export default function ReceiptDetailPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#27272a]/60 pl-8 pt-2 sm:border-t-0 sm:pl-0 sm:pt-0 sm:block sm:text-right shrink-0">
-                    <div className="text-xs text-zinc-400">Subtotal do item</div>
-                    <div className="whitespace-nowrap text-base font-bold text-zinc-100">
+                  <div className="flex items-center justify-between border-t border-border/60 pl-8 pt-2 sm:border-t-0 sm:pl-0 sm:pt-0 sm:block sm:text-right shrink-0">
+                    <div className="text-xs text-muted-foreground">Subtotal do item</div>
+                    <div className="whitespace-nowrap text-base font-bold text-foreground">
                       {formatCurrency(item.total_price)}
                     </div>
                   </div>

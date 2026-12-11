@@ -106,27 +106,27 @@ export default function LoginPage() {
     >
       {/* Hero / Branding */}
       <div className="mb-6 flex flex-col items-center text-center">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#10b981]/30 bg-[#10b981]/15 text-[#10b981] shadow-[0_0_24px_rgba(16,185,129,0.18)]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-primary shadow-[0_0_24px_rgba(16,185,129,0.18)]">
           <TrendingDown className="h-6 w-6 stroke-[2.25]" />
         </div>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-50">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             Baixômetro
           </h1>
           <Badge variant="default" className="text-[10px] uppercase tracking-wider">
             Radar de Preços
           </Badge>
         </div>
-        <p className="mt-1.5 max-w-xs text-sm text-zinc-300">
+        <p className="mt-1.5 max-w-xs text-sm text-muted-foreground">
           Acompanhe preços reais de supermercado pelo cupom fiscal e descubra onde cada produto está mais barato.
         </p>
       </div>
 
-      <Card className="border-[#27272a] bg-[#121215]/95 shadow-2xl">
+      <Card className="border-border bg-card/95 shadow-2xl">
         <CardHeader className="space-y-4 pb-4">
           {/* Segmented Control: Entrar / Criar Conta */}
           <div
-            className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#27272a] bg-[#09090b] p-1"
+            className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-background p-1"
             role="tablist"
             aria-label="Modo de autenticação"
           >
@@ -138,8 +138,8 @@ export default function LoginPage() {
               className={cn(
                 'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
                 mode === 'login'
-                  ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200',
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
               )}
             >
               <LogIn className="h-3.5 w-3.5" />
@@ -153,8 +153,8 @@ export default function LoginPage() {
               className={cn(
                 'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
                 mode === 'register'
-                  ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200',
+                  ? 'bg-primary text-primary-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
               )}
             >
               <UserPlus className="h-3.5 w-3.5" />
@@ -163,12 +163,12 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <CardTitle className="text-base text-zinc-100">
+            <CardTitle className="text-base text-foreground">
               {mode === 'login'
                 ? 'Acesse sua conta'
                 : 'Crie sua conta gratuita'}
             </CardTitle>
-            <CardDescription className="mt-0.5 text-sm text-zinc-300">
+            <CardDescription className="mt-0.5 text-sm text-muted-foreground">
               {mode === 'login'
                 ? 'Entre com seu e-mail e senha para ver seu histórico de cupons e preços.'
                 : 'Comece do zero lendo o QR Code do seu cupom fiscal.'}
@@ -181,9 +181,9 @@ export default function LoginPage() {
             {error && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300"
+                className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
                 <span>{error}</span>
               </div>
             )}
@@ -192,12 +192,12 @@ export default function LoginPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="auth-name"
-                  className="block text-sm font-medium text-zinc-200"
+                  className="block text-sm font-medium text-foreground"
                 >
                   Seu nome
                 </label>
                 <div className="relative">
-                  <UserIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                  <UserIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     id="auth-name"
                     name="name"
@@ -216,12 +216,12 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="auth-email"
-                className="block text-sm font-medium text-zinc-200"
+                className="block text-sm font-medium text-foreground"
               >
                 E-mail
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="auth-email"
                   name="email"
@@ -239,12 +239,12 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="auth-password"
-                className="block text-sm font-medium text-zinc-200"
+                className="block text-sm font-medium text-foreground"
               >
                 Senha
               </label>
               <div className="relative">
-                <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="auth-password"
                   name="password"
@@ -266,7 +266,7 @@ export default function LoginPage() {
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                  className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]/50"
+                  className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -297,8 +297,8 @@ export default function LoginPage() {
               )}
             </Button>
 
-            <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-zinc-300">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#10b981]" />
+            <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-muted-foreground">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
               <span>Sua senha e sua conta são protegidas</span>
             </div>
           </form>

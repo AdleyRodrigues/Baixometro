@@ -28,38 +28,38 @@ export function DuplicateReceiptAlertModal({
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/15 text-amber-400">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/15 text-amber-700 dark:text-amber-400">
             <AlertTriangle className="h-5 w-5" />
           </div>
-          <DialogTitle className="text-base text-zinc-100">
+          <DialogTitle className="text-base text-foreground">
             Nota Já Registrada Anteriormente
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-400">
+          <DialogDescription className="text-xs text-muted-foreground">
             Esta nota fiscal (mesma chave de 44 dígitos) já está cadastrada no seu histórico de compras.
           </DialogDescription>
         </DialogHeader>
 
         {duplicateReceipt && (
-          <div className="space-y-2 rounded-xl border border-[#27272a] bg-[#09090b] p-3 text-xs text-zinc-300">
+          <div className="space-y-2 rounded-xl border border-border bg-background p-3 text-xs text-muted-foreground">
             <div className="flex justify-between">
-              <span className="text-zinc-400">Mercado:</span>
-              <strong className="text-zinc-100">{duplicateReceipt.store.name}</strong>
+              <span className="text-muted-foreground">Mercado:</span>
+              <strong className="text-foreground">{duplicateReceipt.store.name}</strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-zinc-400">Data de Emissão:</span>
-              <span className="text-zinc-200">
+              <span className="text-muted-foreground">Data de Emissão:</span>
+              <span className="text-foreground">
                 {formatDate(duplicateReceipt.issued_at)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-zinc-400">Valor Total:</span>
-              <strong className="text-[#10b981]">
+              <span className="text-muted-foreground">Valor Total:</span>
+              <strong className="text-primary">
                 {formatCurrency(duplicateReceipt.total_amount)}
               </strong>
             </div>
             <div className="flex justify-between">
-              <span className="text-zinc-400">Total de Itens:</span>
-              <span className="text-zinc-200">{duplicateReceipt.items.length} itens</span>
+              <span className="text-muted-foreground">Total de Itens:</span>
+              <span className="text-foreground">{duplicateReceipt.items.length} itens</span>
             </div>
           </div>
         )}

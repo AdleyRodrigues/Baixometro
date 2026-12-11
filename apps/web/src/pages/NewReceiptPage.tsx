@@ -152,13 +152,13 @@ export default function NewReceiptPage() {
         className="flex flex-col gap-4"
       >
         {/* Passo Principal em Destaque: Ler QR Code com a câmera */}
-        <Card className="border-emerald-500/35 bg-gradient-to-br from-[#10b981]/12 via-[#121215] to-[#121215]">
+        <Card className="border-primary/35 bg-gradient-to-br from-primary/12 via-card to-card">
           <CardContent className="flex flex-col gap-4 p-5">
             <div className="space-y-1.5">
-              <h1 className="text-xl font-bold tracking-tight text-zinc-50 leading-tight">
+              <h1 className="text-xl font-bold tracking-tight text-foreground leading-tight">
                 {accessKey ? 'Revisar Cupom Importado' : 'Nova Nota Fiscal'}
               </h1>
-              <p className="text-sm leading-relaxed text-zinc-300">
+              <p className="text-sm leading-relaxed text-muted-foreground">
                 {accessKey
                   ? 'Confira os produtos e preços encontrados antes de salvar.'
                   : 'Aponte a câmera para o QR Code no final do cupom fiscal. Os produtos e preços serão preenchidos automaticamente.'}
@@ -174,9 +174,9 @@ export default function NewReceiptPage() {
                 className="min-h-[52px] w-full gap-2.5 px-6 text-base font-bold sm:w-auto"
               >
                 {importing ? (
-                  <Loader2 className="h-5 w-5 animate-spin text-zinc-950" />
+                  <Loader2 className="h-5 w-5 animate-spin text-primary-foreground" />
                 ) : (
-                  <QrCode className="h-5 w-5 text-zinc-950" />
+                  <QrCode className="h-5 w-5 text-primary-foreground" />
                 )}
                 <span>
                   {importing ? 'Lendo cupom fiscal...' : 'Ler QR Code da nota com a câmera'}
@@ -184,38 +184,38 @@ export default function NewReceiptPage() {
               </Button>
             </div>
 
-            <p className="text-sm text-zinc-300">
+            <p className="text-sm text-muted-foreground">
               Mais rápido e sem precisar digitar os itens da compra.
             </p>
           </CardContent>
         </Card>
 
         {/* Bloco Expansível Secundário (Divulgação Progressiva): Outras formas de cadastrar */}
-        <Card className="border-[#27272a] bg-[#121215]/90">
+        <Card className="border-border bg-card/90">
           <button
             type="button"
             aria-expanded={showOtherMethods}
             onClick={() => setShowOtherMethods((prev) => !prev)}
-            className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#18181b]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]/50"
+            className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
           >
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-zinc-100">
+              <p className="text-sm font-semibold text-foreground">
                 Outras formas de cadastrar
               </p>
-              <p className="text-sm text-zinc-400">
+              <p className="text-sm text-muted-foreground">
                 Enviar arquivo do cupom ou digitar os itens à mão
               </p>
             </div>
             <ChevronDown
               className={cn(
-                'h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200',
-                showOtherMethods && 'rotate-180 text-[#10b981]',
+                'h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200',
+                showOtherMethods && 'rotate-180 text-primary',
               )}
             />
           </button>
 
           {showOtherMethods && (
-            <CardContent className="flex flex-col gap-2.5 border-t border-[#27272a]/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
+            <CardContent className="flex flex-col gap-2.5 border-t border-border/70 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
               <Button
                 type="button"
                 variant="secondary"
@@ -223,7 +223,7 @@ export default function NewReceiptPage() {
                 disabled={importing}
                 className="min-h-[44px] w-full gap-2 text-sm sm:w-auto"
               >
-                <FileUp className="h-4 w-4 text-[#10b981]" />
+                <FileUp className="h-4 w-4 text-primary" />
                 <span>Importar XML</span>
               </Button>
 
@@ -235,10 +235,10 @@ export default function NewReceiptPage() {
                 className={cn(
                   'min-h-[44px] w-full gap-2 text-sm sm:w-auto',
                   isFormVisible &&
-                    'border-[#10b981]/50 bg-[#10b981]/15 text-emerald-300',
+                    'border-primary/50 bg-primary/15 text-primary',
                 )}
               >
-                <PencilLine className="h-4 w-4 text-[#10b981]" />
+                <PencilLine className="h-4 w-4 text-primary" />
                 <span>{isFormVisible ? 'Formulário manual aberto' : 'Digitar manualmente'}</span>
               </Button>
 
@@ -248,9 +248,9 @@ export default function NewReceiptPage() {
                   variant="ghost"
                   onClick={() => triggerWithConsent('sample')}
                   disabled={importing}
-                  className="min-h-[44px] w-full text-sm text-zinc-400 hover:text-zinc-200 sm:w-auto"
+                  className="min-h-[44px] w-full text-sm text-muted-foreground hover:text-foreground sm:w-auto"
                 >
-                  <Sparkles className="h-4 w-4 text-zinc-400" />
+                  <Sparkles className="h-4 w-4 text-muted-foreground" />
                   <span>Testar cupom exemplo (dev)</span>
                 </Button>
               )}
@@ -260,34 +260,34 @@ export default function NewReceiptPage() {
 
         {/* Indicador de carregamento / consulta ao portal oficial */}
         {importing && (
-          <div className="flex items-center gap-3 rounded-xl border border-emerald-500/35 bg-emerald-950/20 p-3.5 text-sm text-emerald-200 animate-pulse">
-            <Loader2 className="h-5 w-5 animate-spin text-[#10b981] shrink-0" />
+          <div className="flex items-center gap-3 rounded-xl border border-primary/35 bg-primary/10 p-3.5 text-sm text-primary animate-pulse">
+            <Loader2 className="h-5 w-5 animate-spin text-primary shrink-0" />
             <div>
-              <p className="font-semibold text-zinc-100">Consultando os itens do cupom fiscal...</p>
-              <p className="text-zinc-300">Aguardando resposta do portal oficial (até 20 segundos)</p>
+              <p className="font-semibold text-foreground">Consultando os itens do cupom fiscal...</p>
+              <p className="text-muted-foreground">Aguardando resposta do portal oficial (até 20 segundos)</p>
             </div>
           </div>
         )}
 
         {/* Banner de Sucesso na Importação */}
         {importedBanner && (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#10b981]/35 bg-[#10b981]/10 p-3.5 text-sm text-emerald-200">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10b981]" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-primary/35 bg-primary/10 p-3.5 text-sm text-primary">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <span>{importedBanner}</span>
           </div>
         )}
 
         {/* Erro / Sugestão de Fallback */}
         {error && (
-          <div className="space-y-3 rounded-xl border border-red-500/35 bg-red-950/20 p-4 text-sm text-red-200">
+          <div className="space-y-3 rounded-xl border border-red-500/35 bg-red-500/10 p-4 text-sm text-destructive">
             <div className="flex items-start gap-2.5">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span className="font-medium">{error}</span>
             </div>
 
             {suggestXmlFallback && (
               <div className="space-y-2.5 border-t border-red-500/25 pt-3">
-                <p className="text-zinc-200">
+                <p className="text-foreground">
                   <strong>Dica:</strong> Se o portal oficial estiver fora do ar agora, você pode
                   enviar o arquivo <strong>.xml</strong> do cupom fiscal ou preencher os itens à mão:
                 </p>
@@ -319,20 +319,20 @@ export default function NewReceiptPage() {
             {/* Card 1: Dados Gerais da Nota */}
             <Card>
               <CardHeader>
-                <CardTitle className="text-base font-semibold text-zinc-100">
+                <CardTitle className="text-base font-semibold text-foreground">
                   Dados do Estabelecimento
                 </CardTitle>
-                <CardDescription className="text-sm text-zinc-300">
+                <CardDescription className="text-sm text-muted-foreground">
                   Identificação do supermercado ou loja emissora
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label htmlFor="receipt-store-name" className="text-sm font-medium text-zinc-200">
+                  <label htmlFor="receipt-store-name" className="text-sm font-medium text-foreground">
                     Supermercado / Estabelecimento *
                   </label>
                   <div className="relative">
-                    <Store className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                    <Store className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       id="receipt-store-name"
                       name="receipt-store-name"
@@ -347,7 +347,7 @@ export default function NewReceiptPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="receipt-issued-date" className="text-sm font-medium text-zinc-200">
+                  <label htmlFor="receipt-issued-date" className="text-sm font-medium text-foreground">
                     Data da Compra *
                   </label>
                   <Input
@@ -361,11 +361,11 @@ export default function NewReceiptPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="receipt-store-city" className="text-sm font-medium text-zinc-200">
+                  <label htmlFor="receipt-store-city" className="text-sm font-medium text-foreground">
                     Cidade do Estabelecimento
                   </label>
                   <div className="relative">
-                    <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                    <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       id="receipt-store-city"
                       name="receipt-store-city"
@@ -383,14 +383,14 @@ export default function NewReceiptPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="receipt-store-state" className="text-sm font-medium text-zinc-200">
+                  <label htmlFor="receipt-store-state" className="text-sm font-medium text-foreground">
                     Estado (UF)
                   </label>
                   <Select
                     id="receipt-store-state"
                     name="receipt-store-state"
                     wrapperClassName="w-full"
-                    className="bg-[#09090b] text-left"
+                    className="bg-background text-left"
                     value={storeState}
                     onChange={(e) => setStoreState(e.target.value)}
                   >
@@ -403,12 +403,12 @@ export default function NewReceiptPage() {
                 </div>
 
                 {accessKey && (
-                  <div className="col-span-full space-y-1.5 rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
-                    <div className="flex items-center gap-1.5 text-sm text-zinc-300">
-                      <KeyRound className="h-4 w-4 text-emerald-400" />
-                      <span className="font-semibold text-zinc-200">Código do Cupom Fiscal:</span>
+                  <div className="col-span-full space-y-1.5 rounded-lg border border-border bg-secondary/50 p-3">
+                    <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <KeyRound className="h-4 w-4 text-primary" />
+                      <span className="font-semibold text-foreground">Código do Cupom Fiscal:</span>
                     </div>
-                    <p className="font-mono text-xs break-all text-emerald-300">{accessKey}</p>
+                    <p className="font-mono text-xs break-all text-primary">{accessKey}</p>
                   </div>
                 )}
               </CardContent>
@@ -418,10 +418,10 @@ export default function NewReceiptPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between gap-2">
                 <div>
-                  <CardTitle className="text-base font-semibold text-zinc-100">
+                  <CardTitle className="text-base font-semibold text-foreground">
                     Itens da Compra
                   </CardTitle>
-                  <CardDescription className="text-sm text-zinc-300">
+                  <CardDescription className="text-sm text-muted-foreground">
                     Produtos registrados neste cupom fiscal
                   </CardDescription>
                 </div>
@@ -452,14 +452,14 @@ export default function NewReceiptPage() {
             </Card>
 
             {/* Card 3: Total & Salvar */}
-            <Card className="border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/5 via-[#121215] to-[#121215]">
+            <Card className="border-primary/30 bg-gradient-to-br from-primary/5 via-card to-card">
               <CardContent className="flex flex-col items-stretch justify-between gap-4 p-4 sm:flex-row sm:items-center">
                 <div>
-                  <span className="text-sm text-zinc-300">Valor Total Calculado</span>
-                  <div className="text-2xl font-bold tracking-tight text-[#10b981]">
+                  <span className="text-sm text-muted-foreground">Valor Total Calculado</span>
+                  <div className="text-2xl font-bold tracking-tight text-primary">
                     {formatCurrency(previewTotal)}
                   </div>
-                  <span className="text-sm text-zinc-300">
+                  <span className="text-sm text-muted-foreground">
                     {items.length} {items.length === 1 ? 'item' : 'itens'} no cupom
                   </span>
                 </div>
@@ -467,7 +467,7 @@ export default function NewReceiptPage() {
                 <div className="flex gap-2.5">
                   <Link
                     to="/"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#27272a] bg-[#18181b] px-4 text-sm font-medium text-zinc-200 hover:bg-zinc-800"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-border bg-secondary px-4 text-sm font-medium text-foreground hover:bg-accent"
                   >
                     Voltar
                   </Link>
@@ -475,7 +475,7 @@ export default function NewReceiptPage() {
                   <Button type="submit" disabled={submitting}>
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin text-zinc-950" />
+                        <Loader2 className="h-4 w-4 animate-spin text-primary-foreground" />
                         <span>Salvando...</span>
                       </>
                     ) : (

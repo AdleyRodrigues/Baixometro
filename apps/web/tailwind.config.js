@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const token = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
 export default {
   darkMode: ['class'],
   content: ['./index.html', './src/**/*.{ts,tsx,js,jsx}'],
@@ -17,44 +19,44 @@ export default {
         ],
       },
       colors: {
-        background: '#09090b',
-        foreground: '#fafafa',
+        background: token('--background'),
+        foreground: token('--foreground'),
         surface: {
-          DEFAULT: '#121215',
-          elevated: '#18181b',
+          DEFAULT: token('--surface'),
+          elevated: token('--surface-elevated'),
         },
         card: {
-          DEFAULT: '#121215',
-          foreground: '#fafafa',
+          DEFAULT: token('--card'),
+          foreground: token('--card-foreground'),
         },
         popover: {
-          DEFAULT: '#121215',
-          foreground: '#fafafa',
+          DEFAULT: token('--popover'),
+          foreground: token('--popover-foreground'),
         },
         primary: {
-          DEFAULT: '#10b981',
-          foreground: '#052e16',
-          muted: 'rgba(16, 185, 129, 0.14)',
+          DEFAULT: token('--primary'),
+          foreground: token('--primary-foreground'),
+          muted: token('--primary-muted'),
         },
         secondary: {
-          DEFAULT: '#18181b',
-          foreground: '#e4e4e7',
+          DEFAULT: token('--secondary'),
+          foreground: token('--secondary-foreground'),
         },
         muted: {
-          DEFAULT: '#18181b',
-          foreground: '#a1a1aa',
+          DEFAULT: token('--muted'),
+          foreground: token('--muted-foreground'),
         },
         accent: {
-          DEFAULT: '#27272a',
-          foreground: '#fafafa',
+          DEFAULT: token('--accent'),
+          foreground: token('--accent-foreground'),
         },
         destructive: {
-          DEFAULT: '#ef4444',
-          foreground: '#fef2f2',
+          DEFAULT: token('--destructive'),
+          foreground: token('--destructive-foreground'),
         },
-        border: '#27272a',
-        input: '#27272a',
-        ring: '#10b981',
+        border: token('--border'),
+        input: token('--input'),
+        ring: token('--ring'),
       },
       borderRadius: {
         xl: '0.875rem',
@@ -66,4 +68,3 @@ export default {
   },
   plugins: [],
 };
-

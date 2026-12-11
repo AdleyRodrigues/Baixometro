@@ -60,10 +60,10 @@ function ProductChartTooltip({ active, payload }: ProductChartTooltipProps) {
   if (!active || !item) return null;
 
   return (
-    <div className="max-w-[260px] rounded-lg border border-[#27272a] bg-[#121215] p-2.5 text-xs shadow-xl">
-      <div className="font-semibold text-zinc-100">{item.storeName}</div>
-      <div className="mt-0.5 text-zinc-400">{item.fullDate}</div>
-      <div className="mt-1 font-mono font-semibold text-[#10b981]">
+    <div className="max-w-[260px] rounded-lg border border-border bg-card p-2.5 text-xs shadow-xl">
+      <div className="font-semibold text-foreground">{item.storeName}</div>
+      <div className="mt-0.5 text-muted-foreground">{item.fullDate}</div>
+      <div className="mt-1 font-mono font-semibold text-primary">
         {formatCurrency(item.unitPrice)} / {item.unitLabel}
       </div>
     </div>
@@ -87,14 +87,14 @@ function StoreComparisonTooltip({ active, mode, payload }: StoreComparisonToolti
   if (!active || !item) return null;
 
   return (
-    <div className="max-w-[280px] rounded-lg border border-[#27272a] bg-[#121215] p-2.5 text-xs shadow-xl">
-      <div className="break-words font-semibold text-zinc-100">{item.fullName}</div>
-      <div className="mt-1 font-medium text-[#10b981]">
+    <div className="max-w-[280px] rounded-lg border border-border bg-card p-2.5 text-xs shadow-xl">
+      <div className="break-words font-semibold text-foreground">{item.fullName}</div>
+      <div className="mt-1 font-medium text-primary">
         {mode === 'stores'
           ? `Mais barato em ${item.value} ${item.value === 1 ? 'produto monitorado' : 'produtos monitorados'}`
           : `${item.value} ${item.value === 1 ? 'produto monitorado' : 'produtos monitorados'}`}
       </div>
-      {item.subtitle && <div className="mt-0.5 text-zinc-400">{item.subtitle}</div>}
+      {item.subtitle && <div className="mt-0.5 text-muted-foreground">{item.subtitle}</div>}
     </div>
   );
 }
@@ -186,18 +186,18 @@ export function CityRadarChartsSection({
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       {/* Gráfico 1: Histórico Real em R$ de um Produto Selecionado */}
-      <Card className="border-[#27272a] bg-[#121215]">
+      <Card className="border-border bg-card">
         <CardHeader className="space-y-3 pb-2">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
                 <TrendingDown className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0">
-                <CardTitle className="text-base font-semibold text-zinc-100">
+                <CardTitle className="text-base font-semibold text-foreground">
                   Histórico de Preço por Produto
                 </CardTitle>
-                <CardDescription className="text-sm text-zinc-300">
+                <CardDescription className="text-sm text-muted-foreground">
                   Preço real em R$ de um único item em {city}
                 </CardDescription>
               </div>
@@ -206,7 +206,7 @@ export function CityRadarChartsSection({
             {selectedProduct && (
               <Link
                 to={`/products/${selectedProduct.product_id}`}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-emerald-400 transition-colors hover:bg-emerald-500/10 hover:text-emerald-300"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-primary transition-colors hover:bg-primary/90/10 hover:text-primary"
               >
                 <span>Ver histórico completo</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -223,7 +223,7 @@ export function CityRadarChartsSection({
                 id="radar-product-select"
                 name="radar-product-select"
                 wrapperClassName="w-full"
-                className="bg-[#09090b] text-left"
+                className="bg-background text-left"
                 value={selectedProduct?.product_id ?? ''}
                 onChange={(e) => setSelectedProductId(e.target.value)}
               >
@@ -240,7 +240,7 @@ export function CityRadarChartsSection({
 
         <CardContent className="pt-2">
           {!selectedProduct || productChartData.length === 0 ? (
-            <div className="flex h-[200px] items-center justify-center text-center text-xs text-zinc-400">
+            <div className="flex h-[200px] items-center justify-center text-center text-xs text-muted-foreground">
               Selecione ou cadastre um produto para visualizar seu histórico de preço.
             </div>
           ) : (
@@ -253,20 +253,20 @@ export function CityRadarChartsSection({
                   >
                     <defs>
                       <linearGradient id="radarProductGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                        <stop offset="5%" stopColor="rgb(var(--chart-1))" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="rgb(var(--chart-1))" stopOpacity={0.0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--chart-grid))" vertical={false} />
                     <XAxis
                       dataKey="dateLabel"
-                      stroke="#a1a1aa"
+                      stroke="rgb(var(--chart-axis))"
                       fontSize={12}
                       tickLine={false}
                       axisLine={false}
                     />
                     <YAxis
-                      stroke="#a1a1aa"
+                      stroke="rgb(var(--chart-axis))"
                       fontSize={12}
                       tickLine={false}
                       axisLine={false}
@@ -276,10 +276,10 @@ export function CityRadarChartsSection({
                     <Area
                       type="monotone"
                       dataKey="unitPrice"
-                      stroke="#10b981"
+                      stroke="rgb(var(--chart-1))"
                       strokeWidth={2.25}
-                      dot={{ r: 5, fill: '#10b981', stroke: '#09090b', strokeWidth: 2 }}
-                      activeDot={{ r: 6, fill: '#34d399', stroke: '#09090b', strokeWidth: 2 }}
+                      dot={{ r: 5, fill: 'rgb(var(--chart-1))', stroke: 'rgb(var(--chart-dot-stroke))', strokeWidth: 2 }}
+                      activeDot={{ r: 6, fill: 'rgb(var(--chart-1))', stroke: 'rgb(var(--chart-dot-stroke))', strokeWidth: 2 }}
                       fillOpacity={1}
                       fill="url(#radarProductGradient)"
                     />
@@ -288,9 +288,9 @@ export function CityRadarChartsSection({
               </div>
 
               {productChartData.length === 1 && (
-                <p className="text-sm text-zinc-300">
+                <p className="text-sm text-muted-foreground">
                   1 coleta registrada ({formatCurrency(productChartData[0].unitPrice)} em{' '}
-                  <span className="font-medium text-zinc-100">{productChartData[0].storeName}</span> em{' '}
+                  <span className="font-medium text-foreground">{productChartData[0].storeName}</span> em{' '}
                   {productChartData[0].fullDate}). Novos cupons deste item mostram a curva de variação.
                 </p>
               )}
@@ -300,20 +300,20 @@ export function CityRadarChartsSection({
       </Card>
 
       {/* Gráfico 2: Vitórias de Menor Preço (Mercados) ou Produtos por Categoria */}
-      <Card className="border-[#27272a] bg-[#121215]">
+      <Card className="border-border bg-card">
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary">
                 <BarChart2 className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0">
-                <CardTitle className="text-base font-semibold text-zinc-100">
+                <CardTitle className="text-base font-semibold text-foreground">
                   {activeMode === 'stores'
                     ? 'Vitórias de Menor Preço'
                     : 'Produtos por Categoria'}
                 </CardTitle>
-                <CardDescription className="text-sm text-zinc-300">
+                <CardDescription className="text-sm text-muted-foreground">
                   {activeMode === 'stores'
                     ? `Em quantos produtos cada mercado lidera em ${city}`
                     : `Distribuição de itens monitorados em ${city}`}
@@ -323,7 +323,7 @@ export function CityRadarChartsSection({
 
             {hasStores && hasCategories && (
               <div
-                className="inline-flex rounded-lg border border-[#27272a] bg-[#09090b] p-0.5"
+                className="inline-flex rounded-lg border border-border bg-background p-0.5"
                 role="tablist"
                 aria-label="Modo do gráfico comparativo"
               >
@@ -334,8 +334,8 @@ export function CityRadarChartsSection({
                   onClick={() => setComparisonMode('stores')}
                   className={`min-h-[44px] rounded-md px-3 text-xs font-medium transition-colors ${
                     activeMode === 'stores'
-                      ? 'bg-[#10b981] text-[#052e16]'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Mercados
@@ -347,8 +347,8 @@ export function CityRadarChartsSection({
                   onClick={() => setComparisonMode('categories')}
                   className={`min-h-[44px] rounded-md px-3 text-xs font-medium transition-colors ${
                     activeMode === 'categories'
-                      ? 'bg-[#10b981] text-[#052e16]'
-                      : 'text-zinc-400 hover:text-zinc-200'
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Categorias
@@ -360,7 +360,7 @@ export function CityRadarChartsSection({
 
         <CardContent className="pt-2">
           {comparisonData.length === 0 ? (
-            <div className="flex h-[200px] items-center justify-center text-center text-xs text-zinc-400">
+            <div className="flex h-[200px] items-center justify-center text-center text-xs text-muted-foreground">
               Ainda não há mercados ou categorias suficientes para comparar.
             </div>
           ) : (
@@ -371,11 +371,11 @@ export function CityRadarChartsSection({
                   layout="vertical"
                   margin={{ top: 8, right: 16, left: 4, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#27272a" horizontal={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--chart-grid))" horizontal={false} />
                   <XAxis
                     type="number"
                     allowDecimals={false}
-                    stroke="#a1a1aa"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={12}
                     tickLine={false}
                     axisLine={false}
@@ -384,20 +384,20 @@ export function CityRadarChartsSection({
                     type="category"
                     dataKey="name"
                     width={116}
-                    stroke="#d4d4d8"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={12}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                    cursor={{ fill: 'var(--chart-cursor)' }}
                     content={<StoreComparisonTooltip mode={activeMode} />}
                   />
                   <Bar dataKey="value" radius={[0, 6, 6, 0]} maxBarSize={26}>
                     {comparisonData.map((entry, idx) => (
                       <Cell
                         key={entry.fullName}
-                        fill={idx === 0 ? '#10b981' : '#3f3f46'}
+                        fill={idx === 0 ? 'rgb(var(--chart-1))' : 'rgb(var(--chart-muted))'}
                       />
                     ))}
                   </Bar>

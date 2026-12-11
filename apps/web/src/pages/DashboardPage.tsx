@@ -126,13 +126,13 @@ export default function DashboardPage() {
         <div
           role="region"
           aria-label="Aviso de modo visitante"
-          className="flex flex-col justify-between gap-3 rounded-xl border border-[#10b981]/35 bg-gradient-to-r from-[#10b981]/15 via-[#121215] to-[#121215] p-4 sm:flex-row sm:items-center"
+          className="flex flex-col justify-between gap-3 rounded-xl border border-primary/35 bg-gradient-to-r from-primary/15 via-card to-card p-4 sm:flex-row sm:items-center"
         >
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-zinc-100">
+            <p className="text-sm font-semibold text-foreground">
               Veja onde comprar mais barato sem precisar de cadastro.
             </p>
-            <p className="text-sm text-zinc-300">
+            <p className="text-sm text-muted-foreground">
               Envie seus cupons fiscais de forma anônima para ajudar outros moradores ou crie uma conta grátis para salvar seu histórico.
             </p>
           </div>
@@ -150,10 +150,10 @@ export default function DashboardPage() {
       {/* Top Header & Modo de Visualização */}
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight text-zinc-50 leading-tight break-words">
+          <h1 className="text-xl font-bold tracking-tight text-foreground leading-tight break-words">
             {viewMode === 'radar' ? `Radar de Preços: ${city}, ${state}` : 'Minhas Finanças Pessoais'}
           </h1>
-          <p className="mt-1 text-sm text-zinc-300">
+          <p className="mt-1 text-sm text-muted-foreground">
             {viewMode === 'radar'
               ? 'Preços compartilhados por moradores e ranking dos mercados mais baratos da sua região'
               : `Acompanhe seus gastos, alertas e termômetro individual • ${PERIOD_LABELS[period]}`}
@@ -180,16 +180,16 @@ export default function DashboardPage() {
               type="button"
               variant="secondary"
               onClick={() => setViewMode((prev) => (prev === 'radar' ? 'personal' : 'radar'))}
-              className="gap-2 bg-[#18181b] border-[#27272a] text-zinc-200 px-3 text-sm whitespace-normal sm:whitespace-nowrap text-center"
+              className="gap-2 bg-secondary border-border text-foreground px-3 text-sm whitespace-normal sm:whitespace-nowrap text-center"
             >
               {viewMode === 'radar' ? (
                 <>
-                  <Wallet className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <Wallet className="h-4 w-4 shrink-0 text-primary" />
                   <span>Minhas Finanças</span>
                 </>
               ) : (
                 <>
-                  <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
+                  <Compass className="h-4 w-4 shrink-0 text-primary" />
                   <span>Radar Público</span>
                 </>
               )}
@@ -206,10 +206,10 @@ export default function DashboardPage() {
             className={cn(
               'gap-2 px-3 text-sm whitespace-normal sm:whitespace-nowrap text-center',
               activeTab === 'community' &&
-                'border-[#10b981]/50 bg-[#10b981]/15 text-emerald-300 hover:bg-[#10b981]/20',
+                'border-primary/50 bg-primary/15 text-primary hover:bg-primary/20',
             )}
           >
-            <Search className="h-4 w-4 shrink-0 text-emerald-400" />
+            <Search className="h-4 w-4 shrink-0 text-primary" />
             <span>Buscar Preços</span>
           </Button>
 
@@ -277,7 +277,7 @@ export default function DashboardPage() {
 
           {errorPersonal && (
             <Card className="p-5 space-y-4">
-              <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-300">
+              <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-destructive">
                 {errorPersonal}
               </div>
               <Button variant="secondary" onClick={reloadPersonal}>
@@ -289,7 +289,7 @@ export default function DashboardPage() {
           {summary && (
             <>
               {loadingPersonal && (
-                <div className="flex items-center justify-center gap-2 py-1 text-xs font-medium text-[#10b981]">
+                <div className="flex items-center justify-center gap-2 py-1 text-xs font-medium text-primary">
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   <span>Atualizando gastos...</span>
                 </div>
@@ -328,7 +328,7 @@ export default function DashboardPage() {
       <Link
         to="/receipts/new?scan=1"
         aria-label="Escanear Nota Fiscal"
-        className="fixed bottom-6 right-6 z-40 hidden lg:inline-flex items-center gap-2.5 rounded-full bg-[#10b981] px-5 py-3.5 text-sm font-bold text-zinc-950 shadow-2xl shadow-emerald-500/30 ring-4 ring-[#10b981]/20 transition-all hover:scale-105 hover:bg-[#10b981]/90 focus:outline-none"
+        className="fixed bottom-6 right-6 z-40 hidden lg:inline-flex items-center gap-2.5 rounded-full bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground shadow-2xl shadow-primary/30 ring-4 ring-primary/20 transition-all hover:scale-105 hover:bg-primary/90 focus:outline-none"
       >
         <QrCode className="h-5 w-5 stroke-[2.5]" />
         <span>Escanear Nota</span>

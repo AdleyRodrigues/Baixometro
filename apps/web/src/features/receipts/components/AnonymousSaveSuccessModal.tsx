@@ -24,25 +24,25 @@ export function AnonymousSaveSuccessModal({
 }: AnonymousSaveSuccessModalProps) {
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
-      <DialogContent className="max-w-md border-emerald-500/30 bg-[#121215]">
+      <DialogContent className="max-w-md border-primary/30 bg-card">
         <DialogHeader>
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/40 bg-primary/15 text-primary">
             <Sparkles className="h-6 w-6" />
           </div>
-          <DialogTitle className="text-lg font-bold text-zinc-100">
+          <DialogTitle className="text-lg font-bold text-foreground">
             Nota enviada com sucesso!
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-300">
+          <DialogDescription className="text-xs text-muted-foreground">
             Obrigado por ajudar a comunidade! Os preços desta nota já estão no radar público da sua
             região e ajudando outros consumidores a economizarem.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5 text-xs text-emerald-200">
-          <p className="font-semibold text-zinc-100">
+        <div className="rounded-xl border border-primary/25 bg-primary/10 p-3.5 text-xs text-primary">
+          <p className="font-semibold text-foreground">
             💡 Quer salvar esta e outras notas no seu histórico pessoal?
           </p>
-          <p className="mt-1 text-zinc-400">
+          <p className="mt-1 text-muted-foreground">
             Crie uma conta gratuita em poucos segundos para desbloquear gráficos de gastos mensais,
             alertas de inflação e seu termômetro personalizado de preços.
           </p>
@@ -51,7 +51,7 @@ export function AnonymousSaveSuccessModal({
         <DialogFooter className="flex-col gap-2 sm:flex-col">
           <Button
             type="button"
-            className="w-full justify-center gap-2 bg-[#10b981] font-semibold text-zinc-950 hover:bg-[#10b981]/90"
+            className="w-full justify-center gap-2 bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
             onClick={() => {
               onClose();
               onOpenAuth();
@@ -70,14 +70,14 @@ export function AnonymousSaveSuccessModal({
               onViewRadar();
             }}
           >
-            <Compass className="h-4 w-4 text-emerald-400" />
+            <Compass className="h-4 w-4 text-primary" />
             <span>Ir para o Radar de Preços</span>
           </Button>
 
           <Button
             type="button"
             variant="ghost"
-            className="w-full justify-center gap-1.5 text-zinc-400 hover:text-zinc-200"
+            className="w-full justify-center gap-1.5 text-muted-foreground hover:text-foreground"
             onClick={onClose}
           >
             <X className="h-3.5 w-3.5" />

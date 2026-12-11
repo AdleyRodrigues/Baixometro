@@ -49,26 +49,26 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
       return (
         <div className="flex min-h-[70vh] items-center justify-center p-4">
-          <Card className="w-full max-w-md border-amber-500/25 bg-[#121215] shadow-2xl">
+          <Card className="w-full max-w-md border-amber-500/25 bg-card shadow-2xl">
             <CardHeader className="text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400">
                 <AlertTriangle className="h-7 w-7" />
               </div>
-              <CardTitle className="mt-3 text-lg font-bold text-zinc-100">
+              <CardTitle className="mt-3 text-lg font-bold text-foreground">
                 Algo Deu Errado na Interface
               </CardTitle>
-              <CardDescription className="text-xs text-zinc-400">
+              <CardDescription className="text-xs text-muted-foreground">
                 Ocorreu uma falha inesperada durante a exibição desta tela. Fique tranquilo: todos os seus dados e notas fiscais continuam seguros.
               </CardDescription>
             </CardHeader>
 
             <CardContent className="space-y-3">
-              <div className="rounded-xl border border-[#27272a] bg-[#09090b] p-3 text-xs text-zinc-400">
+              <div className="rounded-xl border border-border bg-background p-3 text-xs text-muted-foreground">
                 <p>
                   💡 <strong>O que fazer agora?</strong> Recarregue a página para reiniciar o aplicativo. Se o problema persistir, retorne ao início do painel.
                 </p>
                 {this.state.error && (
-                  <p className="mt-2 truncate font-mono text-[10px] text-zinc-500">
+                  <p className="mt-2 truncate font-mono text-[10px] text-muted-foreground">
                     Detalhe técnico: {this.state.error.message}
                   </p>
                 )}
@@ -78,7 +78,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <CardFooter className="flex flex-col gap-2 sm:flex-row">
               <Button
                 type="button"
-                className="w-full sm:flex-1 gap-2 bg-[#10b981] text-zinc-950 hover:bg-[#10b981]/90"
+                className="w-full sm:flex-1 gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
                 onClick={this.handleReload}
               >
                 <RefreshCw className="h-4 w-4" />

@@ -109,16 +109,16 @@ export default function AuthModal() {
       <DialogContent onClose={closeAuthModal} className="max-w-md">
         <DialogHeader className="mb-3 space-y-2">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#10b981]/30 bg-[#10b981]/15 text-[#10b981]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary">
               <TrendingDown className="h-4 w-4 stroke-[2.25]" />
             </div>
             <div>
-              <DialogTitle className="text-base text-zinc-50">
+              <DialogTitle className="text-base text-foreground">
                 {mode === 'login'
                   ? 'Entrar no Baixômetro'
                   : 'Crie sua conta para salvar'}
               </DialogTitle>
-              <DialogDescription className="text-sm text-zinc-300">
+              <DialogDescription className="text-sm text-muted-foreground">
                 {mode === 'login'
                   ? 'Acesse seu histórico de compras e alertas de preços.'
                   : 'Salve seus cupons fiscais e acompanhe a evolução de preços.'}
@@ -128,7 +128,7 @@ export default function AuthModal() {
         </DialogHeader>
 
         <div
-          className="mb-4 grid w-full grid-cols-2 gap-1.5 rounded-xl border border-[#27272a] bg-[#09090b] p-1"
+          className="mb-4 grid w-full grid-cols-2 gap-1.5 rounded-xl border border-border bg-background p-1"
           role="tablist"
           aria-label="Modo de autenticação"
         >
@@ -140,8 +140,8 @@ export default function AuthModal() {
             className={cn(
               'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
               mode === 'login'
-                ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200',
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground',
             )}
           >
             <LogIn className="h-3.5 w-3.5" />
@@ -155,8 +155,8 @@ export default function AuthModal() {
             className={cn(
               'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
               mode === 'register'
-                ? 'bg-[#10b981] text-[#052e16] shadow-sm'
-                : 'text-zinc-400 hover:text-zinc-200',
+                ? 'bg-primary text-primary-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground',
             )}
           >
             <UserPlus className="h-3.5 w-3.5" />
@@ -168,9 +168,9 @@ export default function AuthModal() {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300"
+              className="flex items-start gap-2.5 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span>{error}</span>
             </div>
           )}
@@ -179,12 +179,12 @@ export default function AuthModal() {
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-auth-name"
-                className="block text-sm font-medium text-zinc-200"
+                className="block text-sm font-medium text-foreground"
               >
                 Seu nome
               </label>
               <div className="relative">
-                <UserIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <UserIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   id="modal-auth-name"
                   name="name"
@@ -203,12 +203,12 @@ export default function AuthModal() {
           <div className="space-y-1.5">
             <label
               htmlFor="modal-auth-email"
-              className="block text-sm font-medium text-zinc-200"
+              className="block text-sm font-medium text-foreground"
             >
               E-mail
             </label>
             <div className="relative">
-              <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="modal-auth-email"
                 name="email"
@@ -226,12 +226,12 @@ export default function AuthModal() {
           <div className="space-y-1.5">
             <label
               htmlFor="modal-auth-password"
-              className="block text-sm font-medium text-zinc-200"
+              className="block text-sm font-medium text-foreground"
             >
               Senha
             </label>
             <div className="relative">
-              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="modal-auth-password"
                 name="password"
@@ -253,7 +253,7 @@ export default function AuthModal() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]/50"
+                className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -284,8 +284,8 @@ export default function AuthModal() {
             )}
           </Button>
 
-          <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-zinc-300">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-[#10b981]" />
+          <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
             <span>Sua senha e sua conta são protegidas</span>
           </div>
         </form>

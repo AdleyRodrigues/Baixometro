@@ -57,7 +57,7 @@ export function DialogContent({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className={cn(
-        'relative my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-xl border border-[#27272a] bg-[#121215] p-5 text-zinc-50 shadow-2xl',
+        'relative my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-5 text-foreground shadow-2xl',
         className,
       )}
     >
@@ -68,7 +68,7 @@ export function DialogContent({
           size="icon"
           onClick={onClose}
           aria-label="Fechar modal"
-          className="absolute right-2 top-2 h-11 w-11 min-h-[44px] min-w-[44px] text-zinc-400 hover:text-zinc-100"
+          className="absolute right-2 top-2 h-11 w-11 min-h-[44px] min-w-[44px] text-muted-foreground hover:text-foreground"
         >
           <X className="h-4 w-4" />
         </Button>
@@ -85,7 +85,7 @@ export function DialogHeader({ className, ...props }: HTMLAttributes<HTMLDivElem
 export function DialogTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn('text-base font-bold tracking-tight text-zinc-50', className)}
+      className={cn('text-base font-bold tracking-tight text-foreground', className)}
       {...props}
     />
   );
@@ -95,7 +95,7 @@ export function DialogDescription({
   className,
   ...props
 }: HTMLAttributes<HTMLParagraphElement>) {
-  return <p className={cn('text-xs text-zinc-400', className)} {...props} />;
+  return <p className={cn('text-xs text-muted-foreground', className)} {...props} />;
 }
 
 export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {

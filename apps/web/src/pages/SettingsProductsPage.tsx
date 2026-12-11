@@ -217,36 +217,36 @@ export default function SettingsProductsPage() {
         <div className="space-y-1">
           <Link
             to="/settings"
-            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Voltar para Ajustes</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-[#10b981]" />
-            <h1 className="text-xl font-bold tracking-tight text-zinc-50">Produtos Padronizados</h1>
+            <Package className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Produtos Padronizados</h1>
             {!loading && (
               <Badge variant="secondary">
                 {products.length} {products.length === 1 ? 'produto' : 'produtos'}
               </Badge>
             )}
           </div>
-          <p className="text-sm text-zinc-300">
+          <p className="text-sm text-muted-foreground">
             Consulte produtos cadastrados, edite nomes e marcas ou junte itens repetidos
           </p>
         </div>
 
         {feedback && (
-          <div className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
+          <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/10 p-3.5 text-xs text-primary">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10b981]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />
               <span>{feedback}</span>
             </div>
             <button
               type="button"
               onClick={() => setFeedback(null)}
               aria-label="Fechar aviso"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -254,14 +254,14 @@ export default function SettingsProductsPage() {
         )}
 
         {error && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-200">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-destructive">
             {error}
           </div>
         )}
 
         {/* Barra de Busca */}
         <div className="relative">
-          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"
             placeholder="Buscar por nome, marca ou código de barras"
@@ -279,7 +279,7 @@ export default function SettingsProductsPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <Card className="py-12 text-center text-xs text-zinc-400">
+          <Card className="py-12 text-center text-xs text-muted-foreground">
             {searchQuery
               ? `Nenhum produto encontrado para "${searchQuery}".`
               : 'Nenhum produto cadastrado ainda. Eles são criados automaticamente ao salvar notas.'}
@@ -287,15 +287,15 @@ export default function SettingsProductsPage() {
         ) : (
           <div className="flex flex-col gap-2.5">
             {filteredProducts.map((p) => (
-              <Card key={p.id} className="border-[#27272a] hover:border-zinc-700 transition-colors">
+              <Card key={p.id} className="border-border hover:border-border transition-colors">
                 <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-[#10b981]">
+                    <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background text-primary">
                       <Package className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
-                        <span className="line-clamp-2 break-words text-sm font-semibold leading-snug text-zinc-100">
+                        <span className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground">
                           {p.name}
                         </span>
                         {p.brand && (
@@ -307,11 +307,11 @@ export default function SettingsProductsPage() {
                           </Badge>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-300">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                         {p.gtin ? (
                           <span className="font-mono">Código de barras: {p.gtin}</span>
                         ) : (
-                          <span className="italic text-zinc-400">Sem código de barras</span>
+                          <span className="italic text-muted-foreground">Sem código de barras</span>
                         )}
                         <span className="hidden sm:inline" aria-hidden="true">
                           •
@@ -327,10 +327,10 @@ export default function SettingsProductsPage() {
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <Link
                       to={`/products/${p.id}`}
-                      className="inline-flex h-11 min-h-[44px] items-center gap-1.5 rounded-lg border border-[#27272a] bg-[#18181b] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white"
+                      className="inline-flex h-11 min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-secondary px-3 text-xs font-medium text-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
                       <span>Histórico</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#10b981]" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-primary" />
                     </Link>
                     <Button
                       type="button"
@@ -348,7 +348,7 @@ export default function SettingsProductsPage() {
                       title="Mesclar com outro produto duplicado"
                       className="h-11 min-h-[44px] px-3 text-xs"
                     >
-                      <GitMerge className="h-3.5 w-3.5 text-[#10b981]" />
+                      <GitMerge className="h-3.5 w-3.5 text-primary" />
                       <span>Mesclar</span>
                     </Button>
                     {p.observation_count === 0 && (

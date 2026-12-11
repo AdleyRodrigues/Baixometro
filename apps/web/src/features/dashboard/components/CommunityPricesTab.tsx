@@ -27,15 +27,15 @@ export function CommunityPricesTab({
   loading,
 }: CommunityPricesTabProps) {
   return (
-    <Card className="border-[#10b981]/35 bg-[#121215]/95">
+    <Card className="border-primary/35 bg-card/95">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2 text-base">
-              <Globe className="h-4 w-4 text-[#10b981]" />
+              <Globe className="h-4 w-4 text-primary" />
               <span>Preços Compartilhados por Moradores</span>
             </CardTitle>
-            <CardDescription className="text-sm text-zinc-300">
+            <CardDescription className="text-sm text-muted-foreground">
               Menores preços unitários compartilhados de forma anônima por moradores
             </CardDescription>
           </div>
@@ -45,7 +45,7 @@ export function CommunityPricesTab({
 
       <CardContent className="space-y-4">
         <div className="relative">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             id="public-price-search"
             name="public-price-search"
@@ -64,9 +64,9 @@ export function CommunityPricesTab({
             <Skeleton className="h-14 w-full" />
           </div>
         ) : prices.length === 0 ? (
-          <div className="rounded-xl border border-[#27272a] bg-[#09090b]/60 p-6 text-center text-sm text-zinc-300">
+          <div className="rounded-xl border border-border bg-background/60 p-6 text-center text-sm text-muted-foreground">
             Nenhum preço público encontrado{query ? ` para "${query}"` : ''}. Ative o compartilhamento anônimo em{' '}
-            <Link to="/settings" className="font-medium text-[#10b981] underline">
+            <Link to="/settings" className="font-medium text-primary underline">
               Ajustes
             </Link>{' '}
             para colaborar com outros moradores!
@@ -76,11 +76,11 @@ export function CommunityPricesTab({
             {prices.map((item, idx) => (
               <div
                 key={`${item.product_id}-${item.store_name}-${idx}`}
-                className="flex items-center justify-between gap-3 rounded-xl border border-[#27272a] bg-[#09090b]/80 px-4 py-3"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/80 px-4 py-3"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="truncate text-sm font-semibold text-zinc-100">
+                    <span className="truncate text-sm font-semibold text-foreground">
                       {item.product_name}
                     </span>
                     {idx === 0 && (
@@ -89,9 +89,9 @@ export function CommunityPricesTab({
                       </Badge>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                    <span className="inline-flex items-center gap-1 text-zinc-300">
-                      <Store className="h-3.5 w-3.5 text-[#10b981]" />
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-muted-foreground">
+                      <Store className="h-3.5 w-3.5 text-primary" />
                       {item.store_name}
                     </span>
                     <span>•</span>
@@ -100,12 +100,12 @@ export function CommunityPricesTab({
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <div className="text-base font-bold text-[#10b981]">
+                  <div className="text-base font-bold text-primary">
                     {formatCurrency(item.unit_price)}{' '}
-                    <span className="text-[11px] font-normal text-zinc-400">un.</span>
+                    <span className="text-[11px] font-normal text-muted-foreground">un.</span>
                   </div>
                   {item.unit_price_per_kg_l !== null && (
-                    <div className="text-[11px] text-zinc-400">
+                    <div className="text-[11px] text-muted-foreground">
                       {formatCurrency(item.unit_price_per_kg_l)} / kg·L
                     </div>
                   )}

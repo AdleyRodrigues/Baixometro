@@ -7,7 +7,13 @@ export const PERIOD_LABELS: Record<DashboardPeriod, string> = {
   year: 'Ano',
 };
 
-export const DONUT_PALETTE = ['#10b981', '#34d399', '#059669', '#3b82f6', '#6366f1'];
+export const DONUT_PALETTE = [
+  'rgb(var(--chart-1))',
+  'rgb(var(--chart-2))',
+  'rgb(var(--chart-3))',
+  'rgb(var(--chart-4))',
+  'rgb(var(--chart-5))',
+];
 
 export type ProductPriceInsight = {
   product: Product,

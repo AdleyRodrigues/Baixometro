@@ -45,7 +45,7 @@ export function ProductThermometerSection({
       <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between space-y-0">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2">
-            <Package className="h-4 w-4 text-[#10b981]" />
+            <Package className="h-4 w-4 text-primary" />
             <span>Termômetro de Preços por Produto (Preço Unitário)</span>
           </CardTitle>
           <CardDescription>
@@ -53,7 +53,7 @@ export function ProductThermometerSection({
           </CardDescription>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#27272a] bg-[#09090b] p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-border bg-background p-1">
           <Button
             type="button"
             variant={productFilter === 'all' ? 'default' : 'ghost'}
@@ -83,7 +83,7 @@ export function ProductThermometerSection({
 
       <CardContent>
         {filteredProducts.length === 0 ? (
-          <p className="py-4 text-center text-xs text-zinc-400">
+          <p className="py-4 text-center text-xs text-muted-foreground">
             Nenhum produto encontrado neste filtro.
           </p>
         ) : (
@@ -99,13 +99,13 @@ export function ProductThermometerSection({
                   className={cn(
                     'group flex flex-col gap-2.5 rounded-xl border px-4 py-3 transition-colors sm:flex-row sm:items-center sm:justify-between',
                     isIncreased
-                      ? 'border-red-500/30 bg-red-950/10 hover:border-red-500/50 hover:bg-[#18181b]'
-                      : 'border-[#27272a]/90 bg-[#09090b]/70 hover:border-[#10b981]/45 hover:bg-[#18181b]',
+                      ? 'border-red-500/30 bg-red-500/10 hover:border-red-500/50 hover:bg-secondary'
+                      : 'border-border/90 bg-background/70 hover:border-primary/45 hover:bg-secondary',
                   )}
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-100 group-hover:text-white">
+                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-foreground group-hover:text-foreground">
                         {item.product.name}
                       </span>
                       {isDropped && (
@@ -128,10 +128,10 @@ export function ProductThermometerSection({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span>
                         Menor preço:{' '}
-                        <strong className="text-[#10b981]">
+                        <strong className="text-primary">
                           {formatCurrency(item.minUnitPrice)} un.
                         </strong>{' '}
                         ({item.minStoreName})
@@ -146,20 +146,20 @@ export function ProductThermometerSection({
 
                   <div className="flex items-center justify-between gap-3 sm:justify-end">
                     <div className="text-left sm:text-right">
-                      <div className="text-xs text-zinc-400">Último Preço Unitário</div>
+                      <div className="text-xs text-muted-foreground">Último Preço Unitário</div>
                       <div
                         className={cn(
                           'text-base font-bold',
-                          isIncreased ? 'text-red-400' : 'text-[#10b981]',
+                          isIncreased ? 'text-destructive' : 'text-primary',
                         )}
                       >
                         {formatCurrency(item.latestUnitPrice)}{' '}
-                        <span className="text-xs font-normal text-zinc-400">un.</span>
+                        <span className="text-xs font-normal text-muted-foreground">un.</span>
                       </div>
-                      <div className="text-xs text-zinc-400">{item.latestStoreName}</div>
+                      <div className="text-xs text-muted-foreground">{item.latestStoreName}</div>
                     </div>
 
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-[#10b981] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </Link>
               );

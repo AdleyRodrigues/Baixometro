@@ -26,7 +26,7 @@ export function ReceiptItemRow({
   onRemove,
 }: ReceiptItemRowProps) {
   return (
-    <div className="space-y-3 rounded-xl border border-[#27272a] bg-[#09090b]/70 p-4">
+    <div className="space-y-3 rounded-xl border border-border bg-background/70 p-4">
       <div className="flex items-center justify-between">
         <Badge variant="secondary" className="font-mono text-[11px]">
           ITEM #{index + 1}
@@ -46,7 +46,7 @@ export function ReceiptItemRow({
 
       <div className="space-y-1.5">
         <label
-          className="block text-sm font-medium text-zinc-200"
+          className="block text-sm font-medium text-foreground"
           htmlFor={`item-desc-${item.key}`}
         >
           Descrição do Produto *
@@ -65,7 +65,7 @@ export function ReceiptItemRow({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="space-y-1.5">
           <label
-            className="block text-sm font-medium text-zinc-200"
+            className="block text-sm font-medium text-foreground"
             htmlFor={`item-price-${item.key}`}
           >
             Preço Unitário (R$) *
@@ -85,7 +85,7 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-sm font-medium text-zinc-200"
+            className="block text-sm font-medium text-foreground"
             htmlFor={`item-qty-${item.key}`}
           >
             Quantidade *
@@ -104,7 +104,7 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-sm font-medium text-zinc-200"
+            className="block text-sm font-medium text-foreground"
             htmlFor={`item-unit-${item.key}`}
           >
             Unidade
@@ -128,7 +128,7 @@ export function ReceiptItemRow({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label
-            className="block text-sm font-medium text-zinc-200"
+            className="block text-sm font-medium text-foreground"
             htmlFor={`item-cat-${item.key}`}
           >
             Categoria
@@ -151,7 +151,7 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-sm font-medium text-zinc-200"
+            className="block text-sm font-medium text-foreground"
             htmlFor={`item-prod-${item.key}`}
           >
             Produto padronizado (Histórico de Preços)

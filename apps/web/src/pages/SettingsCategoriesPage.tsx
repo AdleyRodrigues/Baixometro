@@ -162,14 +162,14 @@ export default function SettingsCategoriesPage() {
           <div className="space-y-1">
             <Link
               to="/settings"
-              className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+              className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-primary transition-colors hover:text-primary"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Voltar para Configurações</span>
             </Link>
             <div className="flex items-center gap-2">
-              <Tags className="h-5 w-5 text-[#10b981]" />
-              <h1 className="text-xl font-bold tracking-tight text-zinc-50">
+              <Tags className="h-5 w-5 text-primary" />
+              <h1 className="text-xl font-bold tracking-tight text-foreground">
                 Gerenciar Categorias
               </h1>
               {!loading && (
@@ -178,7 +178,7 @@ export default function SettingsCategoriesPage() {
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-muted-foreground">
               Crie, edite cores e ícones ou remova categorias de produtos
             </p>
           </div>
@@ -190,7 +190,7 @@ export default function SettingsCategoriesPage() {
         </div>
 
         {error && (
-          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-red-200">
+          <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-3.5 text-xs text-destructive">
             {error}
           </div>
         )}
@@ -202,26 +202,26 @@ export default function SettingsCategoriesPage() {
             ))}
           </div>
         ) : categories.length === 0 ? (
-          <Card className="py-10 text-center text-xs text-zinc-400">
+          <Card className="py-10 text-center text-xs text-muted-foreground">
             Nenhuma categoria cadastrada. Clique em "Nova Categoria" para criar a primeira.
           </Card>
         ) : (
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {categories.map((cat) => (
-              <Card key={cat.id} className="border-[#27272a]">
+              <Card key={cat.id} className="border-border">
                 <CardContent className="flex items-center justify-between gap-3 p-4">
                   <div className="flex items-center gap-3 min-w-0">
                     <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272a] text-lg"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border text-lg"
                       style={{ backgroundColor: `${cat.color}20` }}
                     >
                       {cat.icon}
                     </div>
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-zinc-100">
+                      <div className="truncate text-sm font-semibold text-foreground">
                         {cat.name}
                       </div>
-                      <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: cat.color }}

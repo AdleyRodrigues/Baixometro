@@ -37,14 +37,14 @@ export function DeleteProductModal({
           <DialogTitle>Excluir Produto</DialogTitle>
           <DialogDescription>
             Deseja remover o produto{' '}
-            <strong className="text-zinc-200">{product?.name}</strong>? Ele não
+            <strong className="text-foreground">{product?.name}</strong>? Ele não
             possui observações de preço registradas.
           </DialogDescription>
         </DialogHeader>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+          <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
             <span>{error}</span>
           </div>
         )}

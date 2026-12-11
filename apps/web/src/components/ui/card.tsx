@@ -6,7 +6,7 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border border-[#27272a] bg-[#121215] text-zinc-50 shadow-[0_1px_2px_rgba(0,0,0,0.45)] transition-colors',
+        'rounded-xl border border-border bg-card text-foreground shadow-[var(--card-shadow)] transition-colors',
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingEleme
     <h3
       ref={ref}
       className={cn(
-        'text-sm font-semibold leading-none tracking-tight text-zinc-100',
+        'text-sm font-semibold leading-none tracking-tight text-foreground',
         className,
       )}
       {...props}
@@ -44,7 +44,7 @@ const CardDescription = forwardRef<
   HTMLParagraphElement,
   HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn('text-xs text-zinc-400', className)} {...props} />
+  <p ref={ref} className={cn('text-xs text-muted-foreground', className)} {...props} />
 ));
 CardDescription.displayName = 'CardDescription';
 

@@ -279,14 +279,14 @@ export default function QrScannerModal({
         transition={{ duration: 0.2, ease: 'easeOut' }}
         className="w-full max-w-[460px]"
       >
-        <Card className="max-h-[90dvh] overflow-y-auto border-[#27272a] bg-[#121215] shadow-2xl">
+        <Card className="max-h-[90dvh] overflow-y-auto border-border bg-card shadow-2xl">
           <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
             <div className="min-w-0 space-y-1">
               <CardTitle className="flex items-center gap-2 text-base">
-                <QrCode className="h-4 w-4 shrink-0 text-[#10b981]" />
+                <QrCode className="h-4 w-4 shrink-0 text-primary" />
                 <span>Ler QR Code do cupom fiscal</span>
               </CardTitle>
-              <CardDescription className="text-sm text-zinc-300">
+              <CardDescription className="text-sm text-muted-foreground">
                 Aponte a câmera para o cupom fiscal ou escolha uma alternativa abaixo
               </CardDescription>
             </div>
@@ -306,14 +306,14 @@ export default function QrScannerModal({
             <div
               id={readerElementId}
               className={cn(
-                'w-full overflow-hidden rounded-xl border border-[#27272a] bg-[#09090b]',
+                'w-full overflow-hidden rounded-xl border border-border bg-background',
                 cameraUnavailable ? 'hidden' : 'min-h-[240px]',
               )}
             />
 
             {alertMessage && (
-              <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+              <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-700 dark:text-amber-200">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
                 <span>{alertMessage}</span>
               </div>
             )}
@@ -328,7 +328,7 @@ export default function QrScannerModal({
               <Camera
                 className={cn(
                   'h-4 w-4 shrink-0',
-                  cameraUnavailable ? 'text-zinc-950' : 'text-[#10b981]',
+                  cameraUnavailable ? 'text-primary-foreground' : 'text-primary',
                 )}
               />
               <span>{scanningFile ? 'Lendo foto do QR...' : 'Tirar foto do QR'}</span>
@@ -345,9 +345,9 @@ export default function QrScannerModal({
               />
             </label>
 
-            <div className="space-y-2 border-t border-[#27272a] pt-3">
+            <div className="space-y-2 border-t border-border pt-3">
               <label
-                className="block text-sm font-medium text-zinc-300"
+                className="block text-sm font-medium text-muted-foreground"
                 htmlFor="manual-access-key"
               >
                 Ou cole o link / código de 44 dígitos do cupom:
@@ -377,7 +377,7 @@ export default function QrScannerModal({
                     onRequestXmlUpload();
                   }}
                 >
-                  <FileUp className="h-4 w-4 shrink-0 text-[#10b981]" />
+                  <FileUp className="h-4 w-4 shrink-0 text-primary" />
                   <span>Não conseguiu ler? Importar arquivo do cupom</span>
                 </Button>
               )}
@@ -387,9 +387,9 @@ export default function QrScannerModal({
                   type="button"
                   variant="ghost"
                   onClick={handleSimulateScan}
-                  className="min-h-[44px] w-full text-xs text-zinc-400 hover:text-zinc-200"
+                  className="min-h-[44px] w-full text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <Zap className="h-3.5 w-3.5 text-zinc-400" />
+                  <Zap className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>Simular QR Teste (dev)</span>
                 </Button>
               )}

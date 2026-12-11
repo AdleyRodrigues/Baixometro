@@ -45,7 +45,7 @@ export function MergeProductModal({
       <DialogContent onClose={onClose}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <GitMerge className="h-4 w-4 text-[#10b981]" />
+            <GitMerge className="h-4 w-4 text-primary" />
             <span>Mesclar Produtos Duplicados</span>
           </DialogTitle>
           <DialogDescription>
@@ -55,17 +55,17 @@ export function MergeProductModal({
 
         <form onSubmit={onSubmit} className="space-y-4">
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span>{error}</span>
             </div>
           )}
 
-          <div className="rounded-lg border border-[#27272a] bg-[#09090b] p-3 text-xs">
-            <div className="text-zinc-400">Produto de origem (será mesclado e removido):</div>
-            <div className="mt-1 font-semibold text-zinc-100">
+          <div className="rounded-lg border border-border bg-background p-3 text-xs">
+            <div className="text-muted-foreground">Produto de origem (será mesclado e removido):</div>
+            <div className="mt-1 font-semibold text-foreground">
               {mergingSource?.name}{' '}
-              <span className="font-normal text-zinc-400">
+              <span className="font-normal text-muted-foreground">
                 ({mergingSource?.observation_count ?? 0} observações)
               </span>
             </div>
@@ -74,7 +74,7 @@ export function MergeProductModal({
           <div className="space-y-1.5">
             <label
               htmlFor="merge-target-select"
-              className="block text-xs font-medium text-zinc-300"
+              className="block text-xs font-medium text-muted-foreground"
             >
               Mover todo o histórico para o produto (Destino) *
             </label>
@@ -95,8 +95,8 @@ export function MergeProductModal({
             </Select>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-200">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-700 dark:text-amber-200">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700 dark:text-amber-400" />
             <div>
               <strong>Atenção:</strong> Isso vai mover todo o histórico do produto{' '}
               <strong>"{mergingSource?.name}"</strong> para o produto{' '}

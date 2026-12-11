@@ -78,7 +78,7 @@ export default function ReceiptsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-zinc-50">
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
               Histórico de Notas
             </h1>
             {!loading && (
@@ -87,7 +87,7 @@ export default function ReceiptsPage() {
               </Badge>
             )}
           </div>
-          <p className="mt-1 text-sm text-zinc-300">
+          <p className="mt-1 text-sm text-muted-foreground">
             Toque em um cupom fiscal para ver os itens e preços unitários
           </p>
         </div>
@@ -102,12 +102,12 @@ export default function ReceiptsPage() {
       <Card className="p-3.5">
         <label
           htmlFor="receipt-search"
-          className="mb-1.5 block text-sm font-medium text-zinc-300"
+          className="mb-1.5 block text-sm font-medium text-muted-foreground"
         >
           Buscar por supermercado ou data da compra
         </label>
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             id="receipt-search"
             name="receipt-search"
@@ -122,7 +122,7 @@ export default function ReceiptsPage() {
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Limpar busca"
-              className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -142,7 +142,7 @@ export default function ReceiptsPage() {
       {/* Erro */}
       {error && (
         <Card className="p-5 space-y-4">
-          <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-300">
+          <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-destructive">
             {error}
           </div>
           <Button variant="secondary" onClick={load}>
@@ -154,8 +154,8 @@ export default function ReceiptsPage() {
       {/* Empty State */}
       {!loading && !error && receipts.length === 0 && (
         <Card className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-          <ReceiptText className="h-8 w-8 text-zinc-500" />
-          <p className="text-sm text-zinc-400">
+          <ReceiptText className="h-8 w-8 text-muted-foreground" />
+          <p className="text-sm text-muted-foreground">
             Você ainda não cadastrou nenhuma nota fiscal.
           </p>
           <Link to="/receipts/new" className={cn(buttonVariants({ variant: 'default' }))}>
@@ -168,8 +168,8 @@ export default function ReceiptsPage() {
       {/* Filtro vazio */}
       {!loading && !error && receipts.length > 0 && filteredReceipts.length === 0 && (
         <Card className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-          <p className="text-sm text-zinc-400">
-            Nenhuma nota encontrada para <strong className="text-zinc-200">"{searchQuery}"</strong>.
+          <p className="text-sm text-muted-foreground">
+            Nenhuma nota encontrada para <strong className="text-foreground">"{searchQuery}"</strong>.
           </p>
           <Button variant="secondary" onClick={() => setSearchQuery('')}>
             Limpar filtro
@@ -182,25 +182,25 @@ export default function ReceiptsPage() {
         <div className="flex flex-col gap-2.5">
           {filteredReceipts.map((r) => (
             <Link key={r.id} to={`/receipts/${r.id}`} className="group block">
-              <Card className="transition-all duration-150 group-hover:border-[#10b981]/45 group-hover:bg-[#18181b]/90">
+              <Card className="transition-all duration-150 group-hover:border-primary/45 group-hover:bg-secondary/90">
                 <CardContent className="flex items-center justify-between gap-4 p-4">
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex items-start sm:items-center gap-2">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-[#10b981]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-primary">
                         <Store className="h-4 w-4" />
                       </div>
-                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-100 group-hover:text-white">
+                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-foreground group-hover:text-foreground">
                         {r.store_name}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-10 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-10 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-zinc-400" />
+                        <Calendar className="h-3.5 w-3.5 text-muted-foreground" />
                         {formatDate(r.issued_at)}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Package className="h-3.5 w-3.5 text-zinc-400" />
+                        <Package className="h-3.5 w-3.5 text-muted-foreground" />
                         {r.item_count === 1 ? '1 item' : `${r.item_count} itens`}
                       </span>
                     </div>
@@ -208,14 +208,14 @@ export default function ReceiptsPage() {
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <div className="text-base font-bold text-[#10b981]">
+                      <div className="text-base font-bold text-primary">
                         {formatCurrency(r.total_amount)}
                       </div>
-                      <div className="text-xs font-medium text-zinc-400 group-hover:text-zinc-200">
+                      <div className="text-xs font-medium text-muted-foreground group-hover:text-foreground">
                         Ver itens
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:text-[#10b981]" />
+                    <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
                   </div>
                 </CardContent>
               </Card>

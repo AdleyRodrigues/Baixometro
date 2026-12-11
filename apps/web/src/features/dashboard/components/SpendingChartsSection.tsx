@@ -34,21 +34,21 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
     <div className="pt-2">
       <div className="mb-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Resumo de Gastos Pessoais (Secundário)
           </h2>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Visão geral das suas notas fiscais desde {formatMonthYear(summary.month_start)}
           </p>
         </div>
-        <div className="flex items-center gap-3 text-xs text-zinc-400">
+        <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <Wallet className="h-3.5 w-3.5 text-zinc-400" />
-            Total: <strong className="text-zinc-200">{formatCurrency(totalMonth)}</strong>
+            <Wallet className="h-3.5 w-3.5 text-muted-foreground" />
+            Total: <strong className="text-foreground">{formatCurrency(totalMonth)}</strong>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Receipt className="h-3.5 w-3.5 text-zinc-400" />
-            <strong className="text-zinc-200">{summary.receipt_count}</strong> notas
+            <Receipt className="h-3.5 w-3.5 text-muted-foreground" />
+            <strong className="text-foreground">{summary.receipt_count}</strong> notas
           </span>
         </div>
       </div>
@@ -72,25 +72,25 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                 >
                   <defs>
                     <linearGradient id="spendingGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0.0} />
+                      <stop offset="5%" stopColor="rgb(var(--chart-1))" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="rgb(var(--chart-1))" stopOpacity={0.0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="#27272a"
+                    stroke="rgb(var(--chart-grid))"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="month"
-                    stroke="#a1a1aa"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={10}
                     tickLine={false}
                     axisLine={false}
                     fontFamily="Inter, sans-serif"
                   />
                   <YAxis
-                    stroke="#a1a1aa"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={10}
                     tickLine={false}
                     axisLine={false}
@@ -101,7 +101,7 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                   <Area
                     type="monotone"
                     dataKey="total"
-                    stroke="#10b981"
+                    stroke="rgb(var(--chart-1))"
                     strokeWidth={2}
                     fillOpacity={1}
                     fill="url(#spendingGradient)"
@@ -123,7 +123,7 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
 
           <CardContent>
             {summary.by_category.length === 0 ? (
-              <p className="py-6 text-center text-xs text-zinc-400">
+              <p className="py-6 text-center text-xs text-muted-foreground">
                 Nenhuma categoria registrada neste período.
               </p>
             ) : (
@@ -145,7 +145,7 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                           <Cell
                             key={cat.category_id ?? 'uncategorized'}
                             fill={DONUT_PALETTE[idx % DONUT_PALETTE.length]}
-                            stroke="#121215"
+                            stroke="rgb(var(--card))"
                             strokeWidth={2}
                           />
                         ))}
@@ -163,9 +163,9 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                     return (
                       <div
                         key={cat.category_id ?? 'uncategorized'}
-                        className="flex items-center justify-between rounded-md border border-[#27272a]/60 bg-[#09090b]/50 px-2.5 py-1.5 text-xs"
+                        className="flex items-center justify-between rounded-md border border-border/60 bg-background/50 px-2.5 py-1.5 text-xs"
                       >
-                        <span className="flex items-center gap-1.5 font-medium text-zinc-300">
+                        <span className="flex items-center gap-1.5 font-medium text-muted-foreground">
                           <span
                             className="h-2 w-2 rounded-full shrink-0"
                             style={{ backgroundColor: swatchColor }}
@@ -173,7 +173,7 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                           <span>{cat.icon}</span>
                           <span className="truncate">{cat.name}</span>
                         </span>
-                        <span className="font-semibold text-zinc-200">
+                        <span className="font-semibold text-foreground">
                           {pct}%
                         </span>
                       </div>

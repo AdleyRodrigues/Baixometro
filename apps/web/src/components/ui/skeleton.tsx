@@ -5,7 +5,7 @@ export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>
   return (
     <div
       className={cn(
-        'animate-pulse rounded-xl border border-[#27272a]/50 bg-[#18181b]/90',
+        'animate-pulse rounded-xl border border-border/50 bg-secondary/90',
         className,
       )}
       {...props}

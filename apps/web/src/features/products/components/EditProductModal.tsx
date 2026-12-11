@@ -49,21 +49,21 @@ export function EditProductModal({
       <DialogContent onClose={onClose}>
         <DialogHeader>
           <DialogTitle>Editar Produto</DialogTitle>
-          <DialogDescription className="text-sm text-zinc-300">
+          <DialogDescription className="text-sm text-muted-foreground">
             Atualize o nome padronizado, a marca ou o código de barras do produto
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="space-y-4">
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
+            <div className="flex items-start gap-2 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-destructive">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
               <span>{error}</span>
             </div>
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-name" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="prod-name" className="block text-sm font-medium text-foreground">
               Nome do Produto *
             </label>
             <Input
@@ -77,7 +77,7 @@ export function EditProductModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-brand" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="prod-brand" className="block text-sm font-medium text-foreground">
               Marca (opcional)
             </label>
             <Input
@@ -90,7 +90,7 @@ export function EditProductModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-gtin" className="block text-sm font-medium text-zinc-200">
+            <label htmlFor="prod-gtin" className="block text-sm font-medium text-foreground">
               Código de barras (opcional)
             </label>
             <Input

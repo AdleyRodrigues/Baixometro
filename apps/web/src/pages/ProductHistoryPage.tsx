@@ -35,7 +35,14 @@ import { Skeleton } from '../components/ui/skeleton';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
-const STORE_COLORS = ['#10b981', '#3b82f6', '#a855f7', '#f59e0b', '#ec4899', '#06b6d4'];
+const STORE_COLORS = [
+  'rgb(var(--chart-1))',
+  'rgb(var(--chart-2))',
+  'rgb(var(--chart-3))',
+  'rgb(var(--chart-4))',
+  'rgb(var(--chart-5))',
+  'rgb(var(--chart-1))',
+];
 
 interface ChartRow {
   dateLabel: string;
@@ -83,7 +90,7 @@ export default function ProductHistoryPage() {
   if (error || !data) {
     return (
       <Card className="p-5 space-y-4">
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-red-300">
+        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3.5 text-sm text-destructive">
           {error ?? 'Produto não encontrado'}
         </div>
         <Link to="/" className={cn(buttonVariants({ variant: 'secondary' }))}>
@@ -137,22 +144,22 @@ export default function ProductHistoryPage() {
         <div className="space-y-1">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Voltar ao Radar de Preços</span>
           </Link>
           <div className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-[#10b981]" />
-            <h1 className="text-xl font-bold tracking-tight text-zinc-50">{product.name}</h1>
+            <Package className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">{product.name}</h1>
           </div>
-          <p className="text-sm text-zinc-300">
+          <p className="text-sm text-muted-foreground">
             {product.gtin ? `Código de barras: ${product.gtin}` : 'Produto sem código de barras'}
           </p>
         </div>
 
         {/* Seletor de métrica: Preço Unitário SEMPRE em primeiro lugar */}
-        <div className="inline-flex items-center rounded-xl border border-[#27272a] bg-[#121215] p-1">
+        <div className="inline-flex items-center rounded-xl border border-border bg-card p-1">
           <Button
             type="button"
             variant={metric === 'unit' ? 'default' : 'ghost'}
@@ -174,32 +181,32 @@ export default function ProductHistoryPage() {
 
       {/* KPIs de Preço do Produto */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Card className="p-4 border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/10 via-[#121215] to-[#121215]">
-          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
+        <Card className="p-4 border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span className="uppercase tracking-wider">
               Menor Preço ({metric === 'unit' ? 'Unit.' : 'kg/L'})
             </span>
-            <Award className="h-4 w-4 text-[#10b981]" />
+            <Award className="h-4 w-4 text-primary" />
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-[#10b981]">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-primary">
             {formatCurrency(minPrice)}
           </div>
-          <div className="mt-1 text-xs text-zinc-400">
+          <div className="mt-1 text-xs text-muted-foreground">
             {minObs ? `Onde: ${minObs.store_name}` : 'Sem registros ainda'}
           </div>
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span className="uppercase tracking-wider">
               Último Preço ({metric === 'unit' ? 'Unit.' : 'kg/L'})
             </span>
-            <Store className="h-4 w-4 text-zinc-400" />
+            <Store className="h-4 w-4 text-muted-foreground" />
           </div>
-          <div className="mt-2 text-2xl font-bold tracking-tight text-zinc-50">
+          <div className="mt-2 text-2xl font-bold tracking-tight text-foreground">
             {formatCurrency(lastPrice)}
           </div>
-          <div className="mt-1 text-xs text-zinc-400">
+          <div className="mt-1 text-xs text-muted-foreground">
             {lastObs
               ? `${lastObs.store_name} • Máx: ${formatCurrency(maxPrice)}`
               : 'Sem compras registradas'}
@@ -207,24 +214,24 @@ export default function ProductHistoryPage() {
         </Card>
 
         <Card className="p-4">
-          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
+          <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span className="uppercase tracking-wider">Tendência de Preço</span>
             {diffPct < 0 ? (
-              <TrendingDown className="h-4 w-4 text-[#10b981]" />
+              <TrendingDown className="h-4 w-4 text-primary" />
             ) : diffPct > 0 ? (
-              <TrendingUp className="h-4 w-4 text-red-400" />
+              <TrendingUp className="h-4 w-4 text-destructive" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 text-[#10b981]" />
+              <CheckCircle2 className="h-4 w-4 text-primary" />
             )}
           </div>
           <div
             className={cn(
               'mt-2 text-2xl font-bold tracking-tight',
               diffPct < 0
-                ? 'text-[#10b981]'
+                ? 'text-primary'
                 : diffPct > 0
-                  ? 'text-red-400'
-                  : 'text-zinc-100',
+                  ? 'text-destructive'
+                  : 'text-foreground',
             )}
           >
             {prices.length <= 1
@@ -235,7 +242,7 @@ export default function ProductHistoryPage() {
                   ? `Subiu +${diffPct}%`
                   : 'Estável (0%)'}
           </div>
-          <div className="mt-1 text-xs text-zinc-400">
+          <div className="mt-1 text-xs text-muted-foreground">
             {prices.length <= 1
               ? `${observations.length} compra registrada`
               : `Anterior: ${formatCurrency(prevPrice)} → Atual: ${formatCurrency(lastPrice)}`}
@@ -261,24 +268,24 @@ export default function ProductHistoryPage() {
 
         <CardContent>
           {observations.length === 0 ? (
-            <div className="py-8 text-center text-xs text-zinc-400">
+            <div className="py-8 text-center text-xs text-muted-foreground">
               Nenhuma observação de preço registrada para este produto.
             </div>
           ) : (
             <div className="h-[240px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 10, right: 12, left: -8, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#27272a" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--chart-grid))" vertical={false} />
                   <XAxis
                     dataKey="dateLabel"
-                    stroke="#a1a1aa"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                     fontFamily="Inter, sans-serif"
                   />
                   <YAxis
-                    stroke="#a1a1aa"
+                    stroke="rgb(var(--chart-axis))"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
@@ -287,10 +294,10 @@ export default function ProductHistoryPage() {
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#121215',
-                      border: '1px solid #27272a',
+                      backgroundColor: 'rgb(var(--card))',
+                      border: '1px solid rgb(var(--border))',
                       borderRadius: '0.75rem',
-                      color: '#fafafa',
+                      color: 'rgb(var(--foreground))',
                       fontSize: '0.75rem',
                     }}
                     formatter={(value: number) => [
@@ -298,7 +305,7 @@ export default function ProductHistoryPage() {
                       metric === 'unit' ? 'Preço Unitário' : 'Preço/kg·L',
                     ]}
                   />
-                  <Legend wrapperStyle={{ fontSize: '0.75rem' }} />
+                  <Legend wrapperStyle={{ fontSize: '0.75rem', color: 'rgb(var(--muted-foreground))' }} />
                   {stores.map((storeName, idx) => (
                     <Line
                       key={storeName}
@@ -340,13 +347,13 @@ export default function ProductHistoryPage() {
                     className={cn(
                       'flex flex-col gap-2 rounded-lg border px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between',
                       isLowest
-                        ? 'border-[#10b981]/35 bg-[#10b981]/5'
-                        : 'border-[#27272a]/80 bg-[#09090b]/60',
+                        ? 'border-primary/35 bg-primary/5'
+                        : 'border-border/80 bg-background/60',
                     )}
                   >
                     <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-zinc-100">
-                        <Store className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                      <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                        <Store className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                         <span className="break-words">{obs.store_name}</span>
                         {isLowest && observations.length > 1 && (
                           <Badge
@@ -357,16 +364,16 @@ export default function ProductHistoryPage() {
                           </Badge>
                         )}
                       </div>
-                      <div className="text-xs text-zinc-400">{formatDate(obs.observed_at)}</div>
+                      <div className="text-xs text-muted-foreground">{formatDate(obs.observed_at)}</div>
                     </div>
 
-                    <div className="flex items-baseline justify-between gap-2 border-t border-[#27272a]/50 pt-2 sm:block sm:border-t-0 sm:pt-0 sm:text-right shrink-0">
-                      <div className="whitespace-nowrap text-sm font-bold text-[#10b981]">
+                    <div className="flex items-baseline justify-between gap-2 border-t border-border/50 pt-2 sm:block sm:border-t-0 sm:pt-0 sm:text-right shrink-0">
+                      <div className="whitespace-nowrap text-sm font-bold text-primary">
                         {formatCurrency(obs.unit_price)}{' '}
-                        <span className="text-xs font-normal text-zinc-400">un.</span>
+                        <span className="text-xs font-normal text-muted-foreground">un.</span>
                       </div>
                       {obs.unit_price_per_kg_l != null && (
-                        <div className="whitespace-nowrap text-xs text-zinc-400">
+                        <div className="whitespace-nowrap text-xs text-muted-foreground">
                           {formatCurrency(obs.unit_price_per_kg_l)} / kg ou L
                         </div>
                       )}

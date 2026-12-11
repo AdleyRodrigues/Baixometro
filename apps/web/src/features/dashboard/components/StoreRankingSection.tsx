@@ -30,7 +30,7 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
       <CardHeader className="flex flex-row items-start justify-between gap-2 space-y-0">
         <div className="space-y-1">
           <CardTitle className="flex items-center gap-2">
-            <Award className="h-4 w-4 text-[#10b981]" />
+            <Award className="h-4 w-4 text-primary" />
             <span>Onde Comprar Mais Barato (Comparativo de Mercados)</span>
           </CardTitle>
           <CardDescription>
@@ -39,7 +39,7 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
         </div>
         <Link
           to="/receipts"
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#10b981] hover:bg-[#10b981]/10 hover:text-emerald-400 transition-colors shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-medium text-primary hover:bg-primary/10 hover:text-primary transition-colors shrink-0"
         >
           <span>Ver notas</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -48,7 +48,7 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
 
       <CardContent>
         {storePriceRanking.length === 0 ? (
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-muted-foreground">
             Nenhum mercado movimentado neste período.
           </p>
         ) : (
@@ -59,14 +59,14 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
                 className={cn(
                   'flex flex-col gap-2 rounded-xl border px-4 py-3 sm:flex-row sm:items-center sm:justify-between',
                   store.cheapestCount > 0 && idx === 0
-                    ? 'border-[#10b981]/35 bg-[#10b981]/5'
-                    : 'border-[#27272a]/80 bg-[#09090b]/60',
+                    ? 'border-primary/35 bg-primary/5'
+                    : 'border-border/80 bg-background/60',
                 )}
               >
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Store className="h-4 w-4 text-zinc-400" />
-                    <span className="text-sm font-semibold text-zinc-100">{store.name}</span>
+                    <Store className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm font-semibold text-foreground">{store.name}</span>
                     {store.cheapestCount > 0 ? (
                       <Badge variant="default">
                         {store.cheapestCount === 1
@@ -79,24 +79,24 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
                   </div>
 
                   {store.cheapestProducts.length > 0 ? (
-                    <div className="text-xs text-zinc-300">
-                      <span className="text-zinc-400">Menor preço em: </span>
+                    <div className="text-xs text-muted-foreground">
+                      <span className="text-muted-foreground">Menor preço em: </span>
                       {store.cheapestProducts
                         .map((p) => `${p.name} (${formatCurrency(p.price)} un.)`)
                         .join(' • ')}
                     </div>
                   ) : (
-                    <div className="text-xs text-zinc-400">
+                    <div className="text-xs text-muted-foreground">
                       Os produtos comprados aqui estavam mais baratos em outro mercado
                     </div>
                   )}
                 </div>
 
-                <div className="border-t border-[#27272a]/60 pt-2 text-left sm:border-t-0 sm:pt-0 sm:text-right shrink-0">
-                  <div className="text-xs text-zinc-400">
+                <div className="border-t border-border/60 pt-2 text-left sm:border-t-0 sm:pt-0 sm:text-right shrink-0">
+                  <div className="text-xs text-muted-foreground">
                     Total gasto ({store.receipt_count === 1 ? '1 nota' : `${store.receipt_count} notas`})
                   </div>
-                  <div className="text-sm font-semibold text-zinc-200">
+                  <div className="text-sm font-semibold text-foreground">
                     {formatCurrency(store.total)}
                   </div>
                 </div>
