@@ -49,8 +49,8 @@ export function EditProductModal({
       <DialogContent onClose={onClose}>
         <DialogHeader>
           <DialogTitle>Editar Produto</DialogTitle>
-          <DialogDescription>
-            Atualize o nome canônico, marca ou o código GTIN (código de barras)
+          <DialogDescription className="text-sm text-zinc-300">
+            Atualize o nome padronizado, a marca ou o código de barras do produto
           </DialogDescription>
         </DialogHeader>
 
@@ -63,7 +63,7 @@ export function EditProductModal({
           )}
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-name" className="block text-xs font-medium text-zinc-300">
+            <label htmlFor="prod-name" className="block text-sm font-medium text-zinc-200">
               Nome do Produto *
             </label>
             <Input
@@ -77,7 +77,7 @@ export function EditProductModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-brand" className="block text-xs font-medium text-zinc-300">
+            <label htmlFor="prod-brand" className="block text-sm font-medium text-zinc-200">
               Marca (opcional)
             </label>
             <Input
@@ -90,8 +90,8 @@ export function EditProductModal({
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="prod-gtin" className="block text-xs font-medium text-zinc-300">
-              Código de Barras GTIN / EAN (opcional)
+            <label htmlFor="prod-gtin" className="block text-sm font-medium text-zinc-200">
+              Código de barras (opcional)
             </label>
             <Input
               id="prod-gtin"

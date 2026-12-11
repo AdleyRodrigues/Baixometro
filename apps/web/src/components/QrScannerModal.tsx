@@ -118,7 +118,7 @@ export default function QrScannerModal({
       const key = extractAccessKey(decodedText);
       if (!key) {
         setScanError(
-          'QR Code lido, mas não contém uma chave NFC-e válida de 44 dígitos.',
+          'QR Code lido, mas não contém um código válido de 44 dígitos do cupom fiscal.',
         );
         return;
       }
@@ -216,7 +216,7 @@ export default function QrScannerModal({
     const trimmed = manualKey.trim();
     const key = extractAccessKey(trimmed);
     if (!key) {
-      setScanError('Informe uma URL de NFC-e ou chave válida com 44 dígitos numéricos.');
+      setScanError('Informe o link ou o código válido com 44 dígitos do cupom fiscal.');
       return;
     }
     setScanError(null);
@@ -246,7 +246,7 @@ export default function QrScannerModal({
       const key = extractAccessKey(decodedText);
       if (!key) {
         setScanError(
-          'QR Code lido da foto, mas não contém uma chave NFC-e de 44 dígitos.',
+          'QR Code lido da foto, mas não contém um código válido de 44 dígitos do cupom fiscal.',
         );
         return;
       }
@@ -270,7 +270,7 @@ export default function QrScannerModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Escanear QR Code da NFC-e"
+      aria-label="Ler QR Code do cupom fiscal"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
     >
       <motion.div
@@ -284,9 +284,9 @@ export default function QrScannerModal({
             <div className="min-w-0 space-y-1">
               <CardTitle className="flex items-center gap-2 text-base">
                 <QrCode className="h-4 w-4 shrink-0 text-[#10b981]" />
-                <span>Escanear QR Code NFC-e</span>
+                <span>Ler QR Code do cupom fiscal</span>
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-sm text-zinc-300">
                 Aponte a câmera para o cupom fiscal ou escolha uma alternativa abaixo
               </CardDescription>
             </div>
@@ -347,17 +347,17 @@ export default function QrScannerModal({
 
             <div className="space-y-2 border-t border-[#27272a] pt-3">
               <label
-                className="block text-xs font-medium text-zinc-400"
+                className="block text-sm font-medium text-zinc-300"
                 htmlFor="manual-access-key"
               >
-                Ou cole a URL da SEFAZ / chave de 44 dígitos:
+                Ou cole o link / código de 44 dígitos do cupom:
               </label>
               <div className="flex gap-2">
                 <Input
                   id="manual-access-key"
                   name="manual-access-key"
                   type="text"
-                  placeholder="Ex.: http://nfce.sefaz.ce.gov.br/...?p=2326..."
+                  placeholder="Cole aqui o link ou os 44 números do cupom"
                   value={manualKey}
                   onChange={(e) => setManualKey(e.target.value)}
                   className="min-w-0 flex-1"
@@ -378,7 +378,7 @@ export default function QrScannerModal({
                   }}
                 >
                   <FileUp className="h-4 w-4 shrink-0 text-[#10b981]" />
-                  <span>Problemas na SEFAZ? Importar XML</span>
+                  <span>Não conseguiu ler? Importar arquivo do cupom</span>
                 </Button>
               )}
 

@@ -50,14 +50,14 @@ export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
           <DialogTitle className="text-base font-semibold text-zinc-100">
             Compartilhar Preços com a Comunidade?
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-300">
-            Para ajudar a comunidade, podemos usar os dados anônimos de localização e preços das
-            suas notas para alimentar o Baixômetro. Nenhum dado pessoal (como seu nome ou CPF) será
+          <DialogDescription className="text-sm text-zinc-300">
+            Para ajudar outros moradores, podemos usar apenas os preços e o nome do supermercado dos
+            seus cupons no Baixômetro. Nenhum dado pessoal (como seu nome ou CPF) será
             compartilhado. Você aceita?
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-2 rounded-xl border border-[#27272a] bg-[#09090b] p-3 text-xs text-zinc-400">
+        <div className="space-y-2 rounded-xl border border-[#27272a] bg-[#09090b] p-3.5 text-sm text-zinc-300">
           <div className="flex items-start gap-2">
             <span className="text-emerald-400 font-bold">✓</span>
             <span>
@@ -83,7 +83,7 @@ export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
 
         <label
           htmlFor="dont-ask-again-consent"
-          className="flex cursor-pointer items-center gap-2 select-none text-xs text-zinc-400 hover:text-zinc-300"
+          className="flex min-h-[44px] cursor-pointer items-center gap-2.5 select-none text-sm text-zinc-300 hover:text-zinc-100"
         >
           <input
             id="dont-ask-again-consent"

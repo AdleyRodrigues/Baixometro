@@ -194,10 +194,10 @@ export function CityRadarChartsSection({
                 <TrendingDown className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0">
-                <CardTitle className="text-sm font-semibold text-zinc-100">
+                <CardTitle className="text-base font-semibold text-zinc-100">
                   Histórico de Preço por Produto
                 </CardTitle>
-                <CardDescription className="text-xs text-zinc-400">
+                <CardDescription className="text-sm text-zinc-300">
                   Preço real em R$ de um único item em {city}
                 </CardDescription>
               </div>
@@ -288,10 +288,10 @@ export function CityRadarChartsSection({
               </div>
 
               {productChartData.length === 1 && (
-                <p className="text-xs text-zinc-400">
+                <p className="text-sm text-zinc-300">
                   1 coleta registrada ({formatCurrency(productChartData[0].unitPrice)} em{' '}
-                  <span className="text-zinc-200">{productChartData[0].storeName}</span> em{' '}
-                  {productChartData[0].fullDate}). Novas notas deste item exibem a curva de variação.
+                  <span className="font-medium text-zinc-100">{productChartData[0].storeName}</span> em{' '}
+                  {productChartData[0].fullDate}). Novos cupons deste item mostram a curva de variação.
                 </p>
               )}
             </div>
@@ -308,12 +308,12 @@ export function CityRadarChartsSection({
                 <BarChart2 className="h-3.5 w-3.5" />
               </span>
               <div className="min-w-0">
-                <CardTitle className="text-sm font-semibold text-zinc-100">
+                <CardTitle className="text-base font-semibold text-zinc-100">
                   {activeMode === 'stores'
                     ? 'Vitórias de Menor Preço'
                     : 'Produtos por Categoria'}
                 </CardTitle>
-                <CardDescription className="text-xs text-zinc-400">
+                <CardDescription className="text-sm text-zinc-300">
                   {activeMode === 'stores'
                     ? `Em quantos produtos cada mercado lidera em ${city}`
                     : `Distribuição de itens monitorados em ${city}`}

@@ -217,22 +217,22 @@ export default function SettingsProductsPage() {
         <div className="space-y-1">
           <Link
             to="/settings"
-            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Voltar para Configurações</span>
+            <ArrowLeft className="h-4 w-4" />
+            <span>Voltar para Ajustes</span>
           </Link>
           <div className="flex items-center gap-2">
             <Package className="h-5 w-5 text-[#10b981]" />
-            <h1 className="text-xl font-bold tracking-tight text-zinc-50">Catálogo de Produtos</h1>
+            <h1 className="text-xl font-bold tracking-tight text-zinc-50">Produtos Padronizados</h1>
             {!loading && (
               <Badge variant="secondary">
                 {products.length} {products.length === 1 ? 'produto' : 'produtos'}
               </Badge>
             )}
           </div>
-          <p className="text-xs text-zinc-400">
-            Consulte produtos cadastrados, edite nomes e marcas ou mescle duplicatas
+          <p className="text-sm text-zinc-300">
+            Consulte produtos cadastrados, edite nomes e marcas ou junte itens repetidos
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export default function SettingsProductsPage() {
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
           <Input
             type="text"
-            placeholder="Buscar por nome, marca ou EAN"
+            placeholder="Buscar por nome, marca ou código de barras"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -307,11 +307,11 @@ export default function SettingsProductsPage() {
                           </Badge>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-300">
                         {p.gtin ? (
-                          <span className="font-mono">EAN: {p.gtin}</span>
+                          <span className="font-mono">Código de barras: {p.gtin}</span>
                         ) : (
-                          <span className="italic text-zinc-400">Sem código GTIN</span>
+                          <span className="italic text-zinc-400">Sem código de barras</span>
                         )}
                         <span className="hidden sm:inline" aria-hidden="true">
                           •

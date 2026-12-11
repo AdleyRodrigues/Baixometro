@@ -118,10 +118,10 @@ export default function AuthModal() {
                   ? 'Entrar no Baixômetro'
                   : 'Crie sua conta para salvar'}
               </DialogTitle>
-              <DialogDescription className="text-xs text-zinc-400">
+              <DialogDescription className="text-sm text-zinc-300">
                 {mode === 'login'
-                  ? 'Acesse seu histórico de notas e alertas de preços.'
-                  : 'Salve suas notas fiscais e acompanhe a evolução de preços.'}
+                  ? 'Acesse seu histórico de compras e alertas de preços.'
+                  : 'Salve seus cupons fiscais e acompanhe a evolução de preços.'}
               </DialogDescription>
             </div>
           </div>
@@ -179,7 +179,7 @@ export default function AuthModal() {
             <div className="space-y-1.5">
               <label
                 htmlFor="modal-auth-name"
-                className="block text-xs font-medium text-zinc-300"
+                className="block text-sm font-medium text-zinc-200"
               >
                 Seu nome
               </label>
@@ -203,7 +203,7 @@ export default function AuthModal() {
           <div className="space-y-1.5">
             <label
               htmlFor="modal-auth-email"
-              className="block text-xs font-medium text-zinc-300"
+              className="block text-sm font-medium text-zinc-200"
             >
               E-mail
             </label>
@@ -226,7 +226,7 @@ export default function AuthModal() {
           <div className="space-y-1.5">
             <label
               htmlFor="modal-auth-password"
-              className="block text-xs font-medium text-zinc-300"
+              className="block text-sm font-medium text-zinc-200"
             >
               Senha
             </label>
@@ -284,9 +284,9 @@ export default function AuthModal() {
             )}
           </Button>
 
-          <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-zinc-500">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#10b981]" />
-            <span>Senhas criptografadas com Argon2id + sessão JWT segura</span>
+          <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-zinc-300">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#10b981]" />
+            <span>Sua senha e sua conta são protegidas</span>
           </div>
         </form>
       </DialogContent>

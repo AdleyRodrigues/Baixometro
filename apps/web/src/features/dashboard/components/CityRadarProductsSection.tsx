@@ -51,10 +51,10 @@ export function CityRadarProductsSection({
               <ShoppingBasket className="h-4 w-4" />
             </div>
             <div className="min-w-0">
-              <CardTitle className="text-sm font-semibold leading-snug text-zinc-100 sm:text-base">
+              <CardTitle className="text-base font-semibold leading-snug text-zinc-100">
                 Preços Atuais em {city}
               </CardTitle>
-              <CardDescription className="text-xs text-zinc-400">
+              <CardDescription className="text-sm text-zinc-300">
                 Menor preço encontrado por produto em {city}, {state} · toque para abrir o histórico
               </CardDescription>
             </div>
@@ -71,7 +71,7 @@ export function CityRadarProductsSection({
 
       <CardContent className="pt-4">
         {products.length === 0 ? (
-          <div className="py-8 text-center text-xs text-zinc-400">
+          <div className="py-8 text-center text-sm text-zinc-300">
             {filterQuery
               ? `Nenhum produto encontrado para "${filterQuery}".`
               : `Nenhum produto monitorado em ${city} ainda.`}

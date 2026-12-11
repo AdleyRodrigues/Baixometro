@@ -87,8 +87,8 @@ export default function ReceiptsPage() {
               </Badge>
             )}
           </div>
-          <p className="text-xs text-zinc-400">
-            Toque em uma nota fiscal para inspecionar os itens e preços unitários
+          <p className="mt-1 text-sm text-zinc-300">
+            Toque em um cupom fiscal para ver os itens e preços unitários
           </p>
         </div>
 
@@ -102,7 +102,7 @@ export default function ReceiptsPage() {
       <Card className="p-3.5">
         <label
           htmlFor="receipt-search"
-          className="mb-1.5 block text-xs font-medium text-zinc-400"
+          className="mb-1.5 block text-sm font-medium text-zinc-300"
         >
           Buscar por supermercado ou data da compra
         </label>

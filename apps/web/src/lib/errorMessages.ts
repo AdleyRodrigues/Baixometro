@@ -132,7 +132,7 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorDescriptor> = {
   },
   SEFAZ_INVALID_KEY: {
     title: 'Chave de Acesso Inválida',
-    message: 'A URL do QR Code ou chave informada não contém os 44 dígitos obrigatórios da NFC-e.',
+    message: 'O link do QR Code ou código informado não contém os 44 dígitos obrigatórios do cupom fiscal.',
     action: 'Verifique o código ou aponte a câmera com mais iluminação.',
   },
   SEFAZ_CONNECTION_FAILED: {
@@ -190,7 +190,7 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorDescriptor> = {
   RECEIPT_XML_EMPTY: {
     title: 'Arquivo XML Vazio',
     message: 'O arquivo selecionado não contém dados.',
-    action: 'Selecione um arquivo de NFC-e válido com terminação .xml.',
+    action: 'Selecione um arquivo de cupom fiscal válido com terminação .xml.',
   },
   RECEIPT_XML_MALFORMED: {
     title: 'XML com Estrutura Corrompida',
@@ -198,7 +198,7 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorDescriptor> = {
     action: 'Certifique-se de que o arquivo baixado não foi corrompido.',
   },
   RECEIPT_XML_NOT_NFCE: {
-    title: 'Arquivo Não é uma NFC-e',
+    title: 'Arquivo Não é um Cupom Fiscal',
     message: 'O arquivo XML não possui os blocos fiscais oficiais (<emit> e <det>).',
     action: 'Faça o download do XML oficial no portal da SEFAZ.',
   },

@@ -88,9 +88,9 @@ export default function ReceiptDetailPage() {
       <div>
         <Link
           to="/receipts"
-          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-4 w-4" />
           <span>Voltar ao Histórico de Notas</span>
         </Link>
       </div>
@@ -126,8 +126,8 @@ export default function ReceiptDetailPage() {
               <div className="mt-2 flex items-start gap-2 rounded-lg border border-[#27272a] bg-[#09090b]/80 px-3 py-2 text-xs text-zinc-400">
                 <KeyRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#10b981]" />
                 <div className="break-all">
-                  <span className="text-zinc-400">Chave de Acesso NFC-e: </span>
-                  <strong className="font-mono text-zinc-200">{detail.access_key}</strong>
+                  <span className="text-zinc-300">Código do Cupom Fiscal: </span>
+                  <strong className="font-mono text-zinc-100">{detail.access_key}</strong>
                 </div>
               </div>
             )}
@@ -209,7 +209,7 @@ export default function ReceiptDetailPage() {
                           <span className="hidden sm:inline" aria-hidden="true">
                             •
                           </span>
-                          <span className="font-mono text-xs">GTIN: {item.gtin}</span>
+                          <span className="font-mono text-xs">Código de barras: {item.gtin}</span>
                         </>
                       )}
                     </div>

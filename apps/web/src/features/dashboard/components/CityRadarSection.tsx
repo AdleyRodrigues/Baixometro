@@ -139,41 +139,51 @@ export function CityRadarSection({
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Faixa limpa do Radar MVP (Fortaleza, CE + filtro interno + cidades dinâmicas) */}
-      <Card className="border-[#27272a] bg-[#121215] p-4">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      {/* Faixa limpa de Busca e Cidade (foco no produto) */}
+      <Card className="border-emerald-500/25 bg-[#121215] p-4">
+        <div className="flex flex-col gap-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <div className="inline-flex min-h-[36px] items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-1.5 text-sm font-semibold text-emerald-300">
+                <MapPin className="h-4 w-4 shrink-0 text-emerald-400" />
                 <span className="whitespace-nowrap">
-                  {city}, {state} · MVP
+                  {city}, {state}
                 </span>
               </div>
-              <span className="text-xs text-zinc-400">
+              <span className="text-sm text-zinc-300">
                 {hasMultipleCities
-                  ? `${cities.length} cidades ativas no radar colaborativo`
-                  : 'Mais cidades entram automaticamente a cada nova nota fiscal'}
+                  ? `${cities.length} cidades ativas com preços compartilhados`
+                  : 'Mais cidades entram automaticamente a cada novo cupom fiscal'}
               </span>
             </div>
+          </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center lg:min-w-[380px]">
+          <div className="space-y-1.5">
+            <label
+              htmlFor="radar-product-search"
+              className="block text-sm font-semibold text-zinc-100"
+            >
+              Qual produto você procura?
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <Input
+                  id="radar-product-search"
+                  name="radar-product-search"
                   type="text"
                   value={radarFilter}
                   onChange={(e) => setRadarFilter(e.target.value)}
-                  placeholder="Buscar produto ou mercado"
-                  aria-label="Buscar produto ou mercado"
-                  className="h-11 min-h-[44px] rounded-lg border-[#27272a] bg-[#09090b] pl-10 pr-10 text-base text-zinc-100 placeholder:text-zinc-500 sm:text-sm"
+                  placeholder="Ex.: arroz, café, banana ou mercado"
+                  aria-label="Qual produto você procura? Ex.: arroz, café, banana"
+                  className="h-12 min-h-[48px] rounded-lg border-[#27272a] bg-[#09090b] pl-10 pr-11 text-base text-zinc-100 placeholder:text-zinc-400"
                 />
                 {radarFilter && (
                   <button
                     type="button"
                     onClick={() => setRadarFilter('')}
-                    aria-label="Limpar filtro"
-                    className="absolute top-1/2 right-0 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200"
+                    aria-label="Limpar busca"
+                    className="absolute top-1/2 right-0 inline-flex h-12 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 transition-colors hover:text-zinc-200"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -184,10 +194,10 @@ export function CityRadarSection({
                 type="button"
                 variant="secondary"
                 onClick={onReload}
-                className="h-11 min-h-[44px] shrink-0 gap-2 rounded-lg px-4 text-xs font-semibold"
+                className="h-12 min-h-[48px] shrink-0 gap-2 rounded-lg px-4 text-sm font-semibold"
                 disabled={loading}
               >
-                <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 <span>Atualizar</span>
               </Button>
             </div>
@@ -271,10 +281,10 @@ export function CityRadarSection({
                   </div>
                   <div className="max-w-md space-y-1.5">
                     <h2 className="text-base font-bold text-zinc-50 sm:text-lg">
-                      Os gráficos de {city} desbloqueiam com a 1ª nota fiscal
+                      Os gráficos de {city} desbloqueiam com o 1º cupom fiscal
                     </h2>
-                    <p className="text-xs leading-relaxed text-zinc-400 sm:text-sm">
-                      Ainda não há preços públicos registrados em {city}, {state}. Escaneie o QR Code ou envie o XML da sua compra para inaugurar a vitrine de produtos, o histórico de preços e o ranking de mercados da cidade.
+                    <p className="text-sm leading-relaxed text-zinc-300">
+                      Ainda não há preços públicos registrados em {city}, {state}. Leia o QR Code do seu cupom fiscal para inaugurar a vitrine de produtos, o histórico de preços e o ranking de mercados da cidade.
                     </p>
                   </div>
                   <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row">
@@ -340,10 +350,10 @@ export function CityRadarSection({
                             )}
                           </div>
                           <div className="min-w-0">
-                            <CardTitle className="text-sm font-semibold leading-snug text-zinc-100 sm:text-base">
+                            <CardTitle className="text-base font-semibold leading-snug text-zinc-100">
                               Variações de Preço
                             </CardTitle>
-                            <CardDescription className="text-xs text-zinc-400">
+                            <CardDescription className="text-sm text-zinc-300">
                               Quedas e altas comparando coletas do mesmo produto
                             </CardDescription>
                           </div>
@@ -400,7 +410,7 @@ export function CityRadarSection({
                                 ? `Nenhuma queda encontrada para "${radarFilter}"`
                                 : 'Nenhuma queda registrada ainda'}
                             </p>
-                            <p className="mt-1 max-w-xs text-xs text-zinc-400">
+                            <p className="mt-1 max-w-xs text-sm text-zinc-300">
                               Assim que um produto ficar mais barato em uma nova coleta em {city}, ele aparece aqui.
                             </p>
                           </div>
@@ -457,7 +467,7 @@ export function CityRadarSection({
                               ? `Nenhuma alta encontrada para "${radarFilter}"`
                               : 'Nenhuma alta registrada ainda'}
                           </p>
-                          <p className="mt-1 max-w-xs text-xs text-zinc-400">
+                          <p className="mt-1 max-w-xs text-sm text-zinc-300">
                             Quando um produto subir de preço entre coletas em {city}, o alerta aparece aqui.
                           </p>
                         </div>
@@ -518,10 +528,10 @@ export function CityRadarSection({
                             <Trophy className="h-4 w-4" />
                           </div>
                           <div className="min-w-0">
-                            <CardTitle className="text-sm font-semibold leading-snug text-zinc-100 sm:text-base">
+                            <CardTitle className="text-base font-semibold leading-snug text-zinc-100">
                               Top 5 Mercados Mais Econômicos
                             </CardTitle>
-                            <CardDescription className="text-xs text-zinc-400">
+                            <CardDescription className="text-sm text-zinc-300">
                               Ranking por vitórias de menor preço em {city}, {state}
                             </CardDescription>
                           </div>
@@ -545,10 +555,10 @@ export function CityRadarSection({
                               ? `Nenhum mercado encontrado para "${radarFilter}"`
                               : 'Ainda sem dados suficientes'}
                           </p>
-                          <p className="mt-1 max-w-xs text-xs text-zinc-400">
+                          <p className="mt-1 max-w-xs text-sm text-zinc-300">
                             {radarFilter
-                              ? 'Tente outro termo ou limpe o filtro para ver o ranking completo.'
-                              : `Seja o primeiro a doar notas de supermercados em ${city} para desbloquear o ranking!`}
+                              ? 'Tente outro termo ou limpe a busca para ver o ranking completo.'
+                              : `Seja o primeiro a enviar um cupom fiscal de ${city} para desbloquear o ranking!`}
                           </p>
                         </div>
                       ) : (
@@ -610,13 +620,13 @@ export function CityRadarSection({
         );
       })()}
 
-      {/* Banner Informativo LGPD / Crowdsourcing */}
-      <div className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-[#09090b] p-4 text-xs text-zinc-400">
-        <Sparkles className="h-5 w-5 shrink-0 text-emerald-400" />
+      {/* Banner Informativo LGPD / Preços compartilhados */}
+      <div className="flex items-start sm:items-center gap-3 rounded-xl border border-zinc-800 bg-[#09090b] p-4 text-sm text-zinc-300">
+        <Sparkles className="mt-0.5 sm:mt-0 h-5 w-5 shrink-0 text-emerald-400" />
         <p>
-          <strong className="text-zinc-200">Radar 100% Crowdsourcing:</strong> Os dados acima são
-          alimentados diretamente pelas notas fiscais compartilhadas de forma anônima pelos próprios
-          consumidores. Nenhum dado pessoal é salvo ou exposto.
+          <strong className="text-zinc-100">Preços compartilhados por moradores:</strong> Os dados
+          acima vêm diretamente dos cupons fiscais enviados de forma anônima por quem compra na
+          cidade. Nenhum dado pessoal é salvo ou exibido.
         </p>
       </div>
     </div>

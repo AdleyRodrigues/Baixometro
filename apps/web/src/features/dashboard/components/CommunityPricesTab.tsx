@@ -33,10 +33,10 @@ export function CommunityPricesTab({
           <div className="space-y-1">
             <CardTitle className="flex items-center gap-2 text-base">
               <Globe className="h-4 w-4 text-[#10b981]" />
-              <span>Buscar Preços na Comunidade (Crowdsourcing)</span>
+              <span>Preços Compartilhados por Moradores</span>
             </CardTitle>
-            <CardDescription>
-              Menores preços unitários compartilhados anonimamente por usuários do Baixômetro
+            <CardDescription className="text-sm text-zinc-300">
+              Menores preços unitários compartilhados de forma anônima por moradores
             </CardDescription>
           </div>
           <Badge variant="default">Acesso Público</Badge>
@@ -64,12 +64,12 @@ export function CommunityPricesTab({
             <Skeleton className="h-14 w-full" />
           </div>
         ) : prices.length === 0 ? (
-          <div className="rounded-xl border border-[#27272a] bg-[#09090b]/60 p-6 text-center text-xs text-zinc-400">
+          <div className="rounded-xl border border-[#27272a] bg-[#09090b]/60 p-6 text-center text-sm text-zinc-300">
             Nenhum preço público encontrado{query ? ` para "${query}"` : ''}. Ative o compartilhamento anônimo em{' '}
             <Link to="/settings" className="font-medium text-[#10b981] underline">
               Ajustes
             </Link>{' '}
-            para colaborar com a comunidade!
+            para colaborar com outros moradores!
           </div>
         ) : (
           <div className="flex flex-col gap-2">

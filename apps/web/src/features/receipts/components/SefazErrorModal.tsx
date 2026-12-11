@@ -26,7 +26,7 @@ export function SefazErrorModal({
 }: SefazErrorModalProps) {
   const displayMessage =
     errorMessage ||
-    'Não foi possível ler o QR Code (SEFAZ instável). Você pode tentar novamente ou importar o XML da nota.';
+    'Não foi possível consultar o QR Code agora. Você pode tentar novamente, importar o arquivo XML do cupom ou digitar manualmente.';
 
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
@@ -36,17 +36,18 @@ export function SefazErrorModal({
             <ServerCrash className="h-6 w-6" />
           </div>
           <DialogTitle className="text-base font-semibold text-zinc-100">
-            SEFAZ Temporariamente Instável
+            Portal Fiscal Temporariamente Instável
           </DialogTitle>
-          <DialogDescription className="text-xs text-zinc-300">
+          <DialogDescription className="text-sm text-zinc-300">
             {displayMessage}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-xl border border-[#27272a] bg-[#09090b] p-3 text-xs text-zinc-400">
+        <div className="rounded-xl border border-[#27272a] bg-[#09090b] p-3.5 text-sm text-zinc-300">
           <p>
-            💡 <strong className="text-zinc-200">Dica:</strong> Erros 500 e instabilidades na
-            SEFAZ ocorrem com frequência. Ao baixar o arquivo <strong>.xml</strong> da nota, o Baixômetro lê todos os produtos, quantidades e valores de forma instantânea e sem depender da internet da SEFAZ.
+            <strong className="text-zinc-100">Dica:</strong> Instabilidades no portal estadual
+            acontecem com frequência. Se você tiver o arquivo <strong>.xml</strong> do cupom fiscal,
+            o Baixômetro lê todos os produtos e valores na hora.
           </p>
         </div>
 

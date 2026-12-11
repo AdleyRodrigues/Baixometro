@@ -117,8 +117,8 @@ export default function LoginPage() {
             Radar de Preços
           </Badge>
         </div>
-        <p className="mt-1.5 max-w-xs text-xs text-zinc-400">
-          Monitore preços reais de supermercado via NFC-e e descubra onde cada produto está mais barato.
+        <p className="mt-1.5 max-w-xs text-sm text-zinc-300">
+          Acompanhe preços reais de supermercado pelo cupom fiscal e descubra onde cada produto está mais barato.
         </p>
       </div>
 
@@ -168,10 +168,10 @@ export default function LoginPage() {
                 ? 'Acesse sua conta'
                 : 'Crie sua conta gratuita'}
             </CardTitle>
-            <CardDescription className="mt-0.5 text-xs text-zinc-400">
+            <CardDescription className="mt-0.5 text-sm text-zinc-300">
               {mode === 'login'
-                ? 'Entre com seu e-mail e senha para acessar seu histórico de notas e preços.'
-                : 'Comece do zero importando suas notas fiscais (QR Code ou XML).'}
+                ? 'Entre com seu e-mail e senha para ver seu histórico de cupons e preços.'
+                : 'Comece do zero lendo o QR Code do seu cupom fiscal.'}
             </CardDescription>
           </div>
         </CardHeader>
@@ -192,7 +192,7 @@ export default function LoginPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="auth-name"
-                  className="block text-xs font-medium text-zinc-300"
+                  className="block text-sm font-medium text-zinc-200"
                 >
                   Seu nome
                 </label>
@@ -216,7 +216,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="auth-email"
-                className="block text-xs font-medium text-zinc-300"
+                className="block text-sm font-medium text-zinc-200"
               >
                 E-mail
               </label>
@@ -239,7 +239,7 @@ export default function LoginPage() {
             <div className="space-y-1.5">
               <label
                 htmlFor="auth-password"
-                className="block text-xs font-medium text-zinc-300"
+                className="block text-sm font-medium text-zinc-200"
               >
                 Senha
               </label>
@@ -297,9 +297,9 @@ export default function LoginPage() {
               )}
             </Button>
 
-            <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-zinc-400">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#10b981]" />
-              <span>Senhas criptografadas com Argon2id + sessão JWT segura</span>
+            <div className="flex items-center justify-center gap-1.5 pt-1 text-sm text-zinc-300">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#10b981]" />
+              <span>Sua senha e sua conta são protegidas</span>
             </div>
           </form>
         </CardContent>

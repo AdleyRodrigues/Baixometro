@@ -52,10 +52,10 @@ export default function SettingsSupportPage() {
       <div className="space-y-1">
         <Link
           to="/settings"
-          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+          className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Voltar para Configurações</span>
+          <ArrowLeft className="h-4 w-4" />
+          <span>Voltar para Ajustes</span>
         </Link>
         <div className="flex items-center gap-2">
           <Heart className="h-5 w-5 fill-[#10b981]/20 text-[#10b981]" />
@@ -67,7 +67,7 @@ export default function SettingsSupportPage() {
             <span>Open Source</span>
           </Badge>
         </div>
-        <p className="text-xs text-zinc-400">
+        <p className="text-sm text-zinc-300">
           Ajude a manter o projeto livre, gratuito e sem anúncios para toda a comunidade
         </p>
       </div>
@@ -83,15 +83,15 @@ export default function SettingsSupportPage() {
             Transparência de preços feita de consumidores para consumidores
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-2.5 text-xs leading-relaxed text-zinc-300">
+        <CardContent className="space-y-2.5 text-sm leading-relaxed text-zinc-300">
           <p>
-            O <strong>Baixômetro</strong> é um projeto 100% <strong>Open Source e gratuito</strong>,
-            criado para ajudar famílias e consumidores a acompanharem a variação real dos preços nos
-            supermercados através das notas fiscais (NFC-e).
+            O <strong>Baixômetro</strong> é um projeto 100% <strong>código aberto e gratuito</strong>,
+            criado para ajudar famílias e moradores a acompanharem a variação real dos preços nos
+            supermercados através dos cupons fiscais.
           </p>
           <p>
-            Sua contribuição ajuda a custear infraestrutura, testes com portais estaduais da SEFAZ e
-            o desenvolvimento contínuo de novos recursos.
+            Sua contribuição ajuda a custear infraestrutura, testes com os portais fiscais estaduais
+            e o desenvolvimento contínuo de novos recursos.
           </p>
         </CardContent>
       </Card>

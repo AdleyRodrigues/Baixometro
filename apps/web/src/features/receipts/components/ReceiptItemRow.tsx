@@ -46,7 +46,7 @@ export function ReceiptItemRow({
 
       <div className="space-y-1.5">
         <label
-          className="block text-xs font-medium text-zinc-300"
+          className="block text-sm font-medium text-zinc-200"
           htmlFor={`item-desc-${item.key}`}
         >
           Descrição do Produto *
@@ -65,7 +65,7 @@ export function ReceiptItemRow({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-zinc-300"
+            className="block text-sm font-medium text-zinc-200"
             htmlFor={`item-price-${item.key}`}
           >
             Preço Unitário (R$) *
@@ -85,7 +85,7 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-zinc-300"
+            className="block text-sm font-medium text-zinc-200"
             htmlFor={`item-qty-${item.key}`}
           >
             Quantidade *
@@ -104,7 +104,7 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-zinc-300"
+            className="block text-sm font-medium text-zinc-200"
             htmlFor={`item-unit-${item.key}`}
           >
             Unidade
@@ -128,7 +128,7 @@ export function ReceiptItemRow({
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-zinc-300"
+            className="block text-sm font-medium text-zinc-200"
             htmlFor={`item-cat-${item.key}`}
           >
             Categoria
@@ -151,10 +151,10 @@ export function ReceiptItemRow({
 
         <div className="space-y-1.5">
           <label
-            className="block text-xs font-medium text-zinc-300"
+            className="block text-sm font-medium text-zinc-200"
             htmlFor={`item-prod-${item.key}`}
           >
-            Produto Canônico (Histórico de Preços)
+            Produto padronizado (Histórico de Preços)
           </label>
           <Select
             id={`item-prod-${item.key}`}

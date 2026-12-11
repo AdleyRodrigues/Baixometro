@@ -1,19 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
+  Activity,
   ArrowUpRight,
+  Database,
   GitMerge,
   Globe,
   Heart,
   LogOut,
   Package,
   Palette,
+  RefreshCw,
   Settings,
   Tags,
   User as UserIcon,
   UserPlus,
 } from 'lucide-react';
+import type { HealthResponse } from '@baixometro/shared-types';
 import { api } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { Badge } from '../components/ui/badge';
@@ -27,12 +31,29 @@ import {
 } from '../components/ui/card';
 import { cn } from '../lib/utils';
 
+const APP_VERSION = 'v0.1.0';
+
 export default function SettingsPage() {
   const { user, isAuthenticated, logout, updateUser, openAuthModal } = useAuth();
   const navigate = useNavigate();
   const [catCount, setCatCount] = useState<number | null>(null);
   const [prodCount, setProdCount] = useState<number | null>(null);
   const [updatingShare, setUpdatingShare] = useState(false);
+  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [checkingHealth, setCheckingHealth] = useState(true);
+
+  const checkSystemHealth = useCallback(() => {
+    setCheckingHealth(true);
+    api
+      .getHealth()
+      .then(setHealth)
+      .catch(() => setHealth(null))
+      .finally(() => setCheckingHealth(false));
+  }, []);
+
+  useEffect(() => {
+    checkSystemHealth();
+  }, [checkSystemHealth]);
 
   useEffect(() => {
     api
@@ -74,6 +95,9 @@ export default function SettingsPage() {
   };
 
   const isSharing = Boolean(user?.share_data);
+  const isSystemOnline = health?.status === 'ok';
+  const isDatabaseConnected =
+    health?.database === 'connected' || health?.database === 'ok';
 
   return (
     <motion.div
@@ -87,11 +111,11 @@ export default function SettingsPage() {
         <div className="flex items-center gap-2">
           <Settings className="h-5 w-5 text-[#10b981]" />
           <h1 className="text-xl font-bold tracking-tight text-zinc-50">
-            Configurações e Dados
+            Ajustes e Dados
           </h1>
         </div>
-        <p className="text-xs text-zinc-400">
-          Gerencie sua conta, crowdsourcing de preços, produtos canônicos e categorias
+        <p className="mt-1 text-sm text-zinc-300">
+          Gerencie sua conta, compartilhamento de preços, produtos padronizados e categorias
         </p>
       </div>
 
@@ -111,15 +135,15 @@ export default function SettingsPage() {
                 </p>
                 <Badge
                   variant={isAuthenticated ? 'default' : 'secondary'}
-                  className="text-[10px]"
+                  className="text-xs"
                 >
-                  {isAuthenticated ? 'Sessão Ativa' : 'Visitante'}
+                  {isAuthenticated ? 'Conectado' : 'Visitante'}
                 </Badge>
               </div>
-              <p className="truncate text-xs text-zinc-400">
+              <p className="truncate text-sm text-zinc-300">
                 {isAuthenticated
-                  ? user?.email || 'Conta protegida por JWT'
-                  : 'Crie uma conta gratuita para salvar suas notas e histórico'}
+                  ? user?.email || 'Conta protegida'
+                  : 'Crie uma conta gratuita para salvar seus cupons e histórico'}
               </p>
             </div>
           </div>
@@ -146,7 +170,7 @@ export default function SettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Card de Crowdsourcing (Fase 12) */}
+      {/* Card de Compartilhamento Anônimo */}
       <Card className="border-[#10b981]/30 bg-gradient-to-r from-[#10b981]/10 via-[#121215] to-[#121215]">
         <CardContent className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
@@ -156,17 +180,17 @@ export default function SettingsPage() {
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-sm font-semibold text-zinc-100">
-                  Compartilhar meus preços anonimamente (Crowdsourcing)
+                  Compartilhar meus preços de forma anônima
                 </p>
                 <Badge
                   variant={isSharing ? 'default' : 'secondary'}
-                  className="text-[10px]"
+                  className="text-xs"
                 >
                   {isSharing ? 'Ativado' : 'Desativado'}
                 </Badge>
               </div>
-              <p className="text-xs text-zinc-400">
-                Ajude a comunidade a encontrar os menores preços nos mercados da sua região. Seus dados pessoais nunca são exibidos.
+              <p className="text-sm text-zinc-300">
+                Ajude outros moradores a encontrar os menores preços nos mercados da sua região. Seus dados pessoais nunca são exibidos.
               </p>
             </div>
           </div>
@@ -175,7 +199,7 @@ export default function SettingsPage() {
             type="button"
             role="switch"
             aria-checked={isSharing}
-            aria-label="Compartilhar meus preços anonimamente (Crowdsourcing)"
+            aria-label="Compartilhar meus preços de forma anônima"
             disabled={updatingShare}
             onClick={() => {
               handleToggleShareData().catch(() => {});
@@ -225,13 +249,13 @@ export default function SettingsPage() {
             </CardHeader>
             <CardContent className="space-y-2">
               <CardTitle className="text-base group-hover:text-white">
-                Produtos e Mesclagem
+                Produtos Padronizados
               </CardTitle>
-              <CardDescription>
-                Edite nomes, marcas e códigos GTIN, ou mescle produtos duplicados movendo todo o histórico de preços.
+              <CardDescription className="text-sm text-zinc-300">
+                Edite nomes, marcas e códigos de barras, ou junte produtos repetidos mantendo todo o histórico de preços.
               </CardDescription>
-              <div className="flex items-center gap-1.5 pt-1 text-xs font-medium text-[#10b981]">
-                <GitMerge className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-1.5 pt-1 text-sm font-medium text-[#10b981]">
+                <GitMerge className="h-4 w-4" />
                 <span>Abrir catálogo de produtos</span>
               </div>
             </CardContent>
@@ -257,11 +281,11 @@ export default function SettingsPage() {
               <CardTitle className="text-base group-hover:text-white">
                 Categorias de Compra
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-sm text-zinc-300">
                 Crie novas categorias, personalize cores e ícones ou remova categorias que não utiliza.
               </CardDescription>
-              <div className="flex items-center gap-1.5 pt-1 text-xs font-medium text-[#10b981]">
-                <Palette className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-1.5 pt-1 text-sm font-medium text-[#10b981]">
+                <Palette className="h-4 w-4" />
                 <span>Gerenciar categorias</span>
               </div>
             </CardContent>
@@ -284,17 +308,99 @@ export default function SettingsPage() {
               <CardTitle className="text-base group-hover:text-white">
                 Apoie o Baixômetro
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="text-sm text-zinc-300">
                 O Baixômetro é 100% gratuito e de código aberto. Contribua via Pix, GitHub Sponsors ou Ko-fi para ajudar na evolução do projeto.
               </CardDescription>
-              <div className="flex items-center gap-1.5 pt-1 text-xs font-medium text-[#10b981]">
-                <Heart className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-1.5 pt-1 text-sm font-medium text-[#10b981]">
+                <Heart className="h-4 w-4" />
                 <span>Apoiar projeto</span>
               </div>
             </CardContent>
           </Card>
         </Link>
       </div>
+
+      {/* Seção Técnica (Divulgação Progressiva): Sobre o sistema */}
+      <Card className="border-[#27272a] bg-[#121215]/90">
+        <CardHeader className="flex flex-col gap-3 pb-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#27272a] bg-[#09090b] text-[#10b981]">
+              <Activity className="h-5 w-5" />
+            </div>
+            <div>
+              <CardTitle className="text-base text-zinc-100">
+                Sobre o sistema
+              </CardTitle>
+              <CardDescription className="text-sm text-zinc-300">
+                Status técnico do serviço e versão do aplicativo
+              </CardDescription>
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={checkSystemHealth}
+            disabled={checkingHealth}
+            className="h-11 min-h-[44px] w-full gap-2 sm:w-auto"
+          >
+            <RefreshCw className={cn('h-4 w-4', checkingHealth && 'animate-spin')} />
+            <span>Verificar status</span>
+          </Button>
+        </CardHeader>
+
+        <CardContent className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div
+            role="status"
+            aria-label={
+              checkingHealth
+                ? 'Verificando servidor'
+                : isSystemOnline
+                  ? 'API online'
+                  : 'API offline'
+            }
+            className="flex items-center justify-between rounded-xl border border-[#27272a] bg-[#09090b] p-3.5"
+          >
+            <span className="text-sm text-zinc-300">Servidor (API)</span>
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-100">
+              <span
+                className={cn(
+                  'h-2.5 w-2.5 rounded-full',
+                  checkingHealth
+                    ? 'bg-zinc-500'
+                    : isSystemOnline
+                      ? 'bg-[#10b981] shadow-[0_0_8px_#10b981]'
+                      : 'bg-red-500 shadow-[0_0_8px_#ef4444]',
+                )}
+              />
+              <span>
+                {checkingHealth ? 'Verificando...' : isSystemOnline ? 'Online' : 'Offline'}
+              </span>
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-[#27272a] bg-[#09090b] p-3.5">
+            <span className="inline-flex items-center gap-1.5 text-sm text-zinc-300">
+              <Database className="h-4 w-4 text-zinc-400" />
+              <span>Banco</span>
+            </span>
+            <span className="text-sm font-semibold text-zinc-100">
+              {checkingHealth
+                ? 'Verificando...'
+                : isDatabaseConnected
+                  ? 'Conectado'
+                  : 'Indisponível'}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between rounded-xl border border-[#27272a] bg-[#09090b] p-3.5">
+            <span className="text-sm text-zinc-300">Versão</span>
+            <span className="font-mono text-sm font-semibold text-emerald-400">
+              {APP_VERSION}
+            </span>
+          </div>
+        </CardContent>
+      </Card>
     </motion.div>
   );
 }

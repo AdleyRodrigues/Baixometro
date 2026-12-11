@@ -88,7 +88,7 @@ export default function ProductHistoryPage() {
         </div>
         <Link to="/" className={cn(buttonVariants({ variant: 'secondary' }))}>
           <ArrowLeft className="h-4 w-4" />
-          <span>Voltar ao Dashboard</span>
+          <span>Voltar ao Início</span>
         </Link>
       </Card>
     );
@@ -137,17 +137,17 @@ export default function ProductHistoryPage() {
         <div className="space-y-1">
           <Link
             to="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-[#10b981] transition-colors hover:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-[#10b981] transition-colors hover:text-emerald-400"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-4 w-4" />
             <span>Voltar ao Radar de Preços</span>
           </Link>
           <div className="flex items-center gap-2">
             <Package className="h-5 w-5 text-[#10b981]" />
             <h1 className="text-xl font-bold tracking-tight text-zinc-50">{product.name}</h1>
           </div>
-          <p className="text-xs text-zinc-400">
-            {product.gtin ? `GTIN/EAN: ${product.gtin}` : 'Produto sem código de barras (GTIN)'}
+          <p className="text-sm text-zinc-300">
+            {product.gtin ? `Código de barras: ${product.gtin}` : 'Produto sem código de barras'}
           </p>
         </div>
 

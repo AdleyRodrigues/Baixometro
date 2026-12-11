@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import {
   Compass,
   Loader2,
-  Plus,
   QrCode,
   Search,
   UserPlus,
@@ -129,12 +128,12 @@ export default function DashboardPage() {
           aria-label="Aviso de modo visitante"
           className="flex flex-col justify-between gap-3 rounded-xl border border-[#10b981]/35 bg-gradient-to-r from-[#10b981]/15 via-[#121215] to-[#121215] p-4 sm:flex-row sm:items-center"
         >
-          <div className="space-y-0.5">
+          <div className="space-y-1">
             <p className="text-sm font-semibold text-zinc-100">
-              Você está no radar público do Baixômetro (Waze dos Preços).
+              Veja onde comprar mais barato sem precisar de cadastro.
             </p>
-            <p className="text-xs text-zinc-400">
-              Doe suas notas anonimamente para ajudar a comunidade ou crie uma conta para salvar seu histórico pessoal.
+            <p className="text-sm text-zinc-300">
+              Envie seus cupons fiscais de forma anônima para ajudar outros moradores ou crie uma conta grátis para salvar seu histórico.
             </p>
           </div>
           <Button
@@ -154,31 +153,44 @@ export default function DashboardPage() {
           <h1 className="text-xl font-bold tracking-tight text-zinc-50 leading-tight break-words">
             {viewMode === 'radar' ? `Radar de Preços: ${city}, ${state}` : 'Minhas Finanças Pessoais'}
           </h1>
-          <p className="text-xs text-zinc-400">
+          <p className="mt-1 text-sm text-zinc-300">
             {viewMode === 'radar'
-              ? 'Crowdsourcing de preços e ranking dos mercados mais baratos da sua região'
+              ? 'Preços compartilhados por moradores e ranking dos mercados mais baratos da sua região'
               : `Acompanhe seus gastos, alertas e termômetro individual • ${PERIOD_LABELS[period]}`}
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center xl:shrink-0">
+          {/* Ação principal sempre visível em destaque: Escanear Nota */}
+          <Link
+            to="/receipts/new?scan=1"
+            className={cn(
+              buttonVariants({ variant: 'default' }),
+              'min-h-[44px] gap-2 px-3.5 text-sm font-semibold whitespace-nowrap',
+              isAuthenticated ? 'col-span-2 sm:col-span-1' : 'col-span-1',
+            )}
+          >
+            <QrCode className="h-4 w-4 shrink-0 stroke-[2.25]" />
+            <span>Escanear Nota</span>
+          </Link>
+
           {/* Alternância entre Radar Público e Minhas Finanças (se logado) */}
           {isAuthenticated && (
             <Button
               type="button"
               variant="secondary"
               onClick={() => setViewMode((prev) => (prev === 'radar' ? 'personal' : 'radar'))}
-              className="gap-2 bg-[#18181b] border-[#27272a] text-zinc-200 px-3 text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center"
+              className="gap-2 bg-[#18181b] border-[#27272a] text-zinc-200 px-3 text-sm whitespace-normal sm:whitespace-nowrap text-center"
             >
               {viewMode === 'radar' ? (
                 <>
                   <Wallet className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>Ver Minhas Finanças</span>
+                  <span>Minhas Finanças</span>
                 </>
               ) : (
                 <>
                   <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>Ver Radar Público</span>
+                  <span>Radar Público</span>
                 </>
               )}
             </Button>
@@ -192,8 +204,7 @@ export default function DashboardPage() {
               setActiveTab((prev) => (prev === 'community' ? 'overview' : 'community'))
             }
             className={cn(
-              'gap-2 px-3 text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center',
-              !isAuthenticated && 'col-span-2 sm:col-span-1',
+              'gap-2 px-3 text-sm whitespace-normal sm:whitespace-nowrap text-center',
               activeTab === 'community' &&
                 'border-[#10b981]/50 bg-[#10b981]/15 text-emerald-300 hover:bg-[#10b981]/20',
             )}
@@ -221,17 +232,6 @@ export default function DashboardPage() {
               </Select>
             </>
           )}
-
-          <Link
-            to="/receipts/new"
-            className={cn(
-              buttonVariants({ variant: 'default' }),
-              'hidden sm:inline-flex',
-            )}
-          >
-            <Plus className="h-4 w-4 stroke-[2.5]" />
-            <span>Nova Nota</span>
-          </Link>
         </div>
       </div>
 
