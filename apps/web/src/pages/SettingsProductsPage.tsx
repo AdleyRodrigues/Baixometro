@@ -326,7 +326,7 @@ export default function SettingsProductsPage() {
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <Link
-                      to={`/products/${p.id}/history`}
+                      to={`/products/${p.id}`}
                       className="inline-flex h-11 min-h-[44px] items-center gap-1.5 rounded-lg border border-[#27272a] bg-[#18181b] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-zinc-800 hover:text-white"
                     >
                       <span>Histórico</span>

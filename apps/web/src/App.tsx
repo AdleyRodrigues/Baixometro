@@ -238,6 +238,7 @@ function AppShell() {
             <Route path="/receipts/new" element={<NewReceiptPage />} />
             <Route path="/receipts/:id" element={<ReceiptDetailPage />} />
             <Route path="/products/:id" element={<ProductHistoryPage />} />
+            <Route path="/products/:id/history" element={<ProductHistoryPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
             <Route path="/settings/products" element={<SettingsProductsPage />} />
