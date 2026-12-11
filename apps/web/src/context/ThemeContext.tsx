@@ -76,6 +76,22 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener('change', handleChange);
   }, []);
 
+  // Rede de segurança: alguns navegadores não disparam "change" ao voltar o foco
+  // para a aba depois de trocar o tema do aparelho. Releitura do sistema nesses casos.
+  useEffect(() => {
+    if (mode !== 'system') return;
+    const sync = () => setSystemTheme(getSystemTheme());
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') sync();
+    };
+    window.addEventListener('focus', sync);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('focus', sync);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [mode]);
+
   const setMode = useCallback((next: ThemeMode) => {
     setModeState(next);
     try {
