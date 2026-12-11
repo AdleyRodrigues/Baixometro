@@ -95,13 +95,13 @@ export function CityRadarProductsSection({
                   className="group flex min-h-[44px] flex-col justify-between gap-2.5 rounded-xl border border-border bg-background/80 p-3.5 transition-colors hover:border-primary/45 hover:bg-background"
                 >
                   <div className="flex items-start justify-between gap-2.5">
-                    <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                    <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-start sm:gap-2.5">
                       <ProductEmojiTile
                         productName={item.product_name}
                         className="h-8 w-8 text-lg sm:h-10 sm:w-10 sm:text-xl"
                       />
                       <div className="min-w-0 flex-1 space-y-1">
-                        <p className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+                        <p className="line-clamp-4 break-words text-sm font-semibold leading-snug text-foreground group-hover:text-primary xl:line-clamp-2">
                           {item.product_name}
                         </p>
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
