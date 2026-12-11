@@ -87,7 +87,7 @@ pub async fn get_receipt(
     .ok_or_else(|| AppError::NotFound("Nota fiscal não encontrada".to_string()))?;
 
     let store = sqlx::query_as::<_, Store>(
-        "SELECT id, name, cnpj, created_at FROM stores WHERE id = $1 LIMIT 1",
+        "SELECT id, name, cnpj, city, state, created_at FROM stores WHERE id = $1 LIMIT 1",
     )
     .bind(receipt.store_id)
     .fetch_one(&state.pool)
