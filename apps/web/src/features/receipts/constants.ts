@@ -11,6 +11,10 @@ export const SAMPLE_CEARA_NFCE_XML = `<?xml version="1.0" encoding="UTF-8"?>
         <CNPJ>07123456000188</CNPJ>
         <xNome>MERCADINHO SAO LUIZ LTDA</xNome>
         <xFant>Supermercado São Luiz</xFant>
+        <enderEmit>
+          <xMun>Fortaleza</xMun>
+          <UF>CE</UF>
+        </enderEmit>
       </emit>
       <det nItem="1">
         <prod>

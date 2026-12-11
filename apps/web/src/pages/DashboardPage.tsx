@@ -43,6 +43,7 @@ export default function DashboardPage() {
     setCity,
     state,
     setState,
+    cities,
     insights,
     loading: loadingCity,
     error: errorCity,
@@ -249,6 +250,7 @@ export default function DashboardPage() {
         <CityRadarSection
           city={city}
           state={state}
+          cities={cities}
           onCityChange={setCity}
           onStateChange={setState}
           insights={insights}

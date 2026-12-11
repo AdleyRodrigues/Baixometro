@@ -1,12 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { PublicCityInsights } from '@baixometro/shared-types';
+import type { PublicCity, PublicCityInsights } from '@baixometro/shared-types';
 import { api } from '../../../api';
 
-export const STORAGE_KEY_CITY = 'baixometro_selected_city';
-export const STORAGE_KEY_STATE = 'baixometro_selected_state';
+export const STORAGE_KEY_CITY = 'baixometro_selected_city_v2';
+export const STORAGE_KEY_STATE = 'baixometro_selected_state_v2';
 
-export const DEFAULT_CITY = 'São Paulo';
-export const DEFAULT_STATE = 'SP';
+export const DEFAULT_CITY = 'Fortaleza';
+export const DEFAULT_STATE = 'CE';
+
+const FALLBACK_CITIES: PublicCity[] = [
+  {
+    id: 'default-fortaleza-ce',
+    name: 'FORTALEZA',
+    state: 'CE',
+  },
+];
 
 export function useCityInsights() {
   const [city, setCityState] = useState<string>(() => {
@@ -19,6 +27,7 @@ export function useCityInsights() {
     return localStorage.getItem(STORAGE_KEY_STATE) || DEFAULT_STATE;
   });
 
+  const [cities, setCities] = useState<PublicCity[]>(FALLBACK_CITIES);
   const [insights, setInsights] = useState<PublicCityInsights | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +44,17 @@ export function useCityInsights() {
     setStateValue(formatted);
     if (typeof window !== 'undefined') {
       localStorage.setItem(STORAGE_KEY_STATE, formatted);
+    }
+  }, []);
+
+  const fetchCities = useCallback(async () => {
+    try {
+      const list = await api.getPublicCities();
+      if (list.length > 0) {
+        setCities(list);
+      }
+    } catch {
+      // Mantém Fortaleza/CE como fallback caso a rede falhe momentaneamente
     }
   }, []);
 
@@ -59,22 +79,27 @@ export function useCityInsights() {
   }, []);
 
   useEffect(() => {
+    fetchCities().catch(() => {});
+  }, [fetchCities]);
+
+  useEffect(() => {
     fetchInsights(city, state).catch(() => {});
   }, [city, state, fetchInsights]);
 
   const reload = useCallback(() => {
+    fetchCities().catch(() => {});
     fetchInsights(city, state).catch(() => {});
-  }, [city, state, fetchInsights]);
+  }, [city, state, fetchCities, fetchInsights]);
 
   return {
     city,
     setCity,
     state,
     setState,
+    cities,
     insights,
     loading,
     error,
     reload,
   };
 }
-

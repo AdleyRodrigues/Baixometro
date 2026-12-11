@@ -31,6 +31,8 @@ export function useNewReceipt() {
   const [products, setProducts] = useState<Product[]>([]);
   const [storeName, setStoreName] = useState('');
   const [storeCnpj, setStoreCnpj] = useState<string | undefined>(undefined);
+  const [storeCity, setStoreCity] = useState('Fortaleza');
+  const [storeState, setStoreState] = useState('CE');
   const [accessKey, setAccessKey] = useState<string | undefined>(undefined);
   const [issuedDate, setIssuedDate] = useState(todayLocalISO);
   const [items, setItems] = useState<DraftItem[]>([createEmptyDraftItem(1)]);
@@ -92,6 +94,14 @@ export function useNewReceipt() {
     (preview: ImportedReceipt, productCatalog: Product[]) => {
       setStoreName(preview.store_name);
       setStoreCnpj(preview.store_cnpj ?? undefined);
+      if (preview.store_city) {
+        setStoreCity(preview.store_city);
+      } else if (preview.store_cnpj) {
+        setStoreCity('');
+      }
+      if (preview.store_state) {
+        setStoreState(preview.store_state);
+      }
       setAccessKey(preview.access_key || undefined);
       setIssuedDate(isoToLocalDate(preview.issued_at));
 
@@ -313,9 +323,13 @@ export function useNewReceipt() {
     setSubmitting(true);
     try {
       const issuedAtIso = new Date(`${issuedDate}T12:00:00`).toISOString();
+      const trimmedCity = storeCity.trim();
+      const trimmedState = storeState.trim().toUpperCase();
       const created = await api.createReceipt({
         store_name: storeName.trim(),
         store_cnpj: storeCnpj,
+        store_city: trimmedCity || undefined,
+        store_state: trimmedCity && trimmedState.length === 2 ? trimmedState : undefined,
         access_key: accessKey,
         replace_existing: isReviewingFreshImport ? true : undefined,
         issued_at: issuedAtIso,
@@ -368,6 +382,10 @@ export function useNewReceipt() {
     storeName,
     setStoreName,
     storeCnpj,
+    storeCity,
+    setStoreCity,
+    storeState,
+    setStoreState,
     accessKey,
     issuedDate,
     setIssuedDate,

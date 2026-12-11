@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Building2,
@@ -11,7 +11,7 @@ import {
   TrendingUp,
   Trophy,
 } from 'lucide-react';
-import type { PublicCityInsights } from '@baixometro/shared-types';
+import type { PublicCity, PublicCityInsights } from '@baixometro/shared-types';
 import { Badge } from '../../../components/ui/badge';
 import { Button } from '../../../components/ui/button';
 import {
@@ -31,17 +31,34 @@ const BRAZIL_STATES = [
   'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
 ];
 
-const POPULAR_CITIES = [
-  { city: 'São Paulo', state: 'SP' },
-  { city: 'Fortaleza', state: 'CE' },
-  { city: 'Rio de Janeiro', state: 'RJ' },
-  { city: 'Belo Horizonte', state: 'MG' },
-  { city: 'Curitiba', state: 'PR' },
-];
+const LOWERCASE_PARTICLES = new Set(['da', 'das', 'de', 'do', 'dos', 'e']);
+
+function formatCityName(raw: string): string {
+  return raw
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word, index) => {
+      if (index > 0 && LOWERCASE_PARTICLES.has(word)) {
+        return word;
+      }
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(' ');
+}
+
+function normalizeText(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
 
 interface CityRadarSectionProps {
   city: string;
   state: string;
+  cities: PublicCity[];
   onCityChange: (city: string) => void;
   onStateChange: (state: string) => void;
   insights: PublicCityInsights | null;
@@ -53,6 +70,7 @@ interface CityRadarSectionProps {
 export function CityRadarSection({
   city,
   state,
+  cities,
   onCityChange,
   onStateChange,
   insights,
@@ -61,6 +79,10 @@ export function CityRadarSection({
   onReload,
 }: CityRadarSectionProps) {
   const [localCityInput, setLocalCityInput] = useState(city);
+
+  useEffect(() => {
+    setLocalCityInput(city);
+  }, [city]);
 
   const handleCitySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,8 +114,8 @@ export function CityRadarSection({
                     onCityChange(localCityInput.trim());
                   }
                 }}
-                placeholder="Digite sua cidade (ex: São Paulo)"
-                className="h-11 min-h-[44px] pl-10 rounded-lg bg-[#09090b] text-zinc-100 placeholder:text-zinc-500 border-[#27272a]"
+                placeholder="Digite sua cidade (ex: Fortaleza)"
+                className="h-11 min-h-[44px] pl-10 rounded-lg bg-[#09090b] text-base sm:text-sm text-zinc-100 placeholder:text-zinc-500 border-[#27272a]"
               />
             </div>
 
@@ -102,7 +124,7 @@ export function CityRadarSection({
                 aria-label="Estado (UF)"
                 value={state}
                 onChange={(e) => onStateChange(e.target.value)}
-                className="h-11 min-h-[44px] rounded-lg border border-[#27272a] bg-[#09090b] px-3 text-sm font-medium text-zinc-200 outline-none focus:border-emerald-500 cursor-pointer text-center"
+                className="h-11 min-h-[44px] rounded-lg border border-[#27272a] bg-[#09090b] px-3 text-base sm:text-sm font-medium text-zinc-200 outline-none focus:border-emerald-500 cursor-pointer text-center"
               >
                 {BRAZIL_STATES.map((uf) => (
                   <option key={uf} value={uf}>
@@ -123,24 +145,26 @@ export function CityRadarSection({
             </div>
           </div>
 
-          {/* Quick city suggestions */}
+          {/* Cidades registradas dinamicamente no Radar */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-zinc-400">
-            <span className="text-zinc-400">Cidades frequentes:</span>
-            {POPULAR_CITIES.map((item) => {
+            <span className="text-zinc-400">Cidades no Radar:</span>
+            {cities.map((item) => {
+              const displayName = formatCityName(item.name);
               const isSelected =
-                city.toLowerCase() === item.city.toLowerCase() && state === item.state;
+                normalizeText(city) === normalizeText(item.name) &&
+                state.toUpperCase() === item.state.toUpperCase();
               return (
                 <button
-                  key={`${item.city}-${item.state}`}
+                  key={item.id}
                   type="button"
-                  onClick={() => handleSelectQuickCity(item.city, item.state)}
+                  onClick={() => handleSelectQuickCity(displayName, item.state)}
                   className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-xs transition-colors ${
                     isSelected
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium'
                       : 'bg-zinc-800/70 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100'
                   }`}
                 >
-                  {item.city}, {item.state}
+                  {displayName}, {item.state}
                 </button>
               );
             })}

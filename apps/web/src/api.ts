@@ -12,6 +12,7 @@ import type {
   PriceAlert,
   Product,
   ProductPriceHistory,
+  PublicCity,
   PublicCityInsights,
   PublicPriceSearchItem,
   ReceiptDetail,
@@ -264,4 +265,5 @@ export const api = {
     request<PublicCityInsights>(
       `/public/insights?city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}`,
     ),
+  getPublicCities: () => request<PublicCity[]>('/public/cities'),
 };

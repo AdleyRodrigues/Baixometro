@@ -6,6 +6,7 @@ import {
   FileUp,
   KeyRound,
   Loader2,
+  MapPin,
   Plus,
   QrCode,
   Sparkles,
@@ -21,6 +22,12 @@ import {
   CardTitle,
 } from '../components/ui/card';
 import { Input } from '../components/ui/input';
+
+const BRAZIL_STATES = [
+  'AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA',
+  'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN',
+  'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO',
+];
 import { formatCurrency } from '../format';
 import { AnonymousSaveSuccessModal } from '../features/receipts/components/AnonymousSaveSuccessModal';
 import { ConsentModal } from '../features/receipts/components/ConsentModal';
@@ -35,6 +42,11 @@ export default function NewReceiptPage() {
     xmlInputRef,
     storeName,
     setStoreName,
+    storeCnpj,
+    storeCity,
+    setStoreCity,
+    storeState,
+    setStoreState,
     accessKey,
     issuedDate,
     setIssuedDate,
@@ -272,6 +284,47 @@ export default function NewReceiptPage() {
                 onChange={(e) => setIssuedDate(e.target.value)}
                 required
               />
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="receipt-store-city" className="text-xs font-medium text-zinc-300">
+                Cidade do Estabelecimento
+              </label>
+              <div className="relative">
+                <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                <Input
+                  id="receipt-store-city"
+                  name="receipt-store-city"
+                  type="text"
+                  placeholder={
+                    storeCnpj
+                      ? 'Automático pelo CNPJ (ou informe a cidade)'
+                      : 'Ex: Fortaleza'
+                  }
+                  value={storeCity}
+                  onChange={(e) => setStoreCity(e.target.value)}
+                  className="pl-9 text-base sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="receipt-store-state" className="text-xs font-medium text-zinc-300">
+                Estado (UF)
+              </label>
+              <select
+                id="receipt-store-state"
+                name="receipt-store-state"
+                value={storeState}
+                onChange={(e) => setStoreState(e.target.value)}
+                className="flex h-11 min-h-[44px] w-full rounded-lg border border-[#27272a] bg-[#09090b] px-3 py-2 text-base sm:text-sm text-zinc-100 outline-none focus:border-emerald-500"
+              >
+                {BRAZIL_STATES.map((uf) => (
+                  <option key={uf} value={uf}>
+                    {uf}
+                  </option>
+                ))}
+              </select>
             </div>
 
             {accessKey && (

@@ -22,6 +22,7 @@ export * from './PriceSpikeProduct';
 export * from './Product';
 export * from './ProductAlias';
 export * from './ProductPriceHistory';
+export * from './PublicCity';
 export * from './PublicCityInsights';
 export * from './PublicPriceSearchItem';
 export * from './Receipt';
