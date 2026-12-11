@@ -1,7 +1,7 @@
 import { ChangeEvent, useEffect, useId, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Html5Qrcode } from 'html5-qrcode';
-import { AlertCircle, FileUp, ImageUp, QrCode, X, Zap } from 'lucide-react';
+import { AlertCircle, Camera, FileUp, QrCode, X, Zap } from 'lucide-react';
 import { Button, buttonVariants } from './ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Input } from './ui/input';
@@ -17,6 +17,11 @@ interface QrScannerModalProps {
 const DEMO_NFCE_URL =
   'http://nfce.sefaz.ce.gov.br/pages/ShowNFCe.html?p=23261007123456000188650010000456781000456789|2|1|1|A1B2C3';
 
+const SCAN_CONFIG = {
+  fps: 10,
+  qrbox: { width: 240, height: 240 },
+};
+
 /**
  * Extrai a chave de acesso de 44 dígitos de um QR Code de NFC-e
  * (geralmente no formato `...?p=44_DIGITOS|2|1|...`) ou texto bruto.
@@ -31,6 +36,43 @@ export function extractAccessKey(raw: string): string | null {
   return anyMatch?.[1] ?? null;
 }
 
+function getCameraErrorToken(err: unknown): string {
+  if (err && typeof err === 'object') {
+    const record = err as { name?: unknown; message?: unknown };
+    const name = typeof record.name === 'string' ? record.name : '';
+    const message = typeof record.message === 'string' ? record.message : '';
+    return `${name} ${message}`.trim();
+  }
+  return typeof err === 'string' ? err : '';
+}
+
+function isOverconstrainedCameraError(err: unknown): boolean {
+  const token = getCameraErrorToken(err);
+  return /OverconstrainedError|ConstraintNotSatisfiedError|overconstrained/i.test(token);
+}
+
+function formatCameraError(err: unknown): string {
+  const token = getCameraErrorToken(err);
+
+  if (/NotAllowedError|PermissionDeniedError|Permission denied|NotAllowed/i.test(token)) {
+    return 'Permissão da câmera bloqueada pelo navegador. Libere o acesso à câmera nas configurações do site ou toque em "Tirar foto do QR" abaixo.';
+  }
+
+  if (/NotFoundError|DevicesNotFoundError|Requested device not found/i.test(token)) {
+    return 'Nenhuma câmera disponível foi encontrada neste dispositivo. Use "Tirar foto do QR" ou cole a chave da nota abaixo.';
+  }
+
+  if (/NotReadableError|TrackStartError|Could not start video source/i.test(token)) {
+    return 'A câmera está sendo usada por outro aplicativo ou aba. Feche o outro app e tente de novo, ou use "Tirar foto do QR".';
+  }
+
+  if (/AbortError/i.test(token)) {
+    return 'A abertura da câmera foi interrompida. Tente fechar e abrir o leitor novamente ou use "Tirar foto do QR".';
+  }
+
+  return 'Não foi possível abrir a câmera ao vivo agora. Use "Tirar foto do QR" ou cole a chave da nota abaixo.';
+}
+
 export default function QrScannerModal({
   open,
   onClose,
@@ -42,6 +84,8 @@ export default function QrScannerModal({
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const handledRef = useRef(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [cameraUnavailable, setCameraUnavailable] = useState(false);
+  const [scanError, setScanError] = useState<string | null>(null);
   const [manualKey, setManualKey] = useState('');
   const [scanningFile, setScanningFile] = useState(false);
 
@@ -50,51 +94,97 @@ export default function QrScannerModal({
 
     handledRef.current = false;
     setCameraError(null);
+    setCameraUnavailable(false);
+    setScanError(null);
 
     const html5QrCode = new Html5Qrcode(readerElementId);
     scannerRef.current = html5QrCode;
 
     let cancelled = false;
 
-    html5QrCode
-      .start(
-        { facingMode: 'environment' },
-        {
-          fps: 10,
-          qrbox: { width: 240, height: 240 },
-        },
-        (decodedText) => {
-          if (handledRef.current || cancelled) return;
-          const key = extractAccessKey(decodedText);
-          if (!key) {
-            setCameraError(
-              'QR Code lido, mas não contém uma chave NFC-e válida de 44 dígitos.',
+    const handleDecodedText = (decodedText: string) => {
+      if (handledRef.current || cancelled) return;
+      const key = extractAccessKey(decodedText);
+      if (!key) {
+        setScanError(
+          'QR Code lido, mas não contém uma chave NFC-e válida de 44 dígitos.',
+        );
+        return;
+      }
+      handledRef.current = true;
+      const trimmed = decodedText.trim();
+      const qrUrl =
+        trimmed.startsWith('http://') || trimmed.startsWith('https://')
+          ? trimmed
+          : undefined;
+      html5QrCode
+        .stop()
+        .catch(() => {})
+        .finally(() => {
+          onDetected(key, qrUrl);
+        });
+    };
+
+    const startCamera = async () => {
+      if (!window.isSecureContext) {
+        if (cancelled) return;
+        setCameraUnavailable(true);
+        setCameraError(
+          `A câmera ao vivo exige conexão segura (HTTPS). No celular pela rede local, acesse https://${window.location.host} ou toque em "Tirar foto do QR" abaixo.`,
+        );
+        return;
+      }
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+        if (cancelled) return;
+        setCameraUnavailable(true);
+        setCameraError(
+          'Este navegador não liberou acesso à câmera ao vivo. Use "Tirar foto do QR" ou cole a chave da nota abaixo.',
+        );
+        return;
+      }
+
+      try {
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          SCAN_CONFIG,
+          handleDecodedText,
+          () => {
+            // frame sem QR Code — ignorado
+          },
+        );
+      } catch (primaryErr) {
+        if (cancelled) return;
+
+        if (isOverconstrainedCameraError(primaryErr)) {
+          try {
+            const cameras = await Html5Qrcode.getCameras().catch(() => []);
+            const fallbackSource: string | MediaTrackConstraints =
+              cameras.length > 0 ? cameras[0].id : { facingMode: 'user' };
+
+            await html5QrCode.start(
+              fallbackSource,
+              SCAN_CONFIG,
+              handleDecodedText,
+              () => {
+                // frame sem QR Code — ignorado
+              },
             );
             return;
+          } catch (fallbackErr) {
+            if (cancelled) return;
+            setCameraUnavailable(true);
+            setCameraError(formatCameraError(fallbackErr));
+            return;
           }
-          handledRef.current = true;
-          const qrUrl =
-            decodedText.trim().startsWith('http://') ||
-            decodedText.trim().startsWith('https://')
-              ? decodedText.trim()
-              : undefined;
-          html5QrCode
-            .stop()
-            .catch(() => {})
-            .finally(() => {
-              onDetected(key, qrUrl);
-            });
-        },
-        () => {
-          // frame sem QR Code — ignorado
-        },
-      )
-      .catch(() => {
-        if (cancelled) return;
-        setCameraError(
-          'Nenhuma câmera encontrada neste dispositivo. Você pode enviar uma imagem do QR Code, colar a chave abaixo ou usar o botão de simulação.',
-        );
-      });
+        }
+
+        setCameraUnavailable(true);
+        setCameraError(formatCameraError(primaryErr));
+      }
+    };
+
+    startCamera().catch(() => {});
 
     return () => {
       cancelled = true;
@@ -115,9 +205,10 @@ export default function QrScannerModal({
     const trimmed = manualKey.trim();
     const key = extractAccessKey(trimmed);
     if (!key) {
-      setCameraError('Informe uma URL de NFC-e ou chave válida com 44 dígitos numéricos.');
+      setScanError('Informe uma URL de NFC-e ou chave válida com 44 dígitos numéricos.');
       return;
     }
+    setScanError(null);
     const qrUrl =
       trimmed.startsWith('http://') || trimmed.startsWith('https://') ? trimmed : undefined;
     onDetected(key, qrUrl);
@@ -135,32 +226,34 @@ export default function QrScannerModal({
     if (!file || !scannerRef.current) return;
 
     setScanningFile(true);
-    setCameraError(null);
+    setScanError(null);
     try {
       if (scannerRef.current.isScanning) {
         await scannerRef.current.stop();
       }
-      const decodedText = await scannerRef.current.scanFile(file, true);
+      const decodedText = await scannerRef.current.scanFile(file, false);
       const key = extractAccessKey(decodedText);
       if (!key) {
-        setCameraError(
-          'QR Code lido da imagem, mas não contém uma chave NFC-e de 44 dígitos.',
+        setScanError(
+          'QR Code lido da foto, mas não contém uma chave NFC-e de 44 dígitos.',
         );
         return;
       }
+      const trimmed = decodedText.trim();
       const qrUrl =
-        decodedText.trim().startsWith('http://') ||
-        decodedText.trim().startsWith('https://')
-          ? decodedText.trim()
+        trimmed.startsWith('http://') || trimmed.startsWith('https://')
+          ? trimmed
           : undefined;
       onDetected(key, qrUrl);
     } catch {
-      setCameraError('Não foi possível encontrar um QR Code válido nesta imagem.');
+      setScanError('Não foi possível encontrar um QR Code válido nesta foto.');
     } finally {
       setScanningFile(false);
       e.target.value = '';
     }
   };
+
+  const alertMessage = scanError ?? cameraError;
 
   return (
     <div
@@ -203,41 +296,43 @@ export default function QrScannerModal({
               id={readerElementId}
               className={cn(
                 'w-full overflow-hidden rounded-xl border border-[#27272a] bg-[#09090b]',
-                cameraError ? 'min-h-[60px]' : 'min-h-[240px]',
+                cameraUnavailable ? 'hidden' : 'min-h-[240px]',
               )}
             />
 
-            {cameraError && (
-              <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs text-amber-200">
+            {alertMessage && (
+              <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/35 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-200">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                <span>{cameraError}</span>
+                <span>{alertMessage}</span>
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <Button type="button" variant="secondary" onClick={handleSimulateScan}>
-                <Zap className="h-4 w-4 text-[#10b981]" />
-                <span>Simular QR Teste</span>
-              </Button>
-
-              <label
-                htmlFor="qr-image-upload"
-                className={cn(buttonVariants({ variant: 'secondary' }), 'cursor-pointer')}
-              >
-                <ImageUp className="h-4 w-4 text-zinc-300" />
-                <span>{scanningFile ? 'Lendo imagem...' : 'Ler imagem de QR'}</span>
-                <input
-                  id="qr-image-upload"
-                  name="qr-image-upload"
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => {
-                    handleFileChange(e).catch(() => {});
-                  }}
-                  className="hidden"
-                />
-              </label>
-            </div>
+            <label
+              htmlFor="qr-image-upload"
+              className={cn(
+                buttonVariants({ variant: cameraUnavailable ? 'default' : 'secondary' }),
+                'min-h-[44px] w-full cursor-pointer',
+              )}
+            >
+              <Camera
+                className={cn(
+                  'h-4 w-4 shrink-0',
+                  cameraUnavailable ? 'text-zinc-950' : 'text-[#10b981]',
+                )}
+              />
+              <span>{scanningFile ? 'Lendo foto do QR...' : 'Tirar foto do QR'}</span>
+              <input
+                id="qr-image-upload"
+                name="qr-image-upload"
+                type="file"
+                accept="image/*"
+                capture="environment"
+                onChange={(e) => {
+                  handleFileChange(e).catch(() => {});
+                }}
+                className="hidden"
+              />
+            </label>
 
             <div className="space-y-2 border-t border-[#27272a] pt-3">
               <label
@@ -256,7 +351,7 @@ export default function QrScannerModal({
                   onChange={(e) => setManualKey(e.target.value)}
                   className="min-w-0 flex-1"
                 />
-                <Button type="button" onClick={handleManualSubmit} className="shrink-0">
+                <Button type="button" onClick={handleManualSubmit} className="min-h-[44px] shrink-0">
                   Importar
                 </Button>
               </div>
@@ -273,6 +368,18 @@ export default function QrScannerModal({
                 >
                   <FileUp className="h-4 w-4 shrink-0 text-[#10b981]" />
                   <span>Problemas na SEFAZ? Importar XML</span>
+                </Button>
+              )}
+
+              {import.meta.env.DEV && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={handleSimulateScan}
+                  className="min-h-[44px] w-full text-xs text-zinc-400 hover:text-zinc-200"
+                >
+                  <Zap className="h-3.5 w-3.5 text-zinc-400" />
+                  <span>Simular QR Teste (dev)</span>
                 </Button>
               )}
             </div>

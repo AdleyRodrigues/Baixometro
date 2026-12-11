@@ -225,13 +225,24 @@ function dualHttpHttpsAndSwCleanupPlugin(): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
+  const lanHosts = [
+    process.env.LAN_IP,
+    env.LAN_IP,
+    process.env.VITE_LAN_IP,
+    env.VITE_LAN_IP,
+  ]
+    .filter((value): value is string => Boolean(value))
+    .flatMap((value) => value.split(','))
+    .map((host) => host.trim())
+    .filter(Boolean);
+  const mkcertHosts = Array.from(new Set(['localhost', '127.0.0.1', ...lanHosts]));
 
   return {
     plugins: [
       react(),
       mkcert({
         savePath: './.certs',
-        hosts: ['localhost', '127.0.0.1'],
+        hosts: mkcertHosts,
       }),
       dualHttpHttpsAndSwCleanupPlugin(),
       VitePWA({
