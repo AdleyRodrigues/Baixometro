@@ -129,10 +129,11 @@ function AppShell() {
   const showDesktopNav = pathname !== '/login';
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-3xl lg:max-w-6xl flex-col px-4 pt-4 pb-28 md:pb-12 gap-5">
+    <div className="mx-auto flex min-h-screen w-full max-w-3xl lg:max-w-6xl flex-col px-4 pb-28 md:pb-12 gap-5">
       <AuthModal />
 
-      <header className="sticky top-3 z-20 flex items-center justify-between gap-2 rounded-xl border border-[#27272a] bg-[#121215]/90 px-3 sm:px-4 py-2.5 backdrop-blur-md shadow-sm">
+      <div className="sticky top-0 z-20 -mx-4 bg-[#09090b]/95 px-4 pt-3 pb-1 backdrop-blur-sm">
+        <header className="flex items-center justify-between gap-2 rounded-xl border border-[#27272a] bg-[#121215]/95 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm">
         <Link to="/" className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 py-1 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981]">
             <TrendingDown className="h-4 w-4 stroke-[2.25]" />
@@ -226,6 +227,7 @@ function AppShell() {
           </Link>
         </div>
       </header>
+      </div>
 
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>

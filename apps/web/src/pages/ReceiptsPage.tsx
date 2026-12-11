@@ -112,17 +112,17 @@ export default function ReceiptsPage() {
             id="receipt-search"
             name="receipt-search"
             type="search"
-            placeholder="Ex.: Atacadão, São Luiz, 28 de out., 2026-10..."
+            placeholder="Ex.: Atacadão ou 28 de out."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 pr-10"
+            className="pl-10 pr-12"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Limpar busca"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+              className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
             >
               <X className="h-4 w-4" />
             </button>
