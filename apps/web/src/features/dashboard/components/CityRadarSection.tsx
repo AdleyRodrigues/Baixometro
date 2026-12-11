@@ -124,8 +124,8 @@ export function CityRadarSection({
           </div>
 
           {/* Quick city suggestions */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 text-xs text-zinc-400">
-            <span className="text-zinc-500">Cidades frequentes:</span>
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-zinc-400">
+            <span className="text-zinc-400">Cidades frequentes:</span>
             {POPULAR_CITIES.map((item) => {
               const isSelected =
                 city.toLowerCase() === item.city.toLowerCase() && state === item.state;
@@ -134,10 +134,10 @@ export function CityRadarSection({
                   key={`${item.city}-${item.state}`}
                   type="button"
                   onClick={() => handleSelectQuickCity(item.city, item.state)}
-                  className={`rounded-full px-2.5 py-0.5 text-xs transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center rounded-full px-3.5 py-2.5 text-xs transition-colors ${
                     isSelected
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-medium'
-                      : 'bg-zinc-800/60 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200'
+                      : 'bg-zinc-800/70 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100'
                   }`}
                 >
                   {item.city}, {item.state}
@@ -178,16 +178,16 @@ export function CityRadarSection({
           {/* Card 1: Top 10 Produtos em Alta */}
           <Card className="border-red-500/20 bg-[#121215] flex flex-col h-full">
             <CardHeader className="pb-3 border-b border-[#27272a]/60 min-h-[76px] flex flex-col justify-center">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-500/15 text-red-400">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-500/15 text-red-400">
                     <Flame className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <CardTitle className="whitespace-nowrap text-sm sm:text-base font-semibold text-zinc-100">
+                    <CardTitle className="text-sm sm:text-base font-semibold leading-snug text-zinc-100">
                       Top 10 Produtos em Alta
                     </CardTitle>
-                    <CardDescription className="text-xs text-zinc-400 truncate">
+                    <CardDescription className="text-xs text-zinc-400">
                       Maiores aumentos de preço em {city}, {state}
                     </CardDescription>
                   </div>
@@ -205,9 +205,9 @@ export function CityRadarSection({
             <CardContent className="pt-4 flex-1 flex flex-col justify-start">
               {insights.top_price_spikes.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 flex-1 text-center text-zinc-400">
-                  <TrendingUp className="h-8 w-8 text-zinc-600 mb-2" />
+                  <TrendingUp className="h-8 w-8 text-zinc-500 mb-2" />
                   <p className="text-sm font-medium text-zinc-300">Nenhum aumento expressivo detectado</p>
-                  <p className="text-xs text-zinc-500 mt-1 max-w-xs">
+                  <p className="text-xs text-zinc-400 mt-1 max-w-xs">
                     Não há registros de aumentos repentinos de preço nesta cidade nos últimos 30 dias.
                   </p>
                 </div>
@@ -216,21 +216,23 @@ export function CityRadarSection({
                   {insights.top_price_spikes.map((product, idx) => (
                     <div
                       key={`${product.product_id}-${idx}`}
-                      className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
+                      className="flex items-start sm:items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                     >
-                      <div className="min-w-0 flex-1 pr-3">
-                        <p className="truncate text-sm font-semibold text-zinc-200">
+                      <div className="min-w-0 flex-1">
+                        <p className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-200">
                           {product.product_name}
                         </p>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mt-0.5">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400 mt-1">
                           <span className="flex items-center gap-1 text-zinc-300">
-                            <Building2 className="h-3 w-3 text-zinc-500" />
-                            {product.store_name}
+                            <Building2 className="h-3 w-3 shrink-0 text-zinc-400" />
+                            <span>{product.store_name}</span>
                           </span>
-                          <span className="text-zinc-600">•</span>
-                          <span className="flex items-center gap-1 text-zinc-500">
-                            <Calendar className="h-3 w-3" />
-                            {formatDate(product.observed_at)}
+                          <span className="hidden sm:inline text-zinc-500" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="flex items-center gap-1 text-zinc-400">
+                            <Calendar className="h-3 w-3 shrink-0" />
+                            <span>{formatDate(product.observed_at)}</span>
                           </span>
                         </div>
                       </div>
@@ -245,7 +247,7 @@ export function CityRadarSection({
                             +{product.percentage_increase.toFixed(1)}%
                           </span>
                         </div>
-                        <p className="text-[11px] text-zinc-500 mt-0.5">
+                        <p className="text-xs text-zinc-400 mt-0.5">
                           era {formatCurrency(product.average_30d_price)}
                         </p>
                       </div>
@@ -259,16 +261,16 @@ export function CityRadarSection({
           {/* Card 2: Top 5 Mercados Mais Baratos */}
           <Card className="border-emerald-500/20 bg-[#121215] flex flex-col h-full">
             <CardHeader className="pb-3 border-b border-[#27272a]/60 min-h-[76px] flex flex-col justify-center">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                     <Trophy className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <CardTitle className="whitespace-nowrap text-sm sm:text-base font-semibold text-zinc-100">
+                    <CardTitle className="text-sm sm:text-base font-semibold leading-snug text-zinc-100">
                       Top 5 Mercados Mais Baratos
                     </CardTitle>
-                    <CardDescription className="text-xs text-zinc-400 truncate">
+                    <CardDescription className="text-xs text-zinc-400">
                       Menor preço médio registrado em {city}, {state}
                     </CardDescription>
                   </div>
@@ -286,9 +288,9 @@ export function CityRadarSection({
             <CardContent className="pt-4 flex-1 flex flex-col justify-start">
               {insights.cheapest_stores.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 flex-1 text-center text-zinc-400">
-                  <Building2 className="h-8 w-8 text-zinc-600 mb-2" />
+                  <Building2 className="h-8 w-8 text-zinc-500 mb-2" />
                   <p className="text-sm font-medium text-zinc-300">Ainda sem dados suficientes</p>
-                  <p className="text-xs text-zinc-500 mt-1 max-w-xs">
+                  <p className="text-xs text-zinc-400 mt-1 max-w-xs">
                     Seja o primeiro a doar notas de supermercados em {city} para desbloquear o ranking!
                   </p>
                 </div>
@@ -299,23 +301,23 @@ export function CityRadarSection({
                     return (
                       <div
                         key={store.store_id}
-                        className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
+                        className="flex items-start sm:items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                       >
-                        <div className="flex items-center gap-3 min-w-0 pr-3">
+                        <div className="flex items-start sm:items-center gap-3 min-w-0">
                           <span
                             className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                               isFirst
                                 ? 'bg-amber-400/20 text-amber-300 border border-amber-400/30'
-                                : 'bg-zinc-800 text-zinc-400'
+                                : 'bg-zinc-800 text-zinc-300'
                             }`}
                           >
                             #{index + 1}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-zinc-200">
+                            <p className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-200">
                               {store.store_name}
                             </p>
-                            <p className="text-xs text-zinc-500">
+                            <p className="text-xs text-zinc-400 mt-0.5">
                               {store.observation_count}{' '}
                               {store.observation_count === 1 ? 'preço registrado' : 'preços registrados'}
                             </p>
@@ -326,7 +328,7 @@ export function CityRadarSection({
                           <span className="inline-flex items-center rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-bold text-emerald-400">
                             {formatCurrency(store.average_price)}
                           </span>
-                          <p className="text-[10px] text-zinc-500 mt-0.5">preço médio</p>
+                          <p className="text-xs text-zinc-400 mt-0.5">preço médio</p>
                         </div>
                       </div>
                     );

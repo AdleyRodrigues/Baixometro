@@ -32,12 +32,12 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
 
   return (
     <div className="pt-2">
-      <div className="mb-2.5 flex items-center justify-between">
+      <div className="mb-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
             Resumo de Gastos Pessoais (Secundário)
           </h2>
-          <p className="text-[11px] text-zinc-500">
+          <p className="text-xs text-zinc-400">
             Visão geral das suas notas fiscais desde {formatMonthYear(summary.month_start)}
           </p>
         </div>
@@ -163,7 +163,7 @@ export function SpendingChartsSection({ summary }: SpendingChartsSectionProps) {
                     return (
                       <div
                         key={cat.category_id ?? 'uncategorized'}
-                        className="flex items-center justify-between rounded-md border border-[#27272a]/60 bg-[#09090b]/50 px-2.5 py-1.5 text-[11px]"
+                        className="flex items-center justify-between rounded-md border border-[#27272a]/60 bg-[#09090b]/50 px-2.5 py-1.5 text-xs"
                       >
                         <span className="flex items-center gap-1.5 font-medium text-zinc-300">
                           <span

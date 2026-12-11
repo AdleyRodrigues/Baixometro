@@ -53,30 +53,27 @@ export function ProductThermometerSection({
           </CardDescription>
         </div>
 
-        <div className="inline-flex items-center rounded-xl border border-[#27272a] bg-[#09090b] p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[#27272a] bg-[#09090b] p-1">
           <Button
             type="button"
-            size="sm"
             variant={productFilter === 'all' ? 'default' : 'ghost'}
-            className="h-7 px-2.5 text-xs"
+            className="min-h-[44px] h-11 px-3 text-xs"
             onClick={() => setProductFilter('all')}
           >
             Todos ({productInsights.length})
           </Button>
           <Button
             type="button"
-            size="sm"
             variant={productFilter === 'dropped' ? 'default' : 'ghost'}
-            className="h-7 px-2.5 text-xs"
+            className="min-h-[44px] h-11 px-3 text-xs"
             onClick={() => setProductFilter('dropped')}
           >
             Menor Preço ({droppedOrLowestCount})
           </Button>
           <Button
             type="button"
-            size="sm"
             variant={productFilter === 'increased' ? 'default' : 'ghost'}
-            className="h-7 px-2.5 text-xs"
+            className="min-h-[44px] h-11 px-3 text-xs"
             onClick={() => setProductFilter('increased')}
           >
             Subiram ({increasedCount})
@@ -108,7 +105,7 @@ export function ProductThermometerSection({
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="truncate text-sm font-semibold text-zinc-100 group-hover:text-white">
+                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-100 group-hover:text-white">
                         {item.product.name}
                       </span>
                       {isDropped && (
@@ -159,10 +156,10 @@ export function ProductThermometerSection({
                         {formatCurrency(item.latestUnitPrice)}{' '}
                         <span className="text-xs font-normal text-zinc-400">un.</span>
                       </div>
-                      <div className="text-[11px] text-zinc-400">{item.latestStoreName}</div>
+                      <div className="text-xs text-zinc-400">{item.latestStoreName}</div>
                     </div>
 
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-[#10b981] group-hover:translate-x-0.5 transition-all" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 group-hover:text-[#10b981] group-hover:translate-x-0.5 transition-all" />
                   </div>
                 </Link>
               );

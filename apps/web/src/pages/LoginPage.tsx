@@ -132,7 +132,7 @@ export default function LoginPage() {
               aria-selected={mode === 'login'}
               onClick={() => handleModeSwitch('login')}
               className={cn(
-                'relative flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
+                'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
                 mode === 'login'
                   ? 'bg-[#10b981] text-[#052e16] shadow-sm'
                   : 'text-zinc-400 hover:text-zinc-200',
@@ -147,7 +147,7 @@ export default function LoginPage() {
               aria-selected={mode === 'register'}
               onClick={() => handleModeSwitch('register')}
               className={cn(
-                'relative flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
+                'relative flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg text-xs font-semibold transition-colors',
                 mode === 'register'
                   ? 'bg-[#10b981] text-[#052e16] shadow-sm'
                   : 'text-zinc-400 hover:text-zinc-200',
@@ -281,8 +281,8 @@ export default function LoginPage() {
               )}
             </Button>
 
-            <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-zinc-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#10b981]" />
+            <div className="flex items-center justify-center gap-1.5 pt-1 text-xs text-zinc-400">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#10b981]" />
               <span>Senhas criptografadas com Argon2id + sessão JWT segura</span>
             </div>
           </form>

@@ -148,9 +148,9 @@ export default function DashboardPage() {
       )}
 
       {/* Top Header & Modo de Visualização */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight text-zinc-50 truncate">
+          <h1 className="text-xl font-bold tracking-tight text-zinc-50 leading-tight break-words">
             {viewMode === 'radar' ? `Radar de Preços: ${city}, ${state}` : 'Minhas Finanças Pessoais'}
           </h1>
           <p className="text-xs text-zinc-400">
@@ -160,23 +160,23 @@ export default function DashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center xl:shrink-0">
           {/* Alternância entre Radar Público e Minhas Finanças (se logado) */}
           {isAuthenticated && (
             <Button
               type="button"
-              variant={viewMode === 'personal' ? 'default' : 'secondary'}
+              variant="secondary"
               onClick={() => setViewMode((prev) => (prev === 'radar' ? 'personal' : 'radar'))}
-              className="gap-2"
+              className="gap-2 bg-[#18181b] border-[#27272a] text-zinc-200 px-3 text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center"
             >
               {viewMode === 'radar' ? (
                 <>
-                  <Wallet className="h-4 w-4 text-[#10b981]" />
+                  <Wallet className="h-4 w-4 shrink-0 text-emerald-400" />
                   <span>Ver Minhas Finanças</span>
                 </>
               ) : (
                 <>
-                  <Compass className="h-4 w-4 text-[#10b981]" />
+                  <Compass className="h-4 w-4 shrink-0 text-emerald-400" />
                   <span>Ver Radar Público</span>
                 </>
               )}
@@ -186,12 +186,18 @@ export default function DashboardPage() {
           {/* Busca Pública Global */}
           <Button
             type="button"
-            variant={activeTab === 'community' ? 'default' : 'secondary'}
+            variant="secondary"
             onClick={() =>
               setActiveTab((prev) => (prev === 'community' ? 'overview' : 'community'))
             }
+            className={cn(
+              'gap-2 px-3 text-xs sm:text-sm whitespace-normal sm:whitespace-nowrap text-center',
+              !isAuthenticated && 'col-span-2 sm:col-span-1',
+              activeTab === 'community' &&
+                'border-[#10b981]/50 bg-[#10b981]/15 text-emerald-300 hover:bg-[#10b981]/20',
+            )}
           >
-            <Search className="h-4 w-4 text-[#10b981]" />
+            <Search className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>Buscar Preços</span>
           </Button>
 
@@ -206,6 +212,7 @@ export default function DashboardPage() {
                 name="period-select"
                 value={period}
                 onChange={(e) => setPeriod(e.target.value as DashboardPeriod)}
+                className="col-span-2 w-full sm:col-span-1 sm:w-auto"
               >
                 <option value="3m">Últimos 3 meses</option>
                 <option value="month">Mês Atual</option>
@@ -214,7 +221,13 @@ export default function DashboardPage() {
             </>
           )}
 
-          <Link to="/receipts/new" className={cn(buttonVariants({ variant: 'default' }))}>
+          <Link
+            to="/receipts/new"
+            className={cn(
+              buttonVariants({ variant: 'default' }),
+              'hidden sm:inline-flex',
+            )}
+          >
             <Plus className="h-4 w-4 stroke-[2.5]" />
             <span>Nova Nota</span>
           </Link>
@@ -309,11 +322,11 @@ export default function DashboardPage() {
         </>
       )}
 
-      {/* Botão Flutuante (FAB) Grande e Verde para Escanear Nota */}
+      {/* Botão Flutuante (FAB) Grande e Verde para Escanear Nota — apenas desktop (mobile usa barra inferior e tablet usa cabeçalho) */}
       <Link
         to="/receipts/new?scan=1"
         aria-label="Escanear Nota Fiscal"
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-[#10b981] px-5 py-3.5 text-sm font-bold text-zinc-950 shadow-2xl shadow-emerald-500/30 ring-4 ring-[#10b981]/20 transition-all hover:scale-105 hover:bg-[#10b981]/90 focus:outline-none"
+        className="fixed bottom-6 right-6 z-40 hidden lg:inline-flex items-center gap-2.5 rounded-full bg-[#10b981] px-5 py-3.5 text-sm font-bold text-zinc-950 shadow-2xl shadow-emerald-500/30 ring-4 ring-[#10b981]/20 transition-all hover:scale-105 hover:bg-[#10b981]/90 focus:outline-none"
       >
         <QrCode className="h-5 w-5 stroke-[2.5]" />
         <span>Escanear Nota</span>

@@ -39,7 +39,7 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
         </div>
         <Link
           to="/receipts"
-          className="inline-flex items-center gap-1 text-xs font-medium text-[#10b981] hover:text-emerald-400 transition-colors shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2 text-xs font-medium text-[#10b981] hover:bg-[#10b981]/10 hover:text-emerald-400 transition-colors shrink-0"
         >
           <span>Ver notas</span>
           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -86,14 +86,14 @@ export function StoreRankingSection({ storePriceRanking }: StoreRankingSectionPr
                         .join(' • ')}
                     </div>
                   ) : (
-                    <div className="text-xs text-zinc-500">
+                    <div className="text-xs text-zinc-400">
                       Os produtos comprados aqui estavam mais baratos em outro mercado
                     </div>
                   )}
                 </div>
 
                 <div className="border-t border-[#27272a]/60 pt-2 text-left sm:border-t-0 sm:pt-0 sm:text-right shrink-0">
-                  <div className="text-[11px] text-zinc-400">
+                  <div className="text-xs text-zinc-400">
                     Total gasto ({store.receipt_count === 1 ? '1 nota' : `${store.receipt_count} notas`})
                   </div>
                   <div className="text-sm font-semibold text-zinc-200">

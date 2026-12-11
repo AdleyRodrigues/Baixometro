@@ -175,11 +175,11 @@ export default function QrScannerModal({
         transition={{ duration: 0.2, ease: 'easeOut' }}
         className="w-full max-w-[460px]"
       >
-        <Card className="border-[#27272a] bg-[#121215] shadow-2xl">
+        <Card className="max-h-[90dvh] overflow-y-auto border-[#27272a] bg-[#121215] shadow-2xl">
           <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0 pb-3">
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <CardTitle className="flex items-center gap-2 text-base">
-                <QrCode className="h-4 w-4 text-[#10b981]" />
+                <QrCode className="h-4 w-4 shrink-0 text-[#10b981]" />
                 <span>Escanear QR Code NFC-e</span>
               </CardTitle>
               <CardDescription>
@@ -190,6 +190,7 @@ export default function QrScannerModal({
               type="button"
               variant="secondary"
               size="icon"
+              className="h-11 w-11 shrink-0"
               onClick={onClose}
               aria-label="Fechar scanner"
             >
@@ -253,6 +254,7 @@ export default function QrScannerModal({
                   placeholder="Ex.: http://nfce.sefaz.ce.gov.br/...?p=2326..."
                   value={manualKey}
                   onChange={(e) => setManualKey(e.target.value)}
+                  className="min-w-0 flex-1"
                 />
                 <Button type="button" onClick={handleManualSubmit} className="shrink-0">
                   Importar
@@ -263,14 +265,14 @@ export default function QrScannerModal({
                 <Button
                   type="button"
                   variant="secondary"
-                  className="mt-2 w-full"
+                  className="mt-2 h-auto min-h-[44px] w-full py-2.5 whitespace-normal text-center leading-snug"
                   onClick={() => {
                     onClose();
                     onRequestXmlUpload();
                   }}
                 >
-                  <FileUp className="h-4 w-4 text-[#10b981]" />
-                  <span>SEFAZ instável ou Captcha? Importar XML da Nota</span>
+                  <FileUp className="h-4 w-4 shrink-0 text-[#10b981]" />
+                  <span>Problemas na SEFAZ? Importar XML</span>
                 </Button>
               )}
             </div>

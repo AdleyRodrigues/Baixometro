@@ -27,7 +27,7 @@ export function DashboardKpiCards({
               {droppedOrLowestCount === 1 ? 'produto' : 'produtos'}
             </span>
           </div>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-xs text-zinc-400">
             Com preço baixo ou estável no período
           </p>
         </CardContent>
@@ -46,7 +46,7 @@ export function DashboardKpiCards({
               {increasedCount === 1 ? 'produto' : 'produtos'}
             </span>
           </div>
-          <p className="text-[11px] text-zinc-400">
+          <p className="text-xs text-zinc-400">
             Acima da média das compras anteriores
           </p>
         </CardContent>
@@ -65,7 +65,7 @@ export function DashboardKpiCards({
               {totalProducts === 1 ? 'item' : 'itens'}
             </span>
           </div>
-          <p className="text-[11px] text-zinc-400">Comparados por preço unitário</p>
+          <p className="text-xs text-zinc-400">Comparados por preço unitário</p>
         </CardContent>
       </Card>
     </div>

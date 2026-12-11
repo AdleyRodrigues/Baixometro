@@ -2,7 +2,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
-  Calendar,
   CheckCircle2,
   FileUp,
   KeyRound,
@@ -131,9 +130,9 @@ export default function NewReceiptPage() {
         className="flex flex-col gap-4"
       >
         {/* Header & Botões de Importação */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-50">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold tracking-tight text-zinc-50 leading-tight">
               {accessKey ? 'Revisar Nota Importada' : 'Nova Nota Fiscal'}
             </h1>
             <p className="text-xs text-zinc-400">
@@ -141,17 +140,18 @@ export default function NewReceiptPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
             <Button
               type="button"
-              variant="secondary"
+              variant="default"
               onClick={() => triggerWithConsent('qr')}
               disabled={importing}
+              className="w-full sm:w-auto"
             >
               {importing ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#10b981]" />
+                <Loader2 className="h-4 w-4 animate-spin text-zinc-950" />
               ) : (
-                <QrCode className="h-4 w-4 text-[#10b981]" />
+                <QrCode className="h-4 w-4 text-zinc-950" />
               )}
               <span>{importing ? 'Importando...' : 'Escanear QR Code'}</span>
             </Button>
@@ -161,20 +161,24 @@ export default function NewReceiptPage() {
               variant="secondary"
               onClick={() => triggerWithConsent('xml')}
               disabled={importing}
+              className="w-full sm:w-auto"
             >
               <FileUp className="h-4 w-4 text-[#10b981]" />
               <span>Importar XML da Nota</span>
             </Button>
 
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => triggerWithConsent('sample')}
-              disabled={importing}
-            >
-              <Sparkles className="h-4 w-4 text-[#10b981]" />
-              <span>Testar XML Exemplo</span>
-            </Button>
+            {import.meta.env.DEV && (
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => triggerWithConsent('sample')}
+                disabled={importing}
+                className="w-full sm:w-auto text-xs text-zinc-400 hover:text-zinc-200"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-zinc-400" />
+                <span>Testar XML Exemplo (dev)</span>
+              </Button>
+            )}
           </div>
         </div>
 
@@ -242,7 +246,7 @@ export default function NewReceiptPage() {
                 Supermercado / Estabelecimento *
               </label>
               <div className="relative">
-                <Store className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Store className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                 <Input
                   id="receipt-store-name"
                   name="receipt-store-name"
@@ -260,18 +264,14 @@ export default function NewReceiptPage() {
               <label htmlFor="receipt-issued-date" className="text-xs font-medium text-zinc-300">
                 Data da Compra *
               </label>
-              <div className="relative">
-                <Calendar className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-                <Input
-                  id="receipt-issued-date"
-                  name="receipt-issued-date"
-                  type="date"
-                  value={issuedDate}
-                  onChange={(e) => setIssuedDate(e.target.value)}
-                  className="pl-9"
-                  required
-                />
-              </div>
+              <Input
+                id="receipt-issued-date"
+                name="receipt-issued-date"
+                type="date"
+                value={issuedDate}
+                onChange={(e) => setIssuedDate(e.target.value)}
+                required
+              />
             </div>
 
             {accessKey && (
@@ -331,7 +331,7 @@ export default function NewReceiptPage() {
               <div className="text-2xl font-bold tracking-tight text-[#10b981]">
                 {formatCurrency(previewTotal)}
               </div>
-              <span className="text-[11px] text-zinc-500">
+              <span className="text-xs text-zinc-400">
                 {items.length} {items.length === 1 ? 'item' : 'itens'} na nota
               </span>
             </div>

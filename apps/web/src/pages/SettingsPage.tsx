@@ -181,21 +181,27 @@ export default function SettingsPage() {
               handleToggleShareData().catch(() => {});
             }}
             className={cn(
-              'relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]',
-              isSharing
-                ? 'border-[#10b981] bg-[#10b981]'
-                : 'border-[#27272a] bg-[#09090b]',
+              'inline-flex min-h-[44px] min-w-[52px] shrink-0 cursor-pointer items-center justify-center rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]',
               updatingShare && 'opacity-60',
             )}
           >
             <span
               className={cn(
-                'inline-block h-5 w-5 transform rounded-full transition-transform',
+                'relative inline-flex h-7 w-12 items-center rounded-full border transition-colors',
                 isSharing
-                  ? 'translate-x-6 bg-[#052e16]'
-                  : 'translate-x-1 bg-zinc-400',
+                  ? 'border-[#10b981] bg-[#10b981]'
+                  : 'border-[#27272a] bg-[#09090b]',
               )}
-            />
+            >
+              <span
+                className={cn(
+                  'inline-block h-5 w-5 transform rounded-full transition-transform',
+                  isSharing
+                    ? 'translate-x-6 bg-[#052e16]'
+                    : 'translate-x-1 bg-zinc-400',
+                )}
+              />
+            </span>
           </button>
         </CardContent>
       </Card>

@@ -53,6 +53,21 @@ const NAV_ITEMS = [
   { to: '/settings', label: 'Ajustes', icon: Settings, end: false },
 ];
 
+function isNavItemActive(pathname: string, to: string, end: boolean) {
+  if (end) {
+    if (to === '/' && pathname.startsWith('/products/')) return true;
+    if (
+      to === '/receipts' &&
+      pathname.startsWith('/receipts/') &&
+      pathname !== '/receipts/new'
+    ) {
+      return true;
+    }
+    return pathname === to;
+  }
+  return pathname.startsWith(to);
+}
+
 function BottomNav() {
   const { pathname } = useLocation();
 
@@ -60,30 +75,15 @@ function BottomNav() {
     return null;
   }
 
-  const isTabActive = (to: string, end: boolean) => {
-    if (end) {
-      if (to === '/' && pathname.startsWith('/products/')) return true;
-      if (
-        to === '/receipts' &&
-        pathname.startsWith('/receipts/') &&
-        pathname !== '/receipts/new'
-      ) {
-        return true;
-      }
-      return pathname === to;
-    }
-    return pathname.startsWith(to);
-  };
-
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#27272a] bg-[#09090b]/95 px-4 pt-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl"
+      className="fixed bottom-0 left-0 right-0 z-30 border-t border-[#27272a] bg-[#09090b]/95 px-4 pt-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       aria-label="Navegação principal"
     >
       <div className="mx-auto grid w-full max-w-3xl grid-cols-4 gap-2 pb-2">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
-          const active = isTabActive(item.to, item.end);
+          const active = isNavItemActive(pathname, item.to, item.end);
           return (
             <NavLink
               key={item.to}
@@ -114,6 +114,7 @@ function BottomNav() {
 }
 
 function AppShell() {
+  const { pathname } = useLocation();
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const { isAuthenticated, openAuthModal } = useAuth();
 
@@ -125,51 +126,88 @@ function AppShell() {
   }, []);
 
   const isOnline = health?.status === 'ok';
+  const showDesktopNav = pathname !== '/login';
 
   return (
-    <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col px-4 pt-4 pb-28 gap-5">
+    <div className="mx-auto flex min-h-screen w-full max-w-3xl lg:max-w-6xl flex-col px-4 pt-4 pb-28 md:pb-12 gap-5">
       <AuthModal />
 
-      <header className="sticky top-3 z-20 flex items-center justify-between rounded-xl border border-[#27272a] bg-[#121215]/90 px-4 py-3 backdrop-blur-md shadow-sm">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981]">
+      <header className="sticky top-3 z-20 flex items-center justify-between gap-2 rounded-xl border border-[#27272a] bg-[#121215]/90 px-3 sm:px-4 py-2.5 backdrop-blur-md shadow-sm">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5 min-w-0">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#10b981]/15 border border-[#10b981]/30 text-[#10b981]">
             <TrendingDown className="h-4 w-4 stroke-[2.25]" />
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-base font-bold tracking-tight text-zinc-50">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-base font-bold tracking-tight text-zinc-50 whitespace-nowrap">
               Baixômetro
             </span>
-            <Badge variant="default" className="px-2 py-0 text-[10px] uppercase tracking-wider">
+            <Badge
+              variant="default"
+              className="hidden lg:inline-flex px-2 py-0 text-[10px] uppercase tracking-wider"
+            >
               MVP
             </Badge>
           </div>
         </Link>
 
-        <div className="flex items-center gap-2">
+        {showDesktopNav && (
+          <nav
+            className="hidden md:flex items-center gap-1"
+            aria-label="Navegação principal"
+          >
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const active = isNavItemActive(pathname, item.to, item.end);
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={cn(
+                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-2.5 lg:px-3 text-xs lg:text-sm font-medium whitespace-nowrap transition-colors',
+                    active
+                      ? 'border-[#10b981]/30 bg-[#10b981]/12 text-[#10b981]'
+                      : 'border-transparent text-zinc-300 hover:bg-[#18181b] hover:text-zinc-50',
+                  )}
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+        )}
+
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <div
-            className="inline-flex items-center gap-2 rounded-full border border-[#27272a] bg-[#09090b] px-3 py-1 text-xs font-medium text-zinc-300"
-            title="Status da API"
+            role="status"
+            aria-label={isOnline ? 'API online' : 'API offline'}
+            title={isOnline ? 'API online' : 'API offline'}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-full border border-[#27272a] bg-[#09090b] text-xs font-medium text-zinc-300 whitespace-nowrap sm:h-auto sm:w-auto sm:px-3 sm:py-1.5 md:h-9 md:w-9 md:px-0 lg:h-auto lg:w-auto lg:px-3 lg:py-1.5"
           >
             <span
               className={cn(
-                'h-2 w-2 rounded-full',
+                'h-2.5 w-2.5 shrink-0 rounded-full',
                 isOnline
                   ? 'bg-[#10b981] shadow-[0_0_8px_#10b981]'
                   : 'bg-red-500 shadow-[0_0_8px_#ef4444]',
               )}
             />
-            <span>{isOnline ? 'API online' : 'API offline'}</span>
+            <span className="hidden sm:inline md:hidden lg:inline">
+              {isOnline ? 'API online' : 'API offline'}
+            </span>
           </div>
 
           {!isAuthenticated && (
             <Button
               type="button"
-              size="sm"
+              size="default"
               variant="secondary"
+              aria-label="Entrar ou criar conta"
               onClick={() => openAuthModal({ defaultTab: 'register' })}
-              className="h-8 px-2.5 text-xs"
+              className="h-11 w-11 shrink-0 p-0 sm:w-auto sm:px-3 text-xs"
             >
-              <UserPlus className="h-3.5 w-3.5 text-[#10b981]" />
+              <UserPlus className="h-4 w-4 shrink-0 text-[#10b981]" />
               <span className="hidden sm:inline">Entrar</span>
             </Button>
           )}
@@ -178,7 +216,7 @@ function AppShell() {
             to="/settings"
             aria-label="Configurações"
             title="Configurações de Categorias e Produtos"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-zinc-400 transition-colors hover:border-[#10b981]/40 hover:text-[#10b981]"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-zinc-400 transition-colors hover:border-[#10b981]/40 hover:text-[#10b981]"
           >
             <Settings className="h-4 w-4" />
           </Link>

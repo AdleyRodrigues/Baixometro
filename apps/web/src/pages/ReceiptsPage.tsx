@@ -185,22 +185,22 @@ export default function ReceiptsPage() {
               <Card className="transition-all duration-150 group-hover:border-[#10b981]/45 group-hover:bg-[#18181b]/90">
                 <CardContent className="flex items-center justify-between gap-4 p-4">
                   <div className="min-w-0 space-y-1.5">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-start sm:items-center gap-2">
                       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#27272a] bg-[#09090b] text-[#10b981]">
                         <Store className="h-4 w-4" />
                       </div>
-                      <span className="truncate text-sm font-semibold text-zinc-100 group-hover:text-white">
+                      <span className="line-clamp-2 sm:truncate text-sm font-semibold leading-snug text-zinc-100 group-hover:text-white">
                         {r.store_name}
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pl-10 text-xs text-zinc-400">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-10 text-xs text-zinc-400">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-zinc-500" />
+                        <Calendar className="h-3.5 w-3.5 text-zinc-400" />
                         {formatDate(r.issued_at)}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Package className="h-3.5 w-3.5 text-zinc-500" />
+                        <Package className="h-3.5 w-3.5 text-zinc-400" />
                         {r.item_count === 1 ? '1 item' : `${r.item_count} itens`}
                       </span>
                     </div>
@@ -211,11 +211,11 @@ export default function ReceiptsPage() {
                       <div className="text-base font-bold text-[#10b981]">
                         {formatCurrency(r.total_amount)}
                       </div>
-                      <div className="text-[11px] font-medium text-zinc-400 group-hover:text-zinc-200">
+                      <div className="text-xs font-medium text-zinc-400 group-hover:text-zinc-200">
                         Ver itens
                       </div>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-all group-hover:translate-x-0.5 group-hover:text-[#10b981]" />
+                    <ArrowUpRight className="h-4 w-4 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:text-[#10b981]" />
                   </div>
                 </CardContent>
               </Card>
