@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Globe, Search, Store } from 'lucide-react';
 import type { PublicPriceSearchItem } from '@baixometro/shared-types';
 import { Badge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
 import {
   Card,
   CardContent,
@@ -18,6 +19,8 @@ type CommunityPricesTabProps = {
   setQuery: (q: string) => void,
   prices: PublicPriceSearchItem[],
   loading: boolean,
+  error?: string | null,
+  onRetry?: () => void,
 };
 
 export function CommunityPricesTab({
@@ -25,6 +28,8 @@ export function CommunityPricesTab({
   setQuery,
   prices,
   loading,
+  error,
+  onRetry,
 }: CommunityPricesTabProps) {
   return (
     <Card className="border-primary/35 bg-card/95">
@@ -62,6 +67,15 @@ export function CommunityPricesTab({
           <div className="space-y-2">
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
+          </div>
+        ) : error ? (
+          <div className="space-y-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+            <p className="text-destructive">{error}</p>
+            {onRetry && (
+              <Button type="button" variant="secondary" onClick={onRetry}>
+                Tentar novamente
+              </Button>
+            )}
           </div>
         ) : prices.length === 0 ? (
           <div className="rounded-xl border border-border bg-background/60 p-6 text-center text-sm text-muted-foreground">

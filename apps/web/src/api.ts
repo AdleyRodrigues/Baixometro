@@ -65,6 +65,12 @@ export class ApiError extends Error {
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 
+/**
+ * Tempo máximo de espera por uma resposta da API. Sem este limite, uma API
+ * travada deixa a tela em carregamento para sempre, sem aviso para a pessoa.
+ */
+const REQUEST_TIMEOUT_MS = 20000;
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const isFormData = typeof FormData !== 'undefined' && init?.body instanceof FormData;
   const headers: Record<string, string> = isFormData
@@ -80,10 +86,29 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
+  const controller = new AbortController();
+  const externalSignal = init?.signal;
+  let timedOut = false;
+
+  const abortFromCaller = () => controller.abort();
+  const timeoutId = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, REQUEST_TIMEOUT_MS);
+
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort();
+    } else {
+      externalSignal.addEventListener('abort', abortFromCaller, { once: true });
+    }
+  }
+
   let res: Response;
   try {
     res = await fetch(`${API_URL}${path}`, {
       ...init,
+      signal: controller.signal,
       headers: {
         ...headers,
         ...((init?.headers as Record<string, string> | undefined) ?? {}),
@@ -91,6 +116,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     });
   } catch (err: unknown) {
     if (err instanceof DOMException && err.name === 'AbortError') {
+      // Cancelamento pedido por quem chamou (ex.: fechar o leitor de QR).
+      if (!timedOut) throw err;
       const desc = getErrorMessage('NETWORK_TIMEOUT');
       throw new ApiError(
         desc.message,
@@ -106,6 +133,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       'NETWORK_DISCONNECTED',
       err instanceof Error ? err.message : String(err),
     );
+  } finally {
+    clearTimeout(timeoutId);
+    externalSignal?.removeEventListener('abort', abortFromCaller);
   }
 
   if (!res.ok) {

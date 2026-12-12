@@ -68,6 +68,8 @@ export default function DashboardPage() {
     setPublicQuery,
     publicPrices,
     loadingPublic,
+    errorPublic,
+    loadPublicPrices,
   } = usePublicPrices(activeTab === 'community' ? 'community' : 'radar');
 
   const storePriceRanking = useMemo<StoreRankingItem[]>(() => {
@@ -242,6 +244,10 @@ export default function DashboardPage() {
           setQuery={setPublicQuery}
           prices={publicPrices}
           loading={loadingPublic}
+          error={errorPublic}
+          onRetry={() => {
+            loadPublicPrices(publicQuery).catch(() => {});
+          }}
         />
       )}
 
