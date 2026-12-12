@@ -1,7 +1,6 @@
 import {
   BrowserRouter,
   Link,
-  Navigate,
   NavLink,
   Route,
   Routes,
@@ -27,6 +26,7 @@ import { cn } from './lib/utils';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import NewReceiptPage from './pages/NewReceiptPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ProductHistoryPage from './pages/ProductHistoryPage';
 import ReceiptDetailPage from './pages/ReceiptDetailPage';
 import ReceiptsPage from './pages/ReceiptsPage';
@@ -151,8 +151,8 @@ function AppShell() {
           </nav>
         )}
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <ThemeToggle />
+        <div className="flex shrink-0 items-center gap-3">
+          <ThemeToggle hideLabelBelowLg />
           {isAuthenticated && <AccountMenu />}
           {!isAuthenticated && (
             <Button
@@ -202,7 +202,7 @@ function AppShell() {
             <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
             <Route path="/settings/products" element={<SettingsProductsPage />} />
             <Route path="/settings/support" element={<SettingsSupportPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </ErrorBoundary>
       </main>

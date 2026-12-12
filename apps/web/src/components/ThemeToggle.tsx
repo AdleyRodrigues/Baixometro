@@ -4,10 +4,16 @@ import { cn } from '../lib/utils';
 
 type ThemeToggleProps = {
   withLabel?: boolean;
+  /** Esconde o texto em telas menores que 1024px para não apertar o cabeçalho. */
+  hideLabelBelowLg?: boolean;
   className?: string;
 };
 
-export function ThemeToggle({ withLabel = true, className }: ThemeToggleProps) {
+export function ThemeToggle({
+  withLabel = true,
+  hideLabelBelowLg = false,
+  className,
+}: ThemeToggleProps) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === 'dark';
   const nextLabel = isDark ? 'Claro' : 'Escuro';
@@ -30,7 +36,9 @@ export function ThemeToggle({ withLabel = true, className }: ThemeToggleProps) {
       ) : (
         <Moon className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}
-      {withLabel && <span>{nextLabel}</span>}
+      {withLabel && (
+        <span className={hideLabelBelowLg ? 'hidden lg:inline' : undefined}>{nextLabel}</span>
+      )}
     </button>
   );
 }

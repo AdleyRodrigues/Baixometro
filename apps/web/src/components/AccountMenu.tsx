@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { cn } from '../lib/utils';
 
@@ -36,6 +36,7 @@ export function AccountMenu() {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpen(false);
@@ -43,6 +44,11 @@ export function AccountMenu() {
 
   useEffect(() => {
     if (!open) return;
+
+    // O foco entra no primeiro item ao abrir. Sem isso, o Tab continua
+    // andando pelo conteúdo atrás do menu, que fica aberto sem ninguém nele.
+    const firstItem = menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
+    firstItem?.focus();
 
     const handlePointerDown = (event: PointerEvent) => {
       if (!containerRef.current?.contains(event.target as Node)) {
@@ -55,12 +61,22 @@ export function AccountMenu() {
         buttonRef.current?.focus();
       }
     };
+    // Se o foco sair do menu (Tab até o fim, por exemplo), fecha e devolve
+    // a navegação para o resto da página.
+    const handleFocusOut = (event: FocusEvent) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && containerRef.current?.contains(next)) return;
+      setOpen(false);
+    };
 
     document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
+    const container = containerRef.current;
+    container?.addEventListener('focusout', handleFocusOut);
     return () => {
       document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
+      container?.removeEventListener('focusout', handleFocusOut);
     };
   }, [open]);
 
@@ -95,17 +111,11 @@ export function AccountMenu() {
           />
         </span>
         <span className="hidden max-w-[110px] truncate lg:inline">{firstName}</span>
-        <ChevronDown
-          className={cn(
-            'hidden h-4 w-4 shrink-0 text-muted-foreground transition-transform lg:inline',
-            open && 'rotate-180',
-          )}
-          aria-hidden="true"
-        />
       </button>
 
       {open && (
         <div
+          ref={menuRef}
           role="menu"
           aria-label="Conta conectada"
           className="absolute right-0 top-full z-30 mt-2 w-[280px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-border bg-card p-2 text-card-foreground shadow-lg"
