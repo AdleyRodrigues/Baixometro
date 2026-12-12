@@ -27,7 +27,10 @@ function Parar([string]$modo) {
     return
   }
   Write-Host "==> Parando o Baixometro ($modo)" -ForegroundColor Cyan
-  & docker compose --env-file $arquivo -p $project -f $compose down
+  # `stop` e nao `down`: o down descarta os volumes anonimos de compilacao
+  # (/app/target) e o proximo start recompilaria tudo, passando dos 90s.
+  # Com stop os containers ficam guardados e o start seguinte leva segundos.
+  & docker compose --env-file $arquivo -p $project -f $compose stop
   if ($LASTEXITCODE -ne 0) {
     throw "O Docker nao conseguiu parar o modo $modo."
   }
