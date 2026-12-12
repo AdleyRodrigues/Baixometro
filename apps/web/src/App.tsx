@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
 import {
   BrowserRouter,
   Link,
@@ -24,18 +24,19 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Button } from './components/ui/button';
+import { lazyWithRetry } from './lib/lazyWithRetry';
 import { cn } from './lib/utils';
 
-const DashboardPage = lazy(() => import('./pages/DashboardPage'));
-const LoginPage = lazy(() => import('./pages/LoginPage'));
-const ReceiptsPage = lazy(() => import('./pages/ReceiptsPage'));
-const ReceiptDetailPage = lazy(() => import('./pages/ReceiptDetailPage'));
-const NewReceiptPage = lazy(() => import('./pages/NewReceiptPage'));
-const ProductHistoryPage = lazy(() => import('./pages/ProductHistoryPage'));
-const SettingsPage = lazy(() => import('./pages/SettingsPage'));
-const SettingsCategoriesPage = lazy(() => import('./pages/SettingsCategoriesPage'));
-const SettingsProductsPage = lazy(() => import('./pages/SettingsProductsPage'));
-const SettingsSupportPage = lazy(() => import('./pages/SettingsSupportPage'));
+const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
+const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
+const ReceiptsPage = lazyWithRetry(() => import('./pages/ReceiptsPage'));
+const ReceiptDetailPage = lazyWithRetry(() => import('./pages/ReceiptDetailPage'));
+const NewReceiptPage = lazyWithRetry(() => import('./pages/NewReceiptPage'));
+const ProductHistoryPage = lazyWithRetry(() => import('./pages/ProductHistoryPage'));
+const SettingsPage = lazyWithRetry(() => import('./pages/SettingsPage'));
+const SettingsCategoriesPage = lazyWithRetry(() => import('./pages/SettingsCategoriesPage'));
+const SettingsProductsPage = lazyWithRetry(() => import('./pages/SettingsProductsPage'));
+const SettingsSupportPage = lazyWithRetry(() => import('./pages/SettingsSupportPage'));
 
 function PageLoader() {
   return (
@@ -195,22 +196,26 @@ function AppShell() {
       </div>
 
       <main className="flex-1">
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/login" element={<LoginPage />} />
-            <Route path="/" element={<DashboardPage />} />
-            <Route path="/receipts" element={<ReceiptsPage />} />
-            <Route path="/receipts/new" element={<NewReceiptPage />} />
-            <Route path="/receipts/:id" element={<ReceiptDetailPage />} />
-            <Route path="/products/:id" element={<ProductHistoryPage />} />
-            <Route path="/products/:id/history" element={<ProductHistoryPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
-            <Route path="/settings/products" element={<SettingsProductsPage />} />
-            <Route path="/settings/support" element={<SettingsSupportPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
+        {/* A tela de erro fica dentro do app e reinicia ao trocar de rota:
+            um pedaço de código que falhou não prende a pessoa na tela morta. */}
+        <ErrorBoundary key={pathname}>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/" element={<DashboardPage />} />
+              <Route path="/receipts" element={<ReceiptsPage />} />
+              <Route path="/receipts/new" element={<NewReceiptPage />} />
+              <Route path="/receipts/:id" element={<ReceiptDetailPage />} />
+              <Route path="/products/:id" element={<ProductHistoryPage />} />
+              <Route path="/products/:id/history" element={<ProductHistoryPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
+              <Route path="/settings/products" element={<SettingsProductsPage />} />
+              <Route path="/settings/support" element={<SettingsSupportPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </main>
 
       <BottomNav />

@@ -19,6 +19,8 @@ import { Button, buttonVariants } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Input } from '../components/ui/input';
 import { Skeleton } from '../components/ui/skeleton';
+import { AuthRequiredCard } from '../components/AuthRequiredCard';
+import { getErrorMessage } from '../lib/errorMessages';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
@@ -42,7 +44,7 @@ export default function ReceiptsPage() {
       const data = await api.getReceipts();
       setReceipts(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Falha ao carregar notas');
+      setError(getErrorMessage(err).message);
     } finally {
       setLoading(false);
     }
@@ -81,14 +83,16 @@ export default function ReceiptsPage() {
             <h1 className="text-xl font-bold tracking-tight text-foreground">
               Histórico de Notas
             </h1>
-            {!loading && (
+            {!loading && isAuthenticated && (
               <Badge variant="secondary">
                 {receipts.length} {receipts.length === 1 ? 'nota' : 'notas'}
               </Badge>
             )}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Toque em um cupom fiscal para ver os itens e preços unitários
+            {isAuthenticated
+              ? 'Toque em um cupom fiscal para ver os itens e preços unitários'
+              : 'Seus cupons aparecem aqui depois que você entrar na conta'}
           </p>
         </div>
 
@@ -99,6 +103,7 @@ export default function ReceiptsPage() {
       </div>
 
       {/* Barra de busca com shadcn Input */}
+      {isAuthenticated && (
       <Card className="p-3.5">
         <label
           htmlFor="receipt-search"
@@ -129,6 +134,7 @@ export default function ReceiptsPage() {
           )}
         </div>
       </Card>
+      )}
 
       {/* Skeletons de carregamento */}
       {loading && (
@@ -152,7 +158,15 @@ export default function ReceiptsPage() {
       )}
 
       {/* Empty State */}
-      {!loading && !error && receipts.length === 0 && (
+      {!loading && !error && receipts.length === 0 && !isAuthenticated && (
+        <AuthRequiredCard
+          title="Seus cupons ficam na sua conta"
+          description="Entre ou crie uma conta gratuita para guardar suas notas, acompanhar gastos e ver o histórico de preços."
+          backLabel="Voltar ao Início"
+        />
+      )}
+
+      {!loading && !error && receipts.length === 0 && isAuthenticated && (
         <Card className="flex flex-col items-center justify-center gap-3 py-12 text-center">
           <ReceiptText className="h-8 w-8 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">

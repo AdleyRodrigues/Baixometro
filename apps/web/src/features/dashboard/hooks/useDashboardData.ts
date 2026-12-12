@@ -8,6 +8,7 @@ import type {
 import { api, type DashboardPeriod } from '../../../api';
 import { useAuth } from '../../../context/AuthContext';
 import { createEmptyDashboardSummary, type ProductPriceInsight } from '../types';
+import { getErrorMessage } from '../../../lib/errorMessages';
 
 export function useDashboardData() {
   const { isAuthenticated } = useAuth();
@@ -64,7 +65,7 @@ export function useDashboardData() {
         setProducts(prodList);
         setHistories(historyMap);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Falha ao carregar o resumo');
+        setError(getErrorMessage(err).message);
       } finally {
         setLoading(false);
       }

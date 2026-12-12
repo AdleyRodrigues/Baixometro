@@ -30,6 +30,7 @@ import { Input } from '../../../components/ui/input';
 import { Skeleton } from '../../../components/ui/skeleton';
 import { formatCurrency, formatDate } from '../../../format';
 import { cn } from '../../../lib/utils';
+import { StoreInitialsTile } from '../../../components/ProductVisual';
 import { CityRadarChartsSection } from './CityRadarChartsSection';
 import { CityRadarKpiCards } from './CityRadarKpiCards';
 import { CityRadarProductsSection } from './CityRadarProductsSection';
@@ -276,8 +277,8 @@ export function CityRadarSection({
             {!hasCityData ? (
               <Card className="border-primary/25 bg-gradient-to-br from-card via-card to-primary/10">
                 <CardContent className="flex flex-col items-center gap-4 px-5 py-8 text-center sm:py-10">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-primary">
-                    <QrCode className="h-6 w-6" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-3xl">
+                    <span aria-hidden="true">🛒</span>
                   </div>
                   <div className="max-w-md space-y-1.5">
                     <h2 className="text-base font-bold text-foreground sm:text-lg">
@@ -404,7 +405,9 @@ export function CityRadarSection({
                       {activeVariationTab === 'drops' ? (
                         filteredDrops.length === 0 ? (
                           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center text-muted-foreground">
-                            <TrendingDown className="mb-2 h-8 w-8 text-muted-foreground" />
+                            <span className="mb-2 text-4xl" aria-hidden="true">
+                              📉
+                            </span>
                             <p className="text-sm font-medium text-muted-foreground">
                               {radarFilter
                                 ? `Nenhuma queda encontrada para "${radarFilter}"`
@@ -461,7 +464,9 @@ export function CityRadarSection({
                         )
                       ) : filteredSpikes.length === 0 ? (
                         <div className="flex flex-1 flex-col items-center justify-center py-10 text-center text-muted-foreground">
-                          <TrendingUp className="mb-2 h-8 w-8 text-muted-foreground" />
+                          <span className="mb-2 text-4xl" aria-hidden="true">
+                            📈
+                          </span>
                           <p className="text-sm font-medium text-muted-foreground">
                             {radarFilter
                               ? `Nenhuma alta encontrada para "${radarFilter}"`
@@ -570,22 +575,23 @@ export function CityRadarSection({
                                 key={store.store_id}
                                 className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
                               >
-                                <div className="flex items-start gap-3 min-w-0 sm:items-center">
-                                  <span
-                                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
-                                      isFirst
-                                        ? 'border border-amber-400/30 bg-amber-400/20 text-amber-700 dark:text-amber-300'
-                                        : 'bg-secondary text-muted-foreground'
-                                    }`}
-                                  >
-                                    #{index + 1}
-                                  </span>
+                                <div className="flex items-start gap-2.5 min-w-0 sm:items-center sm:gap-3">
+                                  <StoreInitialsTile storeName={store.store_name} />
                                   <div className="min-w-0">
                                     <p className="line-clamp-2 break-words text-sm font-semibold leading-snug text-foreground sm:truncate">
                                       {store.store_name}
                                     </p>
                                     <p className="mt-0.5 text-sm text-muted-foreground">
-                                      {store.monitored_products}{' '}
+                                      <span
+                                        className={
+                                          isFirst
+                                            ? 'font-semibold text-amber-700 dark:text-amber-300'
+                                            : 'font-medium'
+                                        }
+                                      >
+                                        #{index + 1}
+                                      </span>{' '}
+                                      · {store.monitored_products}{' '}
                                       {store.monitored_products === 1
                                         ? 'produto monitorado'
                                         : 'produtos monitorados'}{' '}
@@ -624,7 +630,7 @@ export function CityRadarSection({
       <div className="flex items-start sm:items-center gap-3 rounded-xl border border-border bg-background p-4 text-sm text-muted-foreground">
         <Sparkles className="mt-0.5 sm:mt-0 h-5 w-5 shrink-0 text-primary" />
         <p>
-          <strong className="text-foreground">Preços compartilhados por moradores:</strong> Os dados
+          <strong className="text-foreground">Preços enviados por moradores:</strong> Os dados
           acima vêm diretamente dos cupons fiscais enviados de forma anônima por quem compra na
           cidade. Nenhum dado pessoal é salvo ou exibido.
         </p>

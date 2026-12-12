@@ -22,9 +22,11 @@ import { Skeleton } from '../components/ui/skeleton';
 import { DeleteProductModal } from '../features/products/components/DeleteProductModal';
 import { EditProductModal } from '../features/products/components/EditProductModal';
 import { MergeProductModal } from '../features/products/components/MergeProductModal';
+import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../lib/errorMessages';
 
 export default function SettingsProductsPage() {
+  const { isAuthenticated, openAuthModal } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -65,8 +67,15 @@ export default function SettingsProductsPage() {
   };
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      // Visitante não tem produtos próprios: nem chama a API para não exibir aviso técnico.
+      setProducts([]);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     loadProducts().catch(() => {});
-  }, []);
+  }, [isAuthenticated]);
 
   const filteredProducts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -167,6 +176,49 @@ export default function SettingsProductsPage() {
   };
 
   const selectedTargetProduct = products.find((p) => p.id === targetProductId);
+
+  if (!isAuthenticated) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="flex flex-col gap-4"
+      >
+        <div className="space-y-1">
+          <Link
+            to="/settings"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm font-medium text-primary transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Voltar para Ajustes</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <Package className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">Produtos Padronizados</h1>
+          </div>
+        </div>
+
+        <Card className="p-6 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
+            <Package className="h-6 w-6" />
+          </div>
+          <h2 className="text-sm font-semibold text-foreground">Entre para ver seus produtos</h2>
+          <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
+            Seus produtos padronizados ficam na sua conta. Assim você edita nomes e junta itens
+            repetidos sem mexer no que é de outra pessoa.
+          </p>
+          <Button
+            type="button"
+            className="mt-4 min-h-[44px] w-full sm:w-auto"
+            onClick={() => openAuthModal({ defaultTab: 'register' })}
+          >
+            Entrar ou criar conta
+          </Button>
+        </Card>
+      </motion.div>
+    );
+  }
 
   return (
     <>
