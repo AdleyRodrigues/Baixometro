@@ -116,13 +116,71 @@ export default function QrScannerModal({
 
     const html5QrCode = new Html5Qrcode(readerElementId);
     scannerRef.current = html5QrCode;
+    const readerContainer = document.getElementById(readerElementId);
+    const trackedStreams = new Set<MediaStream>();
 
     let cancelled = false;
     let startInFlight = false;
 
-    // Encerra a câmera de verdade: para a leitura e libera o elemento,
-    // sem deixar transmissão viva em segundo plano.
+    const stopMediaStream = (stream: MediaStream | null | undefined) => {
+      if (!stream) return;
+      for (const track of stream.getTracks()) {
+        try {
+          track.stop();
+        } catch {
+          // faixa já encerrada
+        }
+      }
+    };
+
+    // Captura e (quando stopNow = true) encerra todas as faixas de mídia ligadas
+    // ao container do leitor, inclusive antes de video.readyState >= 2 ou após
+    // AbortError em video.play(), quando o html5-qrcode deixa isScanning = false.
+    const collectAndStopContainerStreams = (stopNow: boolean) => {
+      if (readerContainer) {
+        const videos = readerContainer.querySelectorAll('video');
+        videos.forEach((video) => {
+          const src = video.srcObject;
+          if (src instanceof MediaStream) {
+            trackedStreams.add(src);
+            if (stopNow) {
+              stopMediaStream(src);
+              video.srcObject = null;
+            }
+          }
+          if (stopNow) {
+            try {
+              video.pause();
+            } catch {
+              // vídeo já pausado ou fora do documento
+            }
+          }
+        });
+      }
+      if (stopNow) {
+        trackedStreams.forEach((stream) => stopMediaStream(stream));
+        trackedStreams.clear();
+      }
+    };
+
+    const observer =
+      readerContainer && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => {
+            collectAndStopContainerStreams(cancelled);
+            if (cancelled) {
+              queueMicrotask(() => {
+                if (cancelled) collectAndStopContainerStreams(true);
+              });
+            }
+          })
+        : null;
+
+    observer?.observe(readerContainer!, { childList: true, subtree: true });
+
+    // Encerra a câmera de verdade: para a leitura, libera o elemento e garante
+    // stop() em todas as faixas, sem deixar transmissão viva em segundo plano.
     const stopScanner = async () => {
+      collectAndStopContainerStreams(true);
       try {
         if (html5QrCode.isScanning) {
           await html5QrCode.stop();
@@ -130,6 +188,7 @@ export default function QrScannerModal({
       } catch {
         // scanner já parado ou em transição
       }
+      collectAndStopContainerStreams(true);
       try {
         html5QrCode.clear();
       } catch {
@@ -224,10 +283,12 @@ export default function QrScannerModal({
       } finally {
         startInFlight = false;
       }
-      // Fechou o leitor (ou trocou de tela) enquanto a câmera abria:
-      // encerra agora que o pedido terminou, para não deixar a transmissão viva.
+      // Fechou o leitor (ou trocou de tela) enquanto a câmera abria (inclusive se
+      // video.play() falhou com AbortError e deixou isScanning = false):
+      // encerra todas as faixas agora para não deixar transmissão viva.
       if (cancelled) {
         await stopScanner();
+        observer?.disconnect();
       }
     };
 
@@ -235,11 +296,15 @@ export default function QrScannerModal({
 
     return () => {
       cancelled = true;
+      // Para imediatamente qualquer faixa já associada ao <video>, mesmo antes
+      // de video.readyState >= 2 ou enquanto start() ainda não concluiu.
+      collectAndStopContainerStreams(true);
       if (startInFlight) {
-        // A abertura da câmera ainda está em andamento; o encerramento acontece
-        // assim que ela terminar (acima).
+        // A abertura da câmera ainda está em andamento; o observer e o bloco
+        // pós-tentativa acima encerram qualquer faixa que chegar depois.
         return;
       }
+      observer?.disconnect();
       stopScanner().catch(() => {});
     };
   }, [open, readerElementId]);
