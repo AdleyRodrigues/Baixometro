@@ -21,9 +21,10 @@ interface ConsentModalProps {
   open: boolean;
   onAccept: () => void;
   onDecline: () => void;
+  onDismiss?: () => void;
 }
 
-export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
+export function ConsentModal({ open, onAccept, onDecline, onDismiss }: ConsentModalProps) {
   const [dontAskAgain, setDontAskAgain] = useState(true);
 
   const handleAccept = () => {
@@ -41,7 +42,7 @@ export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={(val) => !val && handleDecline()}>
+    <Dialog open={open} onOpenChange={(val) => !val && (onDismiss ? onDismiss() : handleDecline())}>
       <DialogContent className="max-w-md border-primary/25 bg-card">
         <DialogHeader>
           <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-primary">
@@ -98,7 +99,7 @@ export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
         <DialogFooter className="flex-col gap-2 sm:flex-col">
           <Button
             type="button"
-            className="w-full justify-center gap-2 bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
+            className="min-h-[44px] w-full justify-center gap-2 bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
             onClick={handleAccept}
           >
             <Check className="h-4 w-4" />
@@ -108,7 +109,7 @@ export function ConsentModal({ open, onAccept, onDecline }: ConsentModalProps) {
           <Button
             type="button"
             variant="ghost"
-            className="w-full justify-center gap-1.5 text-muted-foreground hover:text-foreground"
+            className="min-h-[44px] w-full justify-center gap-1.5 text-muted-foreground hover:text-foreground"
             onClick={handleDecline}
           >
             <X className="h-3.5 w-3.5" />

@@ -49,9 +49,9 @@ export function useNewReceipt() {
   const [duplicateReceipt, setDuplicateReceipt] = useState<ReceiptDetail | null>(null);
   const [sefazErrorModalOpen, setSefazErrorModalOpen] = useState(false);
 
-  // Estados da Fase 17: Consentimento e Salvamento Anônimo
+  // Estados de Consentimento (exibido apenas antes do envio final) e Salvamento Anônimo
   const [consentModalOpen, setConsentModalOpen] = useState(false);
-  const [pendingAction, setPendingAction] = useState<'qr' | 'xml' | 'sample' | null>(null);
+  const pendingSubmitItemsRef = useRef<ReturnType<typeof parseReceiptFormItems> | null>(null);
   const [anonymousSuccessModalOpen, setAnonymousSuccessModalOpen] = useState(false);
   const [savedReceiptDetail, setSavedReceiptDetail] = useState<ReceiptDetail | null>(null);
 
@@ -239,7 +239,7 @@ export function useNewReceipt() {
     importXmlFileObject(sampleFile).catch(() => {});
   }, [importXmlFileObject]);
 
-  // Interceptação com o ConsentModal
+  // Executa ações de leitura/importação imediatamente, sem bloquear o primeiro toque
   const executeAction = useCallback(
     (action: 'qr' | 'xml' | 'sample') => {
       if (action === 'qr') {
@@ -255,31 +255,15 @@ export function useNewReceipt() {
 
   const triggerWithConsent = useCallback(
     (action: 'qr' | 'xml' | 'sample') => {
-      if (hasUserConsented()) {
-        executeAction(action);
-      } else {
-        setPendingAction(action);
-        setConsentModalOpen(true);
-      }
+      executeAction(action);
     },
     [executeAction],
   );
 
-  const handleConsentAccept = useCallback(() => {
+  const handleConsentDismiss = useCallback(() => {
     setConsentModalOpen(false);
-    if (pendingAction) {
-      executeAction(pendingAction);
-      setPendingAction(null);
-    }
-  }, [executeAction, pendingAction]);
-
-  const handleConsentDecline = useCallback(() => {
-    setConsentModalOpen(false);
-    if (pendingAction) {
-      executeAction(pendingAction);
-      setPendingAction(null);
-    }
-  }, [executeAction, pendingAction]);
+    pendingSubmitItemsRef.current = null;
+  }, []);
 
   // Se URL tem ?scan=1 (ex: clicou no FAB do Dashboard)
   const handledScanParamRef = useRef<string | null>(null);
@@ -374,8 +358,33 @@ export function useNewReceipt() {
       throw new Error('Adicione ao menos um item à nota fiscal.');
     }
 
+    // Pede consentimento explícito apenas antes do envio final da nota
+    if (!hasUserConsented()) {
+      pendingSubmitItemsRef.current = parsedItems;
+      setConsentModalOpen(true);
+      return;
+    }
+
     // Salva anonimamente se não estiver autenticado
     await persistReceiptPayload(parsedItems);
+  };
+
+  const handleConsentAccept = () => {
+    setConsentModalOpen(false);
+    const pendingItems = pendingSubmitItemsRef.current;
+    pendingSubmitItemsRef.current = null;
+    if (pendingItems) {
+      persistReceiptPayload(pendingItems).catch(() => {});
+    }
+  };
+
+  const handleConsentDecline = () => {
+    setConsentModalOpen(false);
+    const pendingItems = pendingSubmitItemsRef.current;
+    pendingSubmitItemsRef.current = null;
+    if (pendingItems) {
+      persistReceiptPayload(pendingItems).catch(() => {});
+    }
   };
 
   const handleFormSubmit = (e: FormEvent) => {
@@ -415,6 +424,7 @@ export function useNewReceipt() {
     consentModalOpen,
     handleConsentAccept,
     handleConsentDecline,
+    handleConsentDismiss,
     anonymousSuccessModalOpen,
     setAnonymousSuccessModalOpen,
     savedReceiptDetail,

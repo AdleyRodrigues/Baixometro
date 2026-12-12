@@ -79,6 +79,7 @@ export default function NewReceiptPage() {
     consentModalOpen,
     handleConsentAccept,
     handleConsentDecline,
+    handleConsentDismiss,
     anonymousSuccessModalOpen,
     setAnonymousSuccessModalOpen,
     triggerWithConsent,
@@ -102,6 +103,7 @@ export default function NewReceiptPage() {
         open={consentModalOpen}
         onAccept={handleConsentAccept}
         onDecline={handleConsentDecline}
+        onDismiss={handleConsentDismiss}
       />
 
       {/* Modal de Sucesso para Salvamento Anônimo */}
