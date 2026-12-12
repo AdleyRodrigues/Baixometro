@@ -282,11 +282,18 @@ export function useNewReceipt() {
   }, [executeAction, pendingAction]);
 
   // Se URL tem ?scan=1 (ex: clicou no FAB do Dashboard)
+  const handledScanParamRef = useRef<string | null>(null);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.get('scan') === '1') {
-      triggerWithConsent('qr');
+    if (params.get('scan') !== '1') {
+      handledScanParamRef.current = null;
+      return;
     }
+    // Abre o leitor uma única vez por endereço. Sem esta trava, o leitor
+    // reabre sozinho quando o login ou os produtos terminam de carregar.
+    if (handledScanParamRef.current === location.search) return;
+    handledScanParamRef.current = location.search;
+    triggerWithConsent('qr');
   }, [location.search, triggerWithConsent]);
 
   const addItem = () => {

@@ -83,6 +83,12 @@ export default function QrScannerModal({
   const readerElementId = `qr-reader-${reactId}`;
   const scannerRef = useRef<Html5Qrcode | null>(null);
   const handledRef = useRef(false);
+  // Mantém o callback sempre atual sem reiniciar a câmera a cada render do pai.
+  const onDetectedRef = useRef(onDetected);
+
+  useEffect(() => {
+    onDetectedRef.current = onDetected;
+  }, [onDetected]);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [cameraUnavailable, setCameraUnavailable] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
@@ -112,6 +118,24 @@ export default function QrScannerModal({
     scannerRef.current = html5QrCode;
 
     let cancelled = false;
+    let startInFlight = false;
+
+    // Encerra a câmera de verdade: para a leitura e libera o elemento,
+    // sem deixar transmissão viva em segundo plano.
+    const stopScanner = async () => {
+      try {
+        if (html5QrCode.isScanning) {
+          await html5QrCode.stop();
+        }
+      } catch {
+        // scanner já parado ou em transição
+      }
+      try {
+        html5QrCode.clear();
+      } catch {
+        // elemento já removido da tela
+      }
+    };
 
     const handleDecodedText = (decodedText: string) => {
       if (handledRef.current || cancelled) return;
@@ -128,15 +152,13 @@ export default function QrScannerModal({
         trimmed.startsWith('http://') || trimmed.startsWith('https://')
           ? trimmed
           : undefined;
-      html5QrCode
-        .stop()
-        .catch(() => {})
-        .finally(() => {
-          onDetected(key, qrUrl);
-        });
+      stopScanner().finally(() => {
+        if (cancelled) return;
+        onDetectedRef.current(key, qrUrl);
+      });
     };
 
-    const startCamera = async () => {
+    const startCameraAttempt = async () => {
       if (!window.isSecureContext) {
         if (cancelled) return;
         setCameraUnavailable(true);
@@ -195,20 +217,32 @@ export default function QrScannerModal({
       }
     };
 
+    const startCamera = async () => {
+      startInFlight = true;
+      try {
+        await startCameraAttempt();
+      } finally {
+        startInFlight = false;
+      }
+      // Fechou o leitor (ou trocou de tela) enquanto a câmera abria:
+      // encerra agora que o pedido terminou, para não deixar a transmissão viva.
+      if (cancelled) {
+        await stopScanner();
+      }
+    };
+
     startCamera().catch(() => {});
 
     return () => {
       cancelled = true;
-      if (html5QrCode.isScanning) {
-        html5QrCode
-          .stop()
-          .catch(() => {})
-          .finally(() => {
-            html5QrCode.clear();
-          });
+      if (startInFlight) {
+        // A abertura da câmera ainda está em andamento; o encerramento acontece
+        // assim que ela terminar (acima).
+        return;
       }
+      stopScanner().catch(() => {});
     };
-  }, [open, readerElementId, onDetected]);
+  }, [open, readerElementId]);
 
   if (!open) return null;
 
