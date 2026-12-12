@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, LogIn, Lock } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
+import { SESSION_EXPIRED_KEY, useAuth } from '../context/AuthContext';
 import { Button, buttonVariants } from './ui/button';
 import { Card } from './ui/card';
 import { cn } from '../lib/utils';
@@ -23,6 +24,23 @@ export function AuthRequiredCard({
   backLabel = 'Voltar ao Início',
 }: AuthRequiredCardProps) {
   const { openAuthModal } = useAuth();
+  const [sessionExpired] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem(SESSION_EXPIRED_KEY) === '1';
+  });
+
+  // O aviso de sessão expirada é de uso único: depois de mostrado, não volta
+  // a aparecer para quem só está visitando.
+  useEffect(() => {
+    if (sessionExpired) {
+      localStorage.removeItem(SESSION_EXPIRED_KEY);
+    }
+  }, [sessionExpired]);
+
+  const heading = sessionExpired ? 'Sessão expirada' : title;
+  const body = sessionExpired
+    ? 'Sua sessão expirou por segurança. Entre novamente para continuar de onde parou.'
+    : description;
 
   return (
     <Card className="space-y-4 p-5">
@@ -31,8 +49,8 @@ export function AuthRequiredCard({
           <Lock className="h-5 w-5" aria-hidden="true" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-base font-semibold text-foreground">{title}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          <h2 className="text-base font-semibold text-foreground">{heading}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{body}</p>
         </div>
       </div>
 
@@ -43,7 +61,7 @@ export function AuthRequiredCard({
           onClick={() => openAuthModal({ defaultTab: 'login' })}
         >
           <LogIn className="h-4 w-4" aria-hidden="true" />
-          <span>Entrar ou criar conta</span>
+          <span>{sessionExpired ? 'Entrar novamente' : 'Entrar ou criar conta'}</span>
         </Button>
         <Link
           to={backTo}

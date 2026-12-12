@@ -12,6 +12,7 @@ import {
 import type { User } from '@baixometro/shared-types';
 
 export const AUTH_TOKEN_KEY = 'baixometro_token';
+export const SESSION_EXPIRED_KEY = 'baixometro_session_expired';
 export const AUTH_USER_KEY = 'baixometro_user';
 export const UNAUTHORIZED_EVENT = 'baixometro:unauthorized';
 
@@ -109,6 +110,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback((newToken: string, newUser: User) => {
     localStorage.setItem(AUTH_TOKEN_KEY, newToken);
     localStorage.setItem(AUTH_USER_KEY, JSON.stringify(newUser));
+    localStorage.removeItem(SESSION_EXPIRED_KEY);
     setToken(newToken);
     setUser(newUser);
   }, []);
@@ -151,6 +153,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const handleUnauthorized = () => {
+      // Guarda um aviso de uso único: quem tinha sessão vê "Sessão expirada"
+      // com o botão "Entrar novamente", em vez de uma frase sem ação.
+      localStorage.setItem(SESSION_EXPIRED_KEY, '1');
       logout();
     };
     window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
@@ -161,6 +166,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (token && !isJwtTokenUsable(token)) {
+      localStorage.setItem(SESSION_EXPIRED_KEY, '1');
       logout();
     }
   }, [token, logout]);
