@@ -10,15 +10,18 @@ import {
 } from 'lucide-react';
 import type { Category } from '@baixometro/shared-types';
 import { api } from '../api';
+import { AuthRequiredCard } from '../components/AuthRequiredCard';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
 import { CategoryFormModal } from '../features/categories/components/CategoryFormModal';
 import { DeleteCategoryModal } from '../features/categories/components/DeleteCategoryModal';
+import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../lib/errorMessages';
 
 export default function SettingsCategoriesPage() {
+  const { isAuthenticated } = useAuth();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -52,8 +55,15 @@ export default function SettingsCategoriesPage() {
   };
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      // Visitante não gerencia categorias: mostra o convite de login, sem chamar a API.
+      setCategories([]);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     loadCategories();
-  }, []);
+  }, [isAuthenticated]);
 
   const openCreateModal = () => {
     setEditingCategory(null);
@@ -122,6 +132,43 @@ export default function SettingsCategoriesPage() {
       setDeleting(false);
     }
   };
+
+  if (!isAuthenticated) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+        className="flex flex-col gap-4"
+      >
+        <div className="space-y-1">
+          <Link
+            to="/settings"
+            className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-primary transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Voltar para Configurações</span>
+          </Link>
+          <div className="flex items-center gap-2">
+            <Tags className="h-5 w-5 text-primary" />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
+              Gerenciar Categorias
+            </h1>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            Crie, edite cores e ícones ou remova categorias de produtos
+          </p>
+        </div>
+
+        <AuthRequiredCard
+          title="Entre para gerenciar as categorias"
+          description="As categorias são compartilhadas com toda a comunidade. Entre ou crie uma conta gratuita para criar, editar cores e ícones ou remover categorias."
+          backTo="/settings"
+          backLabel="Voltar para Ajustes"
+        />
+      </motion.div>
+    );
+  }
 
   return (
     <>
