@@ -81,7 +81,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       }
 
       return (
-        <div className="flex min-h-[70vh] items-center justify-center p-4">
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="flex min-h-[70vh] items-center justify-center p-4"
+        >
           <Card className="w-full max-w-md border-amber-500/25 bg-card shadow-2xl">
             <CardHeader className="text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400">

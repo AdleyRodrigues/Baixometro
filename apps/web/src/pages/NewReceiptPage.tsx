@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -15,7 +15,11 @@ import {
   Sparkles,
   Store,
 } from 'lucide-react';
-import QrScannerModal from '../components/QrScannerModal';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
+
+// Carrega o leitor de QR Code (html5-qrcode) só quando a pessoa abre a câmera,
+// mantendo a carga inicial leve sem fragmentar as rotas em chunks separados.
+const QrScannerModal = lazyWithRetry(() => import('../components/QrScannerModal'));
 import { Button } from '../components/ui/button';
 import {
   Card,
@@ -125,14 +129,18 @@ export default function NewReceiptPage() {
         onRetryQr={() => triggerWithConsent('qr')}
       />
 
-      <QrScannerModal
-        open={scannerOpen}
-        onClose={() => setScannerOpen(false)}
-        onDetected={(key, qrUrl) => {
-          handleQrDetected(key, qrUrl).catch(() => {});
-        }}
-        onRequestXmlUpload={() => triggerWithConsent('xml')}
-      />
+      {scannerOpen && (
+        <Suspense fallback={null}>
+          <QrScannerModal
+            open={scannerOpen}
+            onClose={() => setScannerOpen(false)}
+            onDetected={(key, qrUrl) => {
+              handleQrDetected(key, qrUrl).catch(() => {});
+            }}
+            onRequestXmlUpload={() => triggerWithConsent('xml')}
+          />
+        </Suspense>
+      )}
 
       <input
         ref={xmlInputRef}

@@ -3,7 +3,14 @@ import { lazy, type ComponentType } from 'react';
 const CHUNK_ERROR_PATTERN =
   /dynamically imported module|Importing a module script failed|error loading dynamically imported module|Cannot read properties of undefined \(reading ['"]default['"]\)/i;
 
-type LazyModule = { default: ComponentType };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyComponent = ComponentType<any>;
+
+type LazyModule<T extends AnyComponent> = {
+  default: T,
+};
+
+const RETRY_DELAYS_MS = [250, 600];
 
 /** Falha ao carregar o pedaço de código de uma tela (rede ou versão antiga em cache). */
 export function isChunkLoadError(error: unknown): boolean {
@@ -22,7 +29,9 @@ export class ChunkLoadError extends Error {
   }
 }
 
-function validateModule(module: LazyModule | null | undefined): LazyModule {
+function validateModule<T extends AnyComponent>(
+  module: LazyModule<T> | null | undefined,
+): LazyModule<T> {
   // Em vez de deixar o React quebrar ao ler `.default` de um módulo incompleto,
   // transformamos isso na mesma falha recuperável de um arquivo que não chegou.
   if (!module || typeof module.default !== 'function') {
@@ -32,27 +41,30 @@ function validateModule(module: LazyModule | null | undefined): LazyModule {
 }
 
 /**
- * Carrega uma tela sob demanda e tenta de novo uma vez quando o arquivo da tela
- * não chega (rede instável ou versão anterior presa no cache do navegador).
- * Sem isso, o React guarda a falha e a rota fica morta até recarregar a página.
+ * Carrega um componente sob demanda e tenta novamente com espera curta quando o
+ * arquivo não chega na primeira tentativa (rede instável ou versão anterior em cache).
  */
-export function lazyWithRetry(factory: () => Promise<LazyModule>) {
+export function lazyWithRetry<T extends AnyComponent>(
+  factory: () => Promise<LazyModule<T>>,
+) {
   return lazy(async () => {
-    try {
-      return validateModule(await factory());
-    } catch (error) {
-      if (!isChunkLoadError(error)) throw error;
+    let lastError: unknown;
 
-      await new Promise((resolve) => setTimeout(resolve, 250));
-
+    for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt += 1) {
       try {
         return validateModule(await factory());
-      } catch (retryError) {
-        if (!isChunkLoadError(retryError)) throw retryError;
-        const message =
-          retryError instanceof Error ? retryError.message : String(retryError);
-        throw new ChunkLoadError(message);
+      } catch (error) {
+        if (!isChunkLoadError(error)) throw error;
+        lastError = error;
+
+        const delayMs = RETRY_DELAYS_MS[attempt];
+        if (delayMs !== undefined) {
+          await new Promise((resolve) => setTimeout(resolve, delayMs));
+        }
       }
     }
+
+    const message = lastError instanceof Error ? lastError.message : String(lastError);
+    throw new ChunkLoadError(message);
   });
 }

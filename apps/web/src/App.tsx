@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import {
   BrowserRouter,
   Link,
@@ -11,7 +10,6 @@ import {
 import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
-  Loader2,
   PlusCircle,
   ReceiptText,
   Settings,
@@ -24,27 +22,17 @@ import { ThemeToggle } from './components/ThemeToggle';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Button } from './components/ui/button';
-import { lazyWithRetry } from './lib/lazyWithRetry';
 import { cn } from './lib/utils';
-
-const DashboardPage = lazyWithRetry(() => import('./pages/DashboardPage'));
-const LoginPage = lazyWithRetry(() => import('./pages/LoginPage'));
-const ReceiptsPage = lazyWithRetry(() => import('./pages/ReceiptsPage'));
-const ReceiptDetailPage = lazyWithRetry(() => import('./pages/ReceiptDetailPage'));
-const NewReceiptPage = lazyWithRetry(() => import('./pages/NewReceiptPage'));
-const ProductHistoryPage = lazyWithRetry(() => import('./pages/ProductHistoryPage'));
-const SettingsPage = lazyWithRetry(() => import('./pages/SettingsPage'));
-const SettingsCategoriesPage = lazyWithRetry(() => import('./pages/SettingsCategoriesPage'));
-const SettingsProductsPage = lazyWithRetry(() => import('./pages/SettingsProductsPage'));
-const SettingsSupportPage = lazyWithRetry(() => import('./pages/SettingsSupportPage'));
-
-function PageLoader() {
-  return (
-    <div className="flex h-64 items-center justify-center">
-      <Loader2 className="h-6 w-6 animate-spin text-primary" />
-    </div>
-  );
-}
+import DashboardPage from './pages/DashboardPage';
+import LoginPage from './pages/LoginPage';
+import NewReceiptPage from './pages/NewReceiptPage';
+import ProductHistoryPage from './pages/ProductHistoryPage';
+import ReceiptDetailPage from './pages/ReceiptDetailPage';
+import ReceiptsPage from './pages/ReceiptsPage';
+import SettingsCategoriesPage from './pages/SettingsCategoriesPage';
+import SettingsPage from './pages/SettingsPage';
+import SettingsProductsPage from './pages/SettingsProductsPage';
+import SettingsSupportPage from './pages/SettingsSupportPage';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Início', icon: LayoutDashboard, end: true },
@@ -196,25 +184,24 @@ function AppShell() {
       </div>
 
       <main className="flex-1">
-        {/* A tela de erro fica dentro do app e reinicia ao trocar de rota:
-            um pedaço de código que falhou não prende a pessoa na tela morta. */}
+        {/* A tela de erro fica dentro do app e reinicia ao trocar de rota.
+            As páginas são carregadas no pacote principal (sem chunk dinâmico de rota)
+            para eliminar falhas de primeira carga sem Service Worker. */}
         <ErrorBoundary key={pathname}>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/" element={<DashboardPage />} />
-              <Route path="/receipts" element={<ReceiptsPage />} />
-              <Route path="/receipts/new" element={<NewReceiptPage />} />
-              <Route path="/receipts/:id" element={<ReceiptDetailPage />} />
-              <Route path="/products/:id" element={<ProductHistoryPage />} />
-              <Route path="/products/:id/history" element={<ProductHistoryPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
-              <Route path="/settings/products" element={<SettingsProductsPage />} />
-              <Route path="/settings/support" element={<SettingsSupportPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/" element={<DashboardPage />} />
+            <Route path="/receipts" element={<ReceiptsPage />} />
+            <Route path="/receipts/new" element={<NewReceiptPage />} />
+            <Route path="/receipts/:id" element={<ReceiptDetailPage />} />
+            <Route path="/products/:id" element={<ProductHistoryPage />} />
+            <Route path="/products/:id/history" element={<ProductHistoryPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/settings/categories" element={<SettingsCategoriesPage />} />
+            <Route path="/settings/products" element={<SettingsProductsPage />} />
+            <Route path="/settings/support" element={<SettingsSupportPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
         </ErrorBoundary>
       </main>
 
