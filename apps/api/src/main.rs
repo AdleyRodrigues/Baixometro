@@ -12,7 +12,7 @@ use std::time::Duration;
 use axum::{
     extract::State,
     handler::Handler,
-    http::StatusCode,
+    http::{header, HeaderValue, Method, StatusCode, Uri},
     middleware,
     routing::{get, post, put},
     Json, Router,
@@ -23,6 +23,65 @@ use tower_http::cors::CorsLayer;
 use tower_http::trace::TraceLayer;
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt, EnvFilter};
 use ts_rs::TS;
+
+/// Monta a camada de CORS a partir de `APP_ORIGIN` (nome principal) ou
+/// `CORS_ALLOWED_ORIGINS` (nome legado), origens separadas por vírgula.
+/// Sem a variável, libera qualquer origem para não travar o desenvolvimento
+/// e o preview local.
+fn build_cors_layer() -> CorsLayer {
+    let raw = std::env::var("APP_ORIGIN")
+        .or_else(|_| std::env::var("CORS_ALLOWED_ORIGINS"))
+        .unwrap_or_default();
+    let origins = parse_cors_origins(&raw);
+
+    if origins.is_empty() {
+        tracing::warn!(
+            "APP_ORIGIN vazio: liberando qualquer origem (use apenas em desenvolvimento)"
+        );
+        return CorsLayer::permissive();
+    }
+
+    tracing::info!(
+        "CORS restrito a {} origem(ns) configurada(s)",
+        origins.len()
+    );
+    CorsLayer::new()
+        .allow_origin(origins)
+        .allow_methods([
+            Method::GET,
+            Method::POST,
+            Method::PUT,
+            Method::PATCH,
+            Method::DELETE,
+            Method::OPTIONS,
+        ])
+        .allow_headers([header::AUTHORIZATION, header::CONTENT_TYPE])
+}
+
+/// Converte a lista separada por vírgula em cabeçalhos `Origin` válidos,
+/// ignorando itens vazios ou malformados. Só aceita http(s) com host e sem caminho.
+fn parse_cors_origins(raw: &str) -> Vec<HeaderValue> {
+    raw.split(',')
+        .map(str::trim)
+        .filter(|item| !item.is_empty())
+        .filter_map(|item| {
+            let uri: Uri = match item.parse() {
+                Ok(uri) => uri,
+                Err(_) => {
+                    tracing::warn!("APP_ORIGIN: origem inválida ignorada ({item})");
+                    return None;
+                }
+            };
+            let esquema_ok = matches!(uri.scheme_str(), Some("http") | Some("https"));
+            let sem_caminho = uri.path().is_empty() || uri.path() == "/";
+            if !esquema_ok || uri.authority().is_none() || !sem_caminho || uri.query().is_some() {
+                tracing::warn!("APP_ORIGIN: origem inválida ignorada ({item})");
+                return None;
+            }
+            item.parse::<HeaderValue>().ok()
+        })
+        .collect()
+}
 
 /// Estado compartilhado da aplicação, injetado nos handlers via `State`.
 #[derive(Clone)]
@@ -193,7 +252,7 @@ async fn main() -> anyhow::Result<()> {
         .merge(protected_routes)
         .with_state(state)
         .layer(TraceLayer::new_for_http())
-        .layer(CorsLayer::permissive());
+        .layer(build_cors_layer());
 
     // 6. Escutar em 0.0.0.0:3000 (ou API_PORT / PORT configurado em PaaS)
     let port = std::env::var("API_PORT")
@@ -218,5 +277,28 @@ mod tests {
     #[test]
     fn export_ts_bindings() {
         HealthResponse::export().expect("Falha ao exportar HealthResponse com ts-rs");
+    }
+
+    #[test]
+    fn parseia_origens_do_cors() {
+        let origens = parse_cors_origins("https://abc.sslip.io, http://localhost:5173 ,,");
+        assert_eq!(origens.len(), 2);
+        assert_eq!(origens[0], "https://abc.sslip.io");
+        assert_eq!(origens[1], "http://localhost:5173");
+    }
+
+    #[test]
+    fn ignora_origem_malformada() {
+        let origens = parse_cors_origins(
+            "https://ok.sslip.io, origem com espaço, sem-esquema, https://host.test/caminho",
+        );
+        assert_eq!(origens.len(), 1);
+        assert_eq!(origens[0], "https://ok.sslip.io");
+    }
+
+    #[test]
+    fn lista_vazia_libera_modo_desenvolvimento() {
+        assert!(parse_cors_origins("").is_empty());
+        assert!(parse_cors_origins("  ,  ").is_empty());
     }
 }
