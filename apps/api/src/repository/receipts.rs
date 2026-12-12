@@ -655,16 +655,17 @@ mod tests {
                 other => return Err(format!("2. esperado DuplicateReceipt por chave, veio: {other:?}")),
             }
 
-            // 3. Mesmo conteúdo SEM chave (digitado, ordem invertida e espaços extras) na Conta A -> barrada
+            // 3. Mesmo conteúdo SEM chave e SEM CNPJ, com espaços extras no nome do mercado e itens invertidos -> barrada
             let mut reversed_items = base_items();
             reversed_items.reverse();
-            reversed_items[0].description = format!("  {}  ", reversed_items[0].description.to_lowercase());
-            let dup_content = save_receipt_with_items(
-                &pool,
-                Some(user_a),
-                build_payload(None, reversed_items, None),
-            )
-            .await;
+            reversed_items[0].description =
+                format!("  {}  ", reversed_items[0].description.to_lowercase());
+            let mut dup_content_payload = build_payload(None, reversed_items, None);
+            dup_content_payload.store_cnpj = None;
+            dup_content_payload.store_name =
+                format!("  {}  ", store_name.to_lowercase().replace(' ', "   "));
+            let dup_content =
+                save_receipt_with_items(&pool, Some(user_a), dup_content_payload).await;
             match dup_content {
                 Err(AppError::DuplicateReceipt(existing)) => {
                     if existing.receipt.id != saved_a.receipt.id {

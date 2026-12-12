@@ -2,11 +2,18 @@ use sqlx::{Postgres, Transaction};
 
 use crate::{error::AppResult, models::Store, utils::location::fetch_store_location};
 
+/// Normaliza espaços em branco no nome do estabelecimento (remove sobras nas pontas
+/// e colapsa múltiplos espaços internos em um único espaço).
+pub fn normalize_store_name(name: &str) -> String {
+    name.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 pub async fn find_or_create_store(
     tx: &mut Transaction<'_, Postgres>,
     name: &str,
     cnpj: Option<&str>,
 ) -> AppResult<Store> {
+    let normalized_name = normalize_store_name(name);
     let clean_cnpj = cnpj
         .map(|c| {
             c.chars()
@@ -40,11 +47,11 @@ pub async fn find_or_create_store(
         }
     }
 
-    // 2. Busca por Nome (case-insensitive)
+    // 2. Busca por Nome (case-insensitive e tolerante a múltiplos espaços)
     if let Some(mut existing) = sqlx::query_as::<_, Store>(
-        "SELECT id, name, cnpj, city, state, created_at FROM stores WHERE lower(name) = lower($1) LIMIT 1",
+        "SELECT id, name, cnpj, city, state, created_at FROM stores WHERE lower(regexp_replace(btrim(name), '\\s+', ' ', 'g')) = lower($1) LIMIT 1",
     )
-    .bind(name)
+    .bind(&normalized_name)
     .fetch_optional(&mut **tx)
     .await?
     {
@@ -98,7 +105,7 @@ pub async fn find_or_create_store(
         RETURNING id, name, cnpj, city, state, created_at
         "#,
     )
-    .bind(name)
+    .bind(&normalized_name)
     .bind(clean_cnpj.as_deref())
     .bind(city)
     .bind(state)
@@ -106,4 +113,17 @@ pub async fn find_or_create_store(
     .await?;
 
     Ok(created)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn normalize_store_name_collapses_extra_whitespace() {
+        assert_eq!(
+            normalize_store_name("  qa   mercado   isolado ltda \t "),
+            "qa mercado isolado ltda"
+        );
+    }
 }
