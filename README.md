@@ -96,6 +96,57 @@ Acesse **`https://<IP-DO-SEU-PC>:5173`** no Chrome ou Safari do seu smartphone: 
 
 ---
 
+## ☕ Uso diário (um clique, sem terminal)
+
+Para o dia a dia, sem abrir terminal e sem publicar nada: use os atalhos na Área de Trabalho. Eles foram feitos para chegar do supermercado e escanear a nota na hora.
+
+### Preparar uma única vez
+
+```powershell
+# 1. Cria os atalhos "Baixometro", "Baixometro (teste)" e "Baixometro (parar)"
+scripts\criar-atalho.ps1
+
+# 2. Liga o backup diário do banco real (padrão: 20h)
+scripts\registrar-backup-diario.ps1
+
+# 3. No celular, instale o certificado (seção acima) uma única vez
+```
+
+### No dia a dia
+
+1. Duplo clique em **Baixometro**. Ele abre o Docker se estiver parado, espera o motor, descobre o endereço do computador na rede, sobe tudo e abre o app no navegador.
+2. No celular, abra o endereço mostrado na janela (`https://<ip>:5173`) e escaneie a nota.
+3. Para encerrar, duplo clique em **Baixometro (parar)**: tudo desliga e os dados continuam guardados para o próximo dia.
+
+A primeira subida monta as imagens e pode levar alguns minutos; depois disso o caminho normal fica abaixo de 90 segundos.
+
+### Modo real e modo teste
+
+| | Modo real (dados de verdade) | Modo teste (para QA e UI/UX) |
+|---|---|---|
+| Atalho | Baixometro | Baixometro (teste) |
+| Endereço | `https://<ip>:5173` | `https://<ip>:5273` |
+| API | `http://localhost:3000` | `http://localhost:3001` |
+| Postgres no computador | `5432` | `5433` |
+| Banco | `baixometro` | `baixometro_test` |
+| Faixa na tela | não aparece | **MODO TESTE · os dados aqui não são reais** |
+
+Os dois podem ficar abertos ao mesmo tempo: usam portas e bancos diferentes. Nada cadastrado no modo teste chega ao banco real, e vice-versa. A API informa o modo em `/health` (campo `mode`).
+
+### Backup do banco real
+
+- O backup diário grava em `C:\Users\<você>\Baixometro-Backups`, fora do repositório, e guarda os últimos 7 dias (`-KeepDays` para mudar).
+- Roda sozinho se o computador estiver ligado e o banco de pé; se não estiver, anota a falha em `backup.log` e não apaga nada.
+- Backup manual: `scripts\backup-local.ps1`
+- Teste de restauração, num banco descartável (não toca no real):
+  ```powershell
+  scripts\restore-test-local.ps1 -Dump "C:\Users\<você>\Baixometro-Backups\baixometro-<data>.dump"
+  ```
+
+> Para o modo teste, o arquivo `.env.test` é criado a partir de `.env.test.example` na primeira subida. Ele não vai para o Git.
+
+---
+
 ## 🚀 Como colocar o Baixômetro no ar (Deploy em Produção)
 
 O Baixômetro está pronto para ir ao ar tanto em uma **VPS (via Docker Compose)** quanto em plataformas de **PaaS (Render, Fly.io, Railway)** usando bancos de dados PostgreSQL gerenciados (**Neon**, **Supabase**, **Render Postgres**).

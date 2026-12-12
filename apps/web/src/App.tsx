@@ -20,6 +20,7 @@ import { AccountMenu } from './components/AccountMenu';
 import AuthModal from './components/AuthModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeToggle } from './components/ThemeToggle';
+import { TestModeBanner } from './components/TestModeBanner';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { Button } from './components/ui/button';
@@ -113,6 +114,7 @@ function AppShell() {
       <AuthModal />
 
       <div className="sticky top-0 z-20 -mx-4 bg-background/95 px-4 pt-3 pb-1 backdrop-blur-sm">
+        <TestModeBanner />
         <header className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card/95 px-3 sm:px-4 py-2 backdrop-blur-md shadow-sm">
         <Link to="/" className="inline-flex min-h-[44px] shrink-0 items-center gap-2 sm:gap-2.5 py-1 min-w-0">
           <div className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 text-primary">

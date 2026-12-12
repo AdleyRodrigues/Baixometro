@@ -11,7 +11,9 @@ dev-dist/
 
 # Environment
 .env
+.env.test
 !.env.example
+!.env.test.example
 
 # OS / Editor
 .DS_Store

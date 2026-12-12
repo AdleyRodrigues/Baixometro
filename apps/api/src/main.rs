@@ -92,19 +92,63 @@ pub struct AppState {
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[ts(export)]
 pub struct HealthResponse {
+    /// "ok" quando o banco responde, "degraded" quando não.
     pub status: String,
     pub database: String,
+    /// "real" na base de verdade, "test" na base de teste.
+    pub mode: String,
+}
+
+/// Descobre em qual base a API está rodando.
+///
+/// Prioriza `APP_MODE` (definido no compose de cada modo). Sem a variável,
+/// deduz pelo nome do banco na `DATABASE_URL`: um banco terminado em `_test`
+/// ou `_teste` é base de teste. Qualquer outro caso é tratado como real, que
+/// é o lado seguro: a faixa de aviso nunca aparece na base de verdade.
+fn detect_app_mode(database_url: &str) -> String {
+    let env_mode = std::env::var("APP_MODE").ok();
+    mode_from_env_or_url(env_mode.as_deref(), database_url)
+}
+
+/// Regra pura (sem ambiente) para escolher o modo: facilita o teste.
+fn mode_from_env_or_url(env_mode: Option<&str>, database_url: &str) -> String {
+    if let Some(raw) = env_mode {
+        let normalized = raw.trim().to_lowercase();
+        if !normalized.is_empty() {
+            return match normalized.as_str() {
+                "test" | "teste" | "testing" => "test".to_string(),
+                _ => "real".to_string(),
+            };
+        }
+    }
+
+    let database_name = database_url
+        .split('/')
+        .next_back()
+        .unwrap_or("")
+        .split('?')
+        .next()
+        .unwrap_or("");
+    if database_name.ends_with("_test") || database_name.ends_with("_teste") {
+        "test".to_string()
+    } else {
+        "real".to_string()
+    }
 }
 
 /// Verifica a API e a conectividade com o Postgres (`SELECT 1`).
 /// Retorna 200 quando o banco responde e 503 caso contrário.
 async fn health_check(State(state): State<AppState>) -> (StatusCode, Json<HealthResponse>) {
+    let mode = detect_app_mode(
+        &std::env::var("DATABASE_URL").unwrap_or_else(|_| "baixometro".to_string()),
+    );
     match sqlx::query("SELECT 1").execute(&state.pool).await {
         Ok(_) => (
             StatusCode::OK,
             Json(HealthResponse {
                 status: "ok".to_string(),
                 database: "connected".to_string(),
+                mode,
             }),
         ),
         Err(err) => {
@@ -114,6 +158,7 @@ async fn health_check(State(state): State<AppState>) -> (StatusCode, Json<Health
                 Json(HealthResponse {
                     status: "degraded".to_string(),
                     database: "disconnected".to_string(),
+                    mode,
                 }),
             )
         }
@@ -155,6 +200,12 @@ async fn main() -> anyhow::Result<()> {
         "Conectando ao PostgreSQL em: {}",
         redact_database_url(&database_url)
     );
+    let app_mode = detect_app_mode(&database_url);
+    if app_mode == "test" {
+        tracing::info!("MODO TESTE: esta API usa a base de teste, não a base real");
+    } else {
+        tracing::info!("Modo real: esta API usa a base de verdade");
+    }
     let pool_options = PgPoolOptions::new()
         .max_connections(20)
         .acquire_timeout(Duration::from_secs(10));
@@ -300,5 +351,41 @@ mod tests {
     fn lista_vazia_libera_modo_desenvolvimento() {
         assert!(parse_cors_origins("").is_empty());
         assert!(parse_cors_origins("  ,  ").is_empty());
+    }
+
+    #[test]
+    fn modo_teste_vem_do_ambiente() {
+        assert_eq!(
+            mode_from_env_or_url(Some("test"), "postgres://u:p@postgres:5432/baixometro"),
+            "test"
+        );
+        assert_eq!(
+            mode_from_env_or_url(Some(" TESTE "), "postgres://u:p@postgres:5432/baixometro"),
+            "test"
+        );
+        assert_eq!(
+            mode_from_env_or_url(Some("real"), "postgres://u:p@postgres:5433/baixometro_test"),
+            "real"
+        );
+    }
+
+    #[test]
+    fn sem_variavel_o_nome_do_banco_decide() {
+        assert_eq!(
+            mode_from_env_or_url(None, "postgres://u:p@postgres:5432/baixometro_test"),
+            "test"
+        );
+        assert_eq!(
+            mode_from_env_or_url(None, "postgres://u:p@postgres:5432/baixometro"),
+            "real"
+        );
+        assert_eq!(
+            mode_from_env_or_url(
+                None,
+                "postgres://u:p@postgres:5432/baixometro?sslmode=disable"
+            ),
+            "real"
+        );
+        assert_eq!(mode_from_env_or_url(Some("   "), "nao-e-url"), "real");
     }
 }
