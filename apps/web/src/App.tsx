@@ -16,6 +16,7 @@ import {
   TrendingDown,
   UserPlus,
 } from 'lucide-react';
+import { AccountMenu } from './components/AccountMenu';
 import AuthModal from './components/AuthModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -152,6 +153,7 @@ function AppShell() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
+          {isAuthenticated && <AccountMenu />}
           {!isAuthenticated && (
             <Button
               type="button"
