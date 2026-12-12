@@ -35,7 +35,8 @@ export function DuplicateReceiptAlertModal({
             Nota Já Registrada Anteriormente
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Esta nota fiscal (mesma chave de 44 dígitos) já está cadastrada no seu histórico de compras.
+            Esta nota fiscal parece já estar no seu histórico de compras: mesmo código do cupom ou
+            mesmo mercado, dia, total e itens.
           </DialogDescription>
         </DialogHeader>
 
