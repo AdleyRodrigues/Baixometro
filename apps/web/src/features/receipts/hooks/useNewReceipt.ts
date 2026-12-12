@@ -8,18 +8,40 @@ import type {
 } from '@baixometro/shared-types';
 import { api, ApiError } from '../../../api';
 import { useAuth } from '../../../context/AuthContext';
+import { getErrorMessage } from '../../../lib/errorMessages';
 import { SAMPLE_CEARA_NFCE_XML } from '../constants';
 import { hasUserConsented } from '../components/ConsentModal';
 import type { DraftItem } from '../types';
 import {
   createEmptyDraftItem,
   isoToLocalDate,
+  isValidDateInput,
+  issuedDateToIso,
   mapPreviewToDraftItems,
   parseReceiptFormItems,
   todayLocalISO,
 } from '../utils';
 
 export { SAMPLE_CEARA_NFCE_XML, todayLocalISO, isoToLocalDate };
+
+/**
+ * Erro de leitura do XML em frase de gente: nunca repassa o texto cru do
+ * leitor de arquivos (linha, coluna, tag) para a tela.
+ */
+function describeXmlImportError(err: unknown): string {
+  if (err instanceof ApiError) {
+    const known =
+      err.code.startsWith('RECEIPT_XML') ||
+      err.code.startsWith('SEFAZ') ||
+      err.code === 'NETWORK_TIMEOUT' ||
+      err.code === 'NETWORK_DISCONNECTED';
+    if (known) {
+      const desc = getErrorMessage(err.code);
+      return `${desc.message} ${desc.action ?? ''}`.trim();
+    }
+  }
+  return 'Não foi possível ler este arquivo XML. Confira se ele é o arquivo oficial do cupom fiscal (NFC-e), baixado no site da SEFAZ, e tente de novo.';
+}
 
 export function useNewReceipt() {
   const navigate = useNavigate();
@@ -217,7 +239,8 @@ export function useNewReceipt() {
           await handleDuplicateConflict(err);
           return;
         }
-        setError(err instanceof Error ? err.message : 'Falha ao importar o arquivo XML da nota.');
+        setError(describeXmlImportError(err));
+        setSuggestXmlFallback(true);
       } finally {
         setImporting(false);
       }
@@ -311,9 +334,16 @@ export function useNewReceipt() {
   const persistReceiptPayload = async (
     parsedItems: ReturnType<typeof parseReceiptFormItems>,
   ) => {
+    const issuedAtIso = issuedDateToIso(issuedDate);
+    if (!issuedAtIso) {
+      setError(
+        'Informe uma data válida para a compra, no formato dia/mês/ano (por exemplo, 12/12/2026).',
+      );
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const issuedAtIso = new Date(`${issuedDate}T12:00:00`).toISOString();
       const trimmedCity = storeCity.trim();
       const trimmedState = storeState.trim().toUpperCase();
       const created = await api.createReceipt({
@@ -351,6 +381,12 @@ export function useNewReceipt() {
 
     if (!storeName.trim()) {
       throw new Error('Informe o nome do supermercado.');
+    }
+
+    if (!isValidDateInput(issuedDate)) {
+      throw new Error(
+        'Informe uma data válida para a compra, no formato dia/mês/ano (por exemplo, 12/12/2026).',
+      );
     }
 
     const parsedItems = parseReceiptFormItems(items);

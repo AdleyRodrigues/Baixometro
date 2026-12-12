@@ -18,6 +18,34 @@ export function isoToLocalDate(isoString: string): string {
   return `${year}-${month}-${day}`;
 }
 
+/**
+ * Confere a data digitada no formato do campo (aaaa-mm-dd) antes de virar
+ * data de verdade. Sem isso, uma data impossível gera "Invalid time value"
+ * na tela em vez de uma frase que a pessoa entende.
+ */
+export function isValidDateInput(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return false;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) {
+    return false;
+  }
+
+  const date = new Date(year, month - 1, day);
+  return (
+    date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
+  );
+}
+
+/** Converte a data do campo em data/hora do meio-dia local, ou null se inválida. */
+export function issuedDateToIso(value: string): string | null {
+  if (!isValidDateInput(value)) return null;
+  return new Date(`${value.trim()}T12:00:00`).toISOString();
+}
+
 export function createEmptyDraftItem(key = 1): DraftItem {
   return {
     key,
