@@ -9,7 +9,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { Category } from '@baixometro/shared-types';
-import { api } from '../api';
+import { api, ApiError } from '../api';
 import { AuthRequiredCard } from '../components/AuthRequiredCard';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -21,9 +21,10 @@ import { useAuth } from '../context/AuthContext';
 import { getErrorMessage } from '../lib/errorMessages';
 
 export default function SettingsCategoriesPage() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, token } = useAuth();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [sessionVerified, setSessionVerified] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Modal de Criar / Editar
@@ -44,9 +45,19 @@ export default function SettingsCategoriesPage() {
     setLoading(true);
     setError(null);
     try {
+      // Validação somente leitura da sessão antes de liberar ações de gestão
+      // (GET /categories é público). Não armazena nem exibe alertas.
+      await api.getAlerts();
       const data = await api.getCategories();
       setCategories(data);
+      setSessionVerified(true);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        setCategories([]);
+        setSessionVerified(false);
+        setError(null);
+        return;
+      }
       const errInfo = getErrorMessage(err);
       setError(`${errInfo.message} ${errInfo.action || ''}`);
     } finally {
@@ -55,15 +66,49 @@ export default function SettingsCategoriesPage() {
   };
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      // Visitante não gerencia categorias: mostra o convite de login, sem chamar a API.
+    if (!isAuthenticated || !token) {
+      // Visitante ou sessão expirada/inválida: mostra convite de login sem chamar a API.
       setCategories([]);
+      setSessionVerified(false);
       setError(null);
       setLoading(false);
       return;
     }
-    loadCategories();
-  }, [isAuthenticated]);
+
+    let cancelled = false;
+    setLoading(true);
+    setError(null);
+    setSessionVerified(false);
+
+    (async () => {
+      try {
+        await api.getAlerts();
+        const data = await api.getCategories();
+        if (!cancelled) {
+          setCategories(data);
+          setSessionVerified(true);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        if (err instanceof ApiError && err.status === 401) {
+          setCategories([]);
+          setSessionVerified(false);
+          setError(null);
+          return;
+        }
+        const errInfo = getErrorMessage(err);
+        setError(`${errInfo.message} ${errInfo.action || ''}`);
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, token]);
 
   const openCreateModal = () => {
     setEditingCategory(null);
@@ -147,7 +192,7 @@ export default function SettingsCategoriesPage() {
             className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-primary transition-colors hover:text-primary"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Voltar para Configurações</span>
+            <span>Voltar para Ajustes</span>
           </Link>
           <div className="flex items-center gap-2">
             <Tags className="h-5 w-5 text-primary" />
@@ -212,7 +257,7 @@ export default function SettingsCategoriesPage() {
               className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-xs font-medium text-primary transition-colors hover:text-primary"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Voltar para Configurações</span>
+              <span>Voltar para Ajustes</span>
             </Link>
             <div className="flex items-center gap-2">
               <Tags className="h-5 w-5 text-primary" />
@@ -230,10 +275,12 @@ export default function SettingsCategoriesPage() {
             </p>
           </div>
 
-          <Button type="button" onClick={openCreateModal}>
-            <Plus className="h-4 w-4 stroke-[2.5]" />
-            <span>Nova Categoria</span>
-          </Button>
+          {sessionVerified && (
+            <Button type="button" onClick={openCreateModal}>
+              <Plus className="h-4 w-4 stroke-[2.5]" />
+              <span>Nova Categoria</span>
+            </Button>
+          )}
         </div>
 
         {error && (
