@@ -91,7 +91,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 Não foi possível abrir esta tela agora
               </CardTitle>
               <CardDescription className="text-sm text-muted-foreground">
-                Pode ter sido uma falha passageira de conexão. Seus dados e suas notas continuam
+                O conteúdo desta tela não carregou completamente. Seus dados e suas notas continuam
                 seguros.
               </CardDescription>
             </CardHeader>
