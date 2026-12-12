@@ -221,8 +221,14 @@ async fn main() -> anyhow::Result<()> {
             post(routes::receipts::import_receipt_xml),
         )
         .route("/receipts/{id}", get(routes::receipts::get_receipt))
+        .route(
+            "/products/{id}/history",
+            get(routes::products::get_product_history),
+        )
         .layer(middleware::from_fn(auth::optional_auth_middleware));
 
+    // Histórico aberto para visitantes: só observações públicas (is_public).
+    // Quem está logado continua vendo o histórico completo.
     let protected_routes = Router::new()
         .route("/auth/settings", put(auth::update_user_settings))
         .route(
@@ -235,10 +241,6 @@ async fn main() -> anyhow::Result<()> {
         .route(
             "/products/{id}",
             put(routes::products::update_product).delete(routes::products::delete_product),
-        )
-        .route(
-            "/products/{id}/history",
-            get(routes::products::get_product_history),
         )
         .route("/alerts", get(routes::alerts::list_price_alerts))
         .route(

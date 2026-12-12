@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   Award,
   CheckCircle2,
+  LogIn,
   Store,
   TrendingDown,
   TrendingUp,
@@ -55,7 +56,7 @@ interface ChartRow {
 
 export default function ProductHistoryPage() {
   const { id } = useParams<{ id: string }>();
-  const { isAuthenticated, token } = useAuth();
+  const { isAuthenticated, token, openAuthModal } = useAuth();
   const [data, setData] = useState<ProductPriceHistory | null>(null);
   // Começa sempre pelo Preço Unitário por padrão (mais fácil de entender)
   const [metric, setMetric] = useState<'unit' | 'kg_l'>('unit');
@@ -65,14 +66,6 @@ export default function ProductHistoryPage() {
 
   useEffect(() => {
     if (!id) return;
-    if (!isAuthenticated) {
-      // Visitante sem sessão: mostra o convite de login na hora, sem disparar 401 na rede.
-      setData(null);
-      setError(null);
-      setAuthRequired(true);
-      setLoading(false);
-      return;
-    }
     let cancelled = false;
     setLoading(true);
     setError(null);
@@ -218,6 +211,24 @@ export default function ProductHistoryPage() {
         </div>
       </div>
 
+      {/* Aviso para visitante: história pública, sem dados pessoais */}
+      {!isAuthenticated && (
+        <div className="flex flex-col gap-2 rounded-xl border border-primary/25 bg-primary/5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            Você está vendo os preços compartilhados pela comunidade. Entre para ver o histórico
+            completo da sua conta.
+          </p>
+          <Button
+            type="button"
+            className="min-h-[44px] shrink-0 gap-2"
+            onClick={() => openAuthModal({ defaultTab: 'login' })}
+          >
+            <LogIn className="h-4 w-4" aria-hidden="true" />
+            <span>Entrar</span>
+          </Button>
+        </div>
+      )}
+
       {/* KPIs de Preço do Produto */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Card className="p-4 border-primary/30 bg-gradient-to-br from-primary/10 via-card to-card">
@@ -308,7 +319,9 @@ export default function ProductHistoryPage() {
         <CardContent>
           {observations.length === 0 ? (
             <div className="py-8 text-center text-xs text-muted-foreground">
-              Nenhuma observação de preço registrada para este produto.
+              {isAuthenticated
+                ? 'Nenhuma observação de preço registrada para este produto.'
+                : 'Ainda não há preços públicos deste produto. Entre para ver o histórico da sua conta.'}
             </div>
           ) : (
             <div className="h-[240px] w-full">

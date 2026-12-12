@@ -6,6 +6,7 @@ use axum::{
 use uuid::Uuid;
 
 use crate::{
+    auth::CurrentUser,
     error::{AppError, AppResult},
     models::{
         MergeProductsRequest, PriceHistoryPoint, Product, ProductPriceHistory, UpdateProduct,
@@ -39,8 +40,13 @@ pub async fn list_products(State(state): State<AppState>) -> AppResult<Json<Vec<
 
 /// `GET /products/{id}/history` — Retorna o produto e a série histórica de preços
 /// ao longo do tempo (com o mercado de cada observação).
+///
+/// Visitante sem conta vê apenas observações marcadas como públicas
+/// (`is_public = true`), que são os preços compartilhados com a comunidade.
+/// Quem está logado continua vendo o histórico completo do produto.
 pub async fn get_product_history(
     State(state): State<AppState>,
+    user: Option<CurrentUser>,
     Path(product_id): Path<Uuid>,
 ) -> AppResult<Json<ProductPriceHistory>> {
     let product = sqlx::query_as::<_, Product>(
@@ -64,6 +70,8 @@ pub async fn get_product_history(
     .await?
     .ok_or_else(|| AppError::NotFound("Produto não encontrado".to_string()))?;
 
+    let only_public = user.is_none();
+
     let observations = sqlx::query_as::<_, PriceHistoryPoint>(
         r#"
         SELECT
@@ -76,10 +84,12 @@ pub async fn get_product_history(
         FROM price_observations po
         INNER JOIN stores s ON s.id = po.store_id
         WHERE po.product_id = $1
+          AND (NOT $2 OR po.is_public = true)
         ORDER BY po.observed_at ASC, po.id ASC
         "#,
     )
     .bind(product.id)
+    .bind(only_public)
     .fetch_all(&state.pool)
     .await?;
 
