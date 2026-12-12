@@ -368,3 +368,10 @@ export function getErrorMessage(err: unknown): ErrorDescriptor {
 
   return ERROR_CATALOG.UNKNOWN_ERROR;
 }
+
+export function isAuthRequiredError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const candidate = err as { status?: number, code?: string };
+  if (candidate.status === 401 || candidate.status === 403) return true;
+  return typeof candidate.code === 'string' && candidate.code.startsWith('AUTH_');
+}

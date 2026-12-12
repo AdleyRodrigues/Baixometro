@@ -22,6 +22,8 @@ import {
   CardTitle,
 } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
+import { AuthRequiredCard } from '../components/AuthRequiredCard';
+import { getErrorMessage, isAuthRequiredError } from '../lib/errorMessages';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
@@ -31,6 +33,7 @@ export default function ReceiptDetailPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [authRequired, setAuthRequired] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -45,7 +48,11 @@ export default function ReceiptDetailPage() {
         setCategories(cats);
       })
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Falha ao carregar detalhes da nota');
+        if (isAuthRequiredError(err)) {
+          setAuthRequired(true);
+          return;
+        }
+        setError(getErrorMessage(err).message);
       })
       .finally(() => {
         setLoading(false);
@@ -58,6 +65,17 @@ export default function ReceiptDetailPage() {
         <Skeleton className="h-[130px] w-full" />
         <Skeleton className="h-[260px] w-full" />
       </div>
+    );
+  }
+
+  if (authRequired) {
+    return (
+      <AuthRequiredCard
+        title="Entre para ver esta nota fiscal"
+        description="Os cupons ficam salvos na sua conta. Entre ou crie uma conta gratuita para abrir esta nota."
+        backTo="/receipts"
+        backLabel="Voltar ao Histórico"
+      />
     );
   }
 

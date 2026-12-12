@@ -32,6 +32,8 @@ import {
 } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
 import { ProductEmojiTile } from '../components/ProductVisual';
+import { AuthRequiredCard } from '../components/AuthRequiredCard';
+import { getErrorMessage, isAuthRequiredError } from '../lib/errorMessages';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
@@ -57,6 +59,7 @@ export default function ProductHistoryPage() {
   const [metric, setMetric] = useState<'unit' | 'kg_l'>('unit');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [authRequired, setAuthRequired] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -66,7 +69,11 @@ export default function ProductHistoryPage() {
       .getProductHistory(id)
       .then(setData)
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Falha ao carregar histórico do produto');
+        if (isAuthRequiredError(err)) {
+          setAuthRequired(true);
+          return;
+        }
+        setError(getErrorMessage(err).message);
       })
       .finally(() => {
         setLoading(false);
@@ -84,6 +91,16 @@ export default function ProductHistoryPage() {
         </div>
         <Skeleton className="h-[290px] w-full" />
       </div>
+    );
+  }
+
+  if (authRequired) {
+    return (
+      <AuthRequiredCard
+        title="Entre para ver o histórico deste produto"
+        description="O histórico de preços fica salvo na sua conta. Entre ou crie uma conta gratuita para acompanhar a evolução deste item."
+        backLabel="Voltar ao Início"
+      />
     );
   }
 

@@ -31,6 +31,30 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     console.error('[Baixômetro ErrorBoundary] Capturou erro na renderização:', error, errorInfo);
+
+    // Depois de uma publicação, o navegador pode ter pedaços antigos do app em cache.
+    // Nesse caso a tela costuma falhar ao carregar uma parte do código: recarregamos
+    // uma vez para pegar a versão atual, sem mostrar erro técnico para a pessoa.
+    const looksLikeStaleChunk =
+      /dynamically imported module|Importing a module script failed|reading 'default'/i.test(
+        error.message,
+      );
+    if (!looksLikeStaleChunk) return;
+
+    const reloadKey = 'baixometro-chunk-reload';
+    let alreadyRetried = false;
+    try {
+      alreadyRetried = window.sessionStorage.getItem(reloadKey) === '1';
+    } catch {
+      alreadyRetried = false;
+    }
+    if (alreadyRetried) return;
+    try {
+      window.sessionStorage.setItem(reloadKey, '1');
+    } catch {
+      // sem sessionStorage: segue com a recarga simples
+    }
+    window.location.reload();
   }
 
   handleReload = (): void => {
@@ -67,12 +91,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 <p>
                   💡 <strong>O que fazer agora?</strong> Recarregue a página para reiniciar o aplicativo. Se o problema persistir, retorne ao início do painel.
                 </p>
-                {this.state.error && (
-                  <p className="mt-2 truncate font-mono text-[10px] text-muted-foreground">
-                    Detalhe técnico: {this.state.error.message}
-                  </p>
-                )}
               </div>
+              {this.state.error && (
+                <details className="rounded-xl border border-border bg-background p-3 text-[11px] text-muted-foreground">
+                  <summary className="cursor-pointer select-none text-muted-foreground">
+                    Detalhes técnicos
+                  </summary>
+                  <p className="mt-2 break-words font-mono text-[10px] text-muted-foreground">
+                    {this.state.error.message}
+                  </p>
+                </details>
+              )}
             </CardContent>
 
             <CardFooter className="flex flex-col gap-2 sm:flex-row">

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { PublicCity, PublicCityInsights } from '@baixometro/shared-types';
 import { api } from '../../../api';
+import { getErrorMessage } from '../../../lib/errorMessages';
 
 export const STORAGE_KEY_CITY = 'baixometro_selected_city_v2';
 export const STORAGE_KEY_STATE = 'baixometro_selected_state_v2';
@@ -68,11 +69,7 @@ export function useCityInsights() {
       const res = await api.getPublicInsights(c.trim(), s.trim());
       setInsights(res);
     } catch (err: unknown) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Não foi possível carregar os dados públicos da cidade selecionada.',
-      );
+      setError(getErrorMessage(err).message);
     } finally {
       setLoading(false);
     }
