@@ -1,0 +1,28 @@
+# Caddy na frente do compose de produção (HTTPS automático).
+# O hostname vem de APP_DOMAIN em infra/.env, por exemplo 203.0.113.10.sslip.io.
+# Sem e-mail no bloco global o Caddy emite o certificado, mas não recebe aviso
+# de vencimento. Para ativar os avisos, descomente o bloco:
+# {
+# 	email seu-email@exemplo.com
+# }
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# O nginx do container web serve a SPA e encaminha /api para a API.
+	reverse_proxy web:80 {
+		header_up X-Real-IP {remote_host}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}
