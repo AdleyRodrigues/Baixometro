@@ -23,12 +23,14 @@ import {
 } from '../components/ui/card';
 import { Skeleton } from '../components/ui/skeleton';
 import { AuthRequiredCard } from '../components/AuthRequiredCard';
+import { useAuth } from '../context/AuthContext';
 import { getErrorMessage, isAuthRequiredError } from '../lib/errorMessages';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
 
 export default function ReceiptDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const { isAuthenticated, token } = useAuth();
   const [detail, setDetail] = useState<ReceiptDetail | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,27 +39,36 @@ export default function ReceiptDetailPage() {
 
   useEffect(() => {
     if (!id) return;
+    let cancelled = false;
     setLoading(true);
     setError(null);
+    setAuthRequired(false);
     Promise.all([
       api.getReceipt(id),
       api.getCategories().catch(() => [] as Category[]),
     ])
       .then(([receiptData, cats]) => {
+        if (cancelled) return;
         setDetail(receiptData);
         setCategories(cats);
       })
       .catch((err: unknown) => {
+        if (cancelled) return;
         if (isAuthRequiredError(err)) {
+          setDetail(null);
           setAuthRequired(true);
           return;
         }
         setError(getErrorMessage(err).message);
       })
       .finally(() => {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       });
-  }, [id]);
+    return () => {
+      cancelled = true;
+    };
+    // O login concluído no modal dispara uma nova busca na mesma rota.
+  }, [id, isAuthenticated, token]);
 
   if (loading) {
     return (

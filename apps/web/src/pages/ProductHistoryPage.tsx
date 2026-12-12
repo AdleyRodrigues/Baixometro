@@ -33,6 +33,7 @@ import {
 import { Skeleton } from '../components/ui/skeleton';
 import { ProductEmojiTile } from '../components/ProductVisual';
 import { AuthRequiredCard } from '../components/AuthRequiredCard';
+import { useAuth } from '../context/AuthContext';
 import { getErrorMessage, isAuthRequiredError } from '../lib/errorMessages';
 import { formatCurrency, formatDate } from '../format';
 import { cn } from '../lib/utils';
@@ -54,6 +55,7 @@ interface ChartRow {
 
 export default function ProductHistoryPage() {
   const { id } = useParams<{ id: string }>();
+  const { isAuthenticated, token } = useAuth();
   const [data, setData] = useState<ProductPriceHistory | null>(null);
   // Começa sempre pelo Preço Unitário por padrão (mais fácil de entender)
   const [metric, setMetric] = useState<'unit' | 'kg_l'>('unit');
@@ -63,22 +65,40 @@ export default function ProductHistoryPage() {
 
   useEffect(() => {
     if (!id) return;
+    if (!isAuthenticated) {
+      // Visitante sem sessão: mostra o convite de login na hora, sem disparar 401 na rede.
+      setData(null);
+      setError(null);
+      setAuthRequired(true);
+      setLoading(false);
+      return;
+    }
+    let cancelled = false;
     setLoading(true);
     setError(null);
+    setAuthRequired(false);
     api
       .getProductHistory(id)
-      .then(setData)
+      .then((history) => {
+        if (!cancelled) setData(history);
+      })
       .catch((err: unknown) => {
+        if (cancelled) return;
         if (isAuthRequiredError(err)) {
+          setData(null);
           setAuthRequired(true);
           return;
         }
         setError(getErrorMessage(err).message);
       })
       .finally(() => {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       });
-  }, [id]);
+    return () => {
+      cancelled = true;
+    };
+    // Entrar pelo card desta tela precisa buscar o histórico sem exigir F5.
+  }, [id, isAuthenticated, token]);
 
   if (loading) {
     return (
