@@ -46,7 +46,7 @@ services:
       - "${API_PORT:-3000}:3000"
     volumes:
       - ..:/app
-      - /app/target
+      - target_data:/app/target
       - cargo_registry:/usr/local/cargo/registry
     depends_on:
       postgres:
@@ -79,5 +79,9 @@ volumes:
   # continuar usando o volume que já tem os dados de verdade: `infra_pgdata`.
   pgdata:
     name: ${PGDATA_VOLUME:-infra_pgdata}
+  # Guarda o resultado da compilação do Rust entre uma subida e outra, para o
+  # app abrir rápido no dia a dia.
+  target_data:
+    name: ${TARGET_VOLUME:-infra_target}
   cargo_registry:
     name: ${CARGO_VOLUME:-infra_cargo_registry}
