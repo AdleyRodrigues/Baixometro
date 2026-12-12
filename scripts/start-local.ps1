@@ -160,7 +160,9 @@ try {
   }
   if ($apiOk) {
     $modoNaApi = (Invoke-RestMethod -Uri "http://127.0.0.1:$apiPort/health" -TimeoutSec 5).mode
-    Write-Ok "Servidor do Baixometro respondendo (modo: $modoNaApi)"
+    # A API responde em ingles ("real"/"test"); na janela a pessoa le em portugues.
+    $modoTexto = if ($modoNaApi -eq 'test') { 'teste' } else { 'real' }
+    Write-Ok "Servidor do Baixometro respondendo (modo: $modoTexto)"
     if ($Mode -eq 'real' -and $modoNaApi -eq 'test') {
       Write-Aviso "ATENCAO: o modo real subiu apontando para a base de teste. Confira o arquivo .env."
     }
@@ -172,14 +174,17 @@ try {
   }
 
   $urlPc = "https://127.0.0.1:$webPort"
+  $hostCelular = if ($lanIp) { $lanIp } else { '127.0.0.1' }
   Write-Host ""
   Write-Host "  Baixometro no ar" -ForegroundColor Green
   Write-Host "  Neste computador : $urlPc"
   if ($lanIp) { Write-Host "  No celular       : https://${lanIp}:$webPort" }
+  Write-Host "  Certificado      : https://${hostCelular}:$webPort/rootCA.crt"
+  Write-Host "                     (abra no celular e instale uma vez so; vale nos dois modos)"
   if ($Mode -eq 'test') {
     Write-Host "  Este e o MODO TESTE: a faixa amarela aparece no topo e nada aqui e dado real." -ForegroundColor Yellow
   }
-  Write-Host "  Para parar       : duplo clique em Baixometro-parar.cmd"
+  Write-Host "  Para parar       : duplo clique no atalho `"Baixometro (parar)`""
   Write-Host ""
 
   if (-not $NoBrowser -and $apiOk) {

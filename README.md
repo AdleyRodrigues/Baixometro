@@ -77,6 +77,8 @@ http://<IP-DO-SEU-PC>:5173/rootCA.crt
 ```
 *(ou `http://<IP-DO-SEU-PC>:5173/rootCA.pem`)*. O download começará imediatamente.
 
+> No **modo teste** (porta `5273`), troque `5173` por `5273` no endereço: `http://<IP-DO-SEU-PC>:5273/rootCA.crt`. O certificado é o mesmo, então basta instalar uma vez.
+
 #### 2. Instalar no Android
 1. Vá em **Configurações** > **Segurança e Privacidade** (ou **Segurança**).
 2. Toque em **Mais configurações de segurança** > **Criptografia e credenciais** (ou **Instalar do armazenamento**).
@@ -117,6 +119,8 @@ scripts\registrar-backup-diario.ps1
 1. Duplo clique em **Baixometro**. Ele abre o Docker se estiver parado, espera o motor, descobre o endereço do computador na rede, sobe tudo e abre o app no navegador.
 2. No celular, abra o endereço mostrado na janela (`https://<ip>:5173`) e escaneie a nota.
 3. Para encerrar, duplo clique em **Baixometro (parar)**: tudo desliga e os dados continuam guardados para o próximo dia.
+
+A janela do atalho mostra também o endereço do certificado (`https://<ip>:5173/rootCA.crt`), que é o que você abre no celular uma única vez. No modo teste o mesmo endereço funciona trocando `5173` por `5273`.
 
 A primeira subida monta as imagens e pode levar alguns minutos; depois disso o caminho normal fica abaixo de 90 segundos.
 

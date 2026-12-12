@@ -58,7 +58,7 @@ export function TestModeBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="mb-2 flex items-center justify-center gap-2 rounded-lg border border-amber-500/60 bg-amber-500/15 px-3 py-1.5 text-center text-xs font-semibold text-amber-900 dark:border-amber-400/50 dark:bg-amber-400/15 dark:text-amber-100"
+      className="relative z-30 mb-2 flex items-center justify-center gap-2 rounded-lg border border-amber-500/70 bg-amber-100 px-3 py-1.5 text-center text-xs font-semibold text-amber-900 shadow-sm dark:border-amber-400/60 dark:bg-amber-950 dark:text-amber-100"
     >
       <FlaskConical className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>MODO TESTE · os dados aqui não são reais</span>
