@@ -179,7 +179,9 @@ try {
   Write-Host "  Baixometro no ar" -ForegroundColor Green
   Write-Host "  Neste computador : $urlPc"
   if ($lanIp) { Write-Host "  No celular       : https://${lanIp}:$webPort" }
-  Write-Host "  Certificado      : https://${hostCelular}:$webPort/rootCA.crt"
+  # HTTP de proposito: no primeiro acesso o celular ainda nao confia na CA local,
+  # e https cairia no aviso de seguranca antes de instalar o certificado.
+  Write-Host "  Certificado      : http://${hostCelular}:$webPort/rootCA.crt"
   Write-Host "                     (abra no celular e instale uma vez so; vale nos dois modos)"
   if ($Mode -eq 'test') {
     Write-Host "  Este e o MODO TESTE: a faixa amarela aparece no topo e nada aqui e dado real." -ForegroundColor Yellow

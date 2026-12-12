@@ -120,7 +120,7 @@ scripts\registrar-backup-diario.ps1
 2. No celular, abra o endereço mostrado na janela (`https://<ip>:5173`) e escaneie a nota.
 3. Para encerrar, duplo clique em **Baixometro (parar)**: tudo desliga e os dados continuam guardados para o próximo dia.
 
-A janela do atalho mostra também o endereço do certificado (`https://<ip>:5173/rootCA.crt`), que é o que você abre no celular uma única vez. No modo teste o mesmo endereço funciona trocando `5173` por `5273`.
+A janela do atalho mostra também o endereço do certificado (`http://<ip>:5173/rootCA.crt`), que é o que você abre no celular uma única vez. Use `http` de propósito: antes de instalar o certificado o celular ainda não confia na CA local, e o `https` cairia no aviso de segurança. No modo teste o mesmo endereço funciona trocando `5173` por `5273`.
 
 A primeira subida monta as imagens e pode levar alguns minutos; depois disso o caminho normal fica abaixo de 90 segundos.
 
