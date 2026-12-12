@@ -69,9 +69,9 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorDescriptor> = {
     action: 'Entre novamente na sua conta para continuar.',
   },
   AUTH_MISSING_TOKEN: {
-    title: 'Acesso Restrito',
-    message: 'Esta operação requer uma conta conectada.',
-    action: 'Faça login ou crie uma conta para salvar seus dados.',
+    title: 'Entre na Sua Conta',
+    message: 'Entre na sua conta para ver esta área.',
+    action: 'Crie sua conta gratuita ou entre com a que você já tem.',
   },
   AUTH_MALFORMED_HEADER: {
     title: 'Autenticação Inválida',
@@ -343,6 +343,14 @@ export function getErrorMessage(err: unknown): ErrorDescriptor {
     if (lower.includes('network') || lower.includes('failed to fetch') || lower.includes('conexão')) {
       return ERROR_CATALOG.NETWORK_DISCONNECTED;
     }
+    // Texto com cara de mensagem interna (token, HTTP, banco) nunca vai para a tela.
+    if (
+      /token|autentica|erro http|http error|failed|fetch|exception|panic|sql|json|status code|\b(400|401|403|404|409|422|500|502|503)\b|undefined|internal/i.test(
+        err,
+      )
+    ) {
+      return ERROR_CATALOG.UNKNOWN_ERROR;
+    }
     return {
       title: 'Aviso',
       message: err,
@@ -351,10 +359,21 @@ export function getErrorMessage(err: unknown): ErrorDescriptor {
   }
 
   if (err && typeof err === 'object') {
-    const candidate = err as { code?: string; message?: string; name?: string };
+    const candidate = err as { code?: string; message?: string; name?: string; status?: number };
 
     if (candidate.code && candidate.code in ERROR_CATALOG) {
       return ERROR_CATALOG[candidate.code as ErrorCode];
+    }
+
+    // Sem sessão ou sem permissão: sempre o convite para entrar, nunca o texto da API.
+    if (candidate.status === 401) {
+      return ERROR_CATALOG.AUTH_MISSING_TOKEN;
+    }
+    if (candidate.status === 403) {
+      return ERROR_CATALOG.AUTH_UNAUTHORIZED;
+    }
+    if (typeof candidate.code === 'string' && candidate.code.startsWith('AUTH_')) {
+      return ERROR_CATALOG.AUTH_MISSING_TOKEN;
     }
 
     if (candidate.name === 'AbortError') {
